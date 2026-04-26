@@ -1,0 +1,21 @@
+{
+  "name": "@agentix/inference",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint ."
+  },
+  "dependencies": {},
+  "devDependencies": {
+    "@agentix/typescript-config": "workspace:*",
+    "@agentix/eslint-config": "workspace:*",
+    "@webgpu/types": "^0.1.57",
+    "typescript": "^5.8.3",
+    "vitest": "^3.2.0"
+  }
+}

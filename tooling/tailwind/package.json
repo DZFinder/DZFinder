@@ -1,0 +1,11 @@
+{
+  "name": "@agentix/tailwind-config",
+  "version": "0.1.0",
+  "private": true,
+  "exports": {
+    ".": "./tailwind.config.ts"
+  },
+  "devDependencies": {
+    "tailwindcss": "^4.1.5"
+  }
+}

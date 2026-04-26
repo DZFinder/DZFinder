@@ -1,0 +1,7 @@
+{
+  "extends": "../../tooling/typescript/web.json",
+  "compilerOptions": {
+    "tsBuildInfoFile": ".cache/tsbuildinfo.json"
+  },
+  "include": ["src"]
+}

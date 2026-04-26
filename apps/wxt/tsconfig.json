@@ -1,0 +1,10 @@
+{
+  "extends": "../../tooling/typescript/react-library.json",
+  "compilerOptions": {
+    "tsBuildInfoFile": ".cache/tsbuildinfo.json",
+    "paths": {
+      "~/*": ["./src/*"]
+    }
+  },
+  "include": ["src", "wxt.config.ts", ".wxt/types"]
+}

@@ -1,0 +1,22 @@
+{
+  "name": "@agentix/document-parser",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint ."
+  },
+  "dependencies": {
+    "mammoth": "^1.9.0",
+    "pdfjs-dist": "^4.10.38",
+    "xlsx": "^0.18.5"
+  },
+  "devDependencies": {
+    "@agentix/typescript-config": "workspace:*",
+    "typescript": "^5.8.3"
+  }
+}
