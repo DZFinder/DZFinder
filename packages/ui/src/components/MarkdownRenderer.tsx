@@ -30,9 +30,9 @@ function sanitizeMermaidSvg(svg: string): string {
   return svg
     // Remove any on* event handler attributes (onload, onclick, onerror, …)
     .replace(/\s+on[a-z]+\s*=\s*("[^"]*"|'[^']*'|[^\s>]*)/gi, "")
-    // Remove javascript: hrefs
-    .replace(/\s+href\s*=\s*"javascript:[^"]*"/gi, "")
-    .replace(/\s+xlink:href\s*=\s*"javascript:[^"]*"/gi, "");
+    // Remove javascript: hrefs — cover both double AND single quotes (fixes INJ-VULN-02)
+    .replace(/\s+href\s*=\s*("javascript:[^"]*"|'javascript:[^']*')/gi, "")
+    .replace(/\s+xlink:href\s*=\s*("javascript:[^"]*"|'javascript:[^']*')/gi, "");
 }
 
 const MERMAID_START_RE =

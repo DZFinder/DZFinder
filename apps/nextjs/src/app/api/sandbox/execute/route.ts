@@ -2,6 +2,20 @@ import { NextResponse } from "next/server";
 import { Sandbox } from "@e2b/code-interpreter";
 
 export async function POST(req: Request) {
+  // AUTH-GUARD: Require a pre-shared secret so this endpoint cannot be called
+  // by anonymous external clients (fixes INJ-VULN-01 / AUTHZ-VULN-01).
+  const expectedSecret = process.env.SANDBOX_API_SECRET;
+  if (!expectedSecret) {
+    return NextResponse.json(
+      { error: "Sandbox API is not configured" },
+      { status: 503 },
+    );
+  }
+  const providedSecret = req.headers.get("x-sandbox-secret");
+  if (!providedSecret || providedSecret !== expectedSecret) {
+    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+  }
+
   try {
     const { code } = await req.json();
 
