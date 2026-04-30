@@ -24,48 +24,37 @@ export class InferenceRegistry {
     }
 
     let proxy = this.providers.get("proxy");
-    
-    // If we don't have one registered yet, create one dynamically based on the requested model
-      // We can use environment variables through Vite's import.meta.env
-      if (!proxy) {
-        // Endpoint and key come exclusively from build-time env vars injected by Vite.
-        // NEVER fall back to hardcoded values — a missing config should be a visible
-        // failure, not a silent credential leak into the built extension bundle.
-        let endpointUrl = "";
-        let apiKey = "";
-        try {
-          if (typeof import.meta !== "undefined" && (import.meta as any).env) {
-            endpointUrl = ((import.meta as any).env.VITE_LLM__API_BASE as string) || ((import.meta as any).env.LLM__API_BASE as string) || "";
-            apiKey = ((import.meta as any).env.VITE_LLM__API_KEY as string) || ((import.meta as any).env.LLM__API_KEY as string) || "";
 
-            // Add /v1 to endpoint if missing, as OpenAI proxy endpoints typically need it
-            if (endpointUrl && !endpointUrl.endsWith('/v1') && !endpointUrl.endsWith('/')) {
-              endpointUrl += '/v1';
-            }
-          }
-        } catch {
-          // Ignore
-        }
+    // Create dynamically from Vite-injected env vars (WXT extension build).
+    if (!proxy) {
+      const env = (import.meta as any).env ?? {};
+      let endpointUrl =
+        (env.VITE_LLM__API_BASE as string) || (env.LLM__API_BASE as string) || "";
+      const apiKey =
+        (env.VITE_LLM__API_KEY as string) || (env.LLM__API_KEY as string) || "";
+      const modelName =
+        (env.VITE_LLM__MODEL as string) || (env.LLM__MODEL as string) || "";
 
-        if (!endpointUrl) {
-          throw new Error(
-            "Proxy endpoint is not configured. Set LLM__API_BASE (and optionally LLM__API_KEY) in your .env file."
-          );
-        }
-        
-        proxy = new ProxyProvider({
-          id: "proxy",
-          endpointUrl,
-          apiKey,
-          modelName: config.modelId
-        });
-        
-        // Don't register it in this.providers if we want to recreate it per model,
-        // or just return it directly. Since models change, returning it directly makes sense.
-        return proxy;
+      // External proxy endpoints need a /v1 suffix for OpenAI-compatibility
+      if (endpointUrl && !endpointUrl.endsWith("/v1") && !endpointUrl.endsWith("/")) {
+        endpointUrl += "/v1";
       }
-      
-      return proxy;
+
+      if (!endpointUrl) {
+        throw new Error(
+          "Proxy endpoint is not configured. Set VITE_LLM__API_BASE in .env at the workspace root.",
+        );
+      }
+
+      proxy = new ProxyProvider({
+        id: "proxy",
+        endpointUrl,
+        apiKey,
+        modelName: modelName || config.modelId,
+      });
+    }
+
+    return proxy;
   }
 
   /** Load the model into the resolved provider, replacing any active one */
@@ -73,13 +62,11 @@ export class InferenceRegistry {
     config: ModelConfig,
     onProgress?: Parameters<InferenceProvider["load"]>[1],
   ): Promise<InferenceProvider> {
-    console.log("[InferenceRegistry] Attempting to load config:", config);
     if (this.activeProvider?.isLoaded()) {
       await this.activeProvider.unload();
     }
 
     const provider = await this.resolve(config);
-    console.log("[InferenceRegistry] Resolved provider ID:", provider.id);
     await provider.load(config, onProgress);
     this.activeProvider = provider;
     return provider;

@@ -104,6 +104,22 @@ export interface Token {
   firstTokenLatencyMs?: number;
   /** Emitted when generation state changes (e.g. "thinking" → "answering") */
   state?: "thinking" | "answering";
+  /**
+   * Present on step-boundary tokens emitted by the multi-agent planner.
+   * Consumers can use these to render progress indicators in the UI.
+   */
+  step?: {
+    /** 0-based index of this step in the ReAct loop */
+    index: number;
+    /** Total number of steps — undefined in ReAct mode (not known upfront) */
+    total?: number;
+    /** Human-readable label (e.g. "Standardise procedure") */
+    label: string;
+    /** Agent capability ID (e.g. "battery-agent") */
+    agentId: string;
+    /** "start" emitted before the agent runs, "done" after it finishes */
+    event: "start" | "done";
+  };
 }
 
 // ─── Provider Interface ───────────────────────────────────────────────────────

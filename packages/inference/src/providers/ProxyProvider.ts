@@ -124,6 +124,8 @@ export class ProxyProvider implements InferenceProvider {
       signal,
     });
 
+    console.log("[ProxyProvider] →", this.endpointUrl, "model:", this.modelName, "status:", res.status);
+
     if (!res.ok) {
       let errorMsg = `Proxy error: ${res.status}`;
       try {
@@ -153,10 +155,14 @@ export class ProxyProvider implements InferenceProvider {
 
       for (let line of lines) {
         line = line.trim();
-        if (!line.startsWith("data: ")) continue;
+        if (!line.startsWith("data: ")) {
+          if (line) console.log("[ProxyProvider] non-data line:", line);
+          continue;
+        }
 
         const data = line.slice(6);
         if (data === "[DONE]") {
+          console.log("[ProxyProvider] ✓ done. tokens:", numTokens);
           yield { text: "", isFinal: true, tps: this.tps };
           return;
         }
@@ -172,9 +178,11 @@ export class ProxyProvider implements InferenceProvider {
             this.outputTokens++;
             this.tps = (numTokens / (performance.now() - startTime)) * 1000;
             yield { text, isFinal: false, tps: this.tps };
+          } else {
+            console.log("[ProxyProvider] empty delta:", data.slice(0, 200));
           }
-        } catch {
-          // Malformed SSE chunk — skip
+        } catch (e) {
+          console.warn("[ProxyProvider] parse error:", data.slice(0, 200), e);
         }
       }
     }

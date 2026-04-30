@@ -9,7 +9,6 @@
     "build": "turbo build",
     "dev": "turbo dev",
     "dev:chrome": "turbo dev:chrome --filter=@agentix/wxt",
-    "dev:next": "turbo dev --filter=@agentix/nextjs",
     "lint": "turbo lint",
     "format": "turbo format",
     "typecheck": "turbo typecheck",

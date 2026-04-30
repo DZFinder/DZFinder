@@ -20,6 +20,36 @@ import {
   saveActiveChat,
   archiveActiveChat,
 } from "../store/chatHistoryStore";
+import {
+  DocumentParserRegistry,
+  PdfParser,
+  DocxParser,
+  XlsxParser,
+  PlainTextParser,
+} from "@agentix/document-parser";
+
+// Registry is initialised once (module-level) and reused across sends
+const docParserRegistry = new DocumentParserRegistry();
+docParserRegistry.register(new PdfParser());
+docParserRegistry.register(new DocxParser());
+docParserRegistry.register(new XlsxParser());
+docParserRegistry.register(new PlainTextParser());
+
+async function parseFilesToText(files: File[]): Promise<string> {
+  const parts: string[] = [];
+  for (const file of files) {
+    try {
+      const parsed = await docParserRegistry.parse(file);
+      const trimmed = parsed.text.trim();
+      if (trimmed) {
+        parts.push(`[Document: ${file.name}]\n${trimmed}\n[/Document]`);
+      }
+    } catch (err) {
+      console.warn(`[AgentiX] Failed to parse ${file.name}:`, err);
+    }
+  }
+  return parts.join("\n\n");
+}
 
 export function SidePanel() {
   const {
@@ -141,6 +171,7 @@ export function SidePanel() {
       switch (msg.type) {
         case "TOKEN": {
           const streamingId = useAppStore.getState().streamingMessageId;
+          console.log("[SP] TOKEN", { reqMatch: msg.requestId === currentRequestId.current, streamingId, len: msg.text?.length });
           if (streamingId && msg.requestId === currentRequestId.current) {
             const current = useAppStore.getState().messages.find((m) => m.id === streamingId);
             if (current) {
@@ -157,7 +188,15 @@ export function SidePanel() {
         }
         case "GENERATION_END": {
           const streamingId = useAppStore.getState().streamingMessageId;
+          console.log("[SP] GENERATION_END", { reqMatch: msg.requestId === currentRequestId.current, streamingId, cleanedLen: msg.cleanedOutput?.length });
           if (streamingId && msg.requestId === currentRequestId.current) {
+            // Backstop: ensure content is set from cleanedOutput in case TOKEN messages were missed
+            if (msg.cleanedOutput) {
+              const current = useAppStore.getState().messages.find((m) => m.id === streamingId);
+              if (current && (!current.content || current.content.length < msg.cleanedOutput.length)) {
+                updateStreamingMessage(streamingId, msg.cleanedOutput, current.thinkingContent);
+              }
+            }
             finalizeMessage(streamingId, msg.metrics);
             recordUsage(msg.metrics).catch(() => {/* non-fatal */});
             currentRequestId.current = null;
@@ -375,17 +414,26 @@ export function SidePanel() {
 
   const sendMessage = useCallback(async () => {
     const text = input.trim();
-    if (!text || status === "generating") return;
+    console.log("[SP] sendMessage clicked", { text, status });
+    if (!text || status === "generating") {
+      console.warn("[SP] sendMessage aborted", { hasText: !!text, status });
+      return;
+    }
 
     setInput("");
     setShowDropzone(false);
+
+    // Parse any attached files before adding the message so documentText is stored
+    const filesToParse = [...attachedFiles];
+    const documentText = filesToParse.length > 0 ? await parseFilesToText(filesToParse) : undefined;
 
     const userMessageId = crypto.randomUUID();
     addMessage({
       id: userMessageId,
       role: "user",
       content: text,
-      attachments: attachedFiles.map((f) => ({ name: f.name, type: f.type })),
+      attachments: filesToParse.map((f) => ({ name: f.name, type: f.type })),
+      documentText,
       timestamp: Date.now(),
     });
 
@@ -402,28 +450,38 @@ export function SidePanel() {
     currentRequestId.current = requestId;
     setStatus("generating");
 
+    // Build message list, injecting document text into content for messages that have it
     const allMessages = useAppStore
       .getState()
       .messages.filter((m) => !m.isStreaming)
-      .map((m) => ({ role: m.role, content: m.content }));
+      .map((m) => {
+        const content =
+          m.documentText
+            ? `${m.documentText}\n\n${m.content}`
+            : m.content;
+        return {
+          id: crypto.randomUUID(),
+          role: m.role as "user" | "assistant" | "system",
+          content,
+          timestamp: Date.now(),
+        };
+      });
 
     const swMsg: SWMessage = {
       type: "GENERATE",
       requestId,
       payload: {
-        messages: allMessages.map((m) => ({
-          id: crypto.randomUUID(),
-          role: m.role,
-          content: m.content,
-          timestamp: Date.now(),
-        })),
+        messages: allMessages,
         config: useAppStore.getState().generationConfig,
       },
     };
 
     try {
+      console.log("[SP] sending GENERATE to background", { requestId, msgCount: allMessages.length });
       await chrome.runtime.sendMessage(swMsg);
-    } catch {
+      console.log("[SP] GENERATE sendMessage resolved");
+    } catch (e) {
+      console.error("[SP] GENERATE sendMessage threw", e);
       setStatus("error", "Failed to send message to background worker");
     }
 
@@ -538,26 +596,18 @@ export function SidePanel() {
             {MODEL_LIST.find((m) => m.id === modelConfig.modelId)?.displayName ?? modelConfig.modelId}
           </span>
         </div>
-
-        {status === "loading-model" && (
-          <div className="flex items-center gap-1 text-xs text-blue-600 dark:text-blue-400 font-medium">
-            <Loader2 className="h-3.5 w-3.5 animate-spin" />
-            {Math.round(loadProgress * 100)}%
-          </div>
-        )}
-
-        <button
-          onClick={() => setSettingsOpen(!settingsOpen)}
-          className={cn(
-            "rounded-full p-1.5 transition-colors",
-            settingsOpen
-              ? "bg-blue-100 text-blue-600 dark:bg-blue-900/40 dark:text-blue-400"
-              : "text-slate-400 hover:bg-slate-100 hover:text-slate-700 dark:hover:bg-slate-800 dark:hover:text-slate-300",
-          )}
-          title="Settings"
-        >
-          <Settings className="h-[18px] w-[18px]" />
-        </button>
+          <button
+            onClick={() => setSettingsOpen(!settingsOpen)}
+            className={cn(
+              "rounded-full p-1.5 transition-colors",
+              settingsOpen
+                ? "bg-blue-100 text-blue-600 dark:bg-blue-900/40 dark:text-blue-400"
+                : "text-slate-400 hover:bg-slate-100 hover:text-slate-700 dark:hover:bg-slate-800 dark:hover:text-slate-300",
+            )}
+            title="Settings"
+          >
+            <Settings className="h-[18px] w-[18px]" />
+          </button>
 
         {/* Page context toggle */}
         <button
@@ -602,7 +652,7 @@ export function SidePanel() {
         </button>
       </header>
 
-      {/* Settings drawer */}
+      {/* Settings Panel */}
       <SettingsDrawer
         open={settingsOpen}
         onClose={() => setSettingsOpen(false)}

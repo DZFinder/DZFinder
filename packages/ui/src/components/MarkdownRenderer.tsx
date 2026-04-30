@@ -2,6 +2,8 @@
 
 import * as React from "react";
 import ReactMarkdown from "react-markdown";
+import { SimulationChart } from "./SimulationChart";
+import type { SimulationChartData } from "./SimulationChart";
 import remarkGfm from "remark-gfm";
 import remarkMath from "remark-math";
 import rehypeKatex from "rehype-katex";
@@ -186,6 +188,18 @@ export function MarkdownRenderer({ content, className }: MarkdownRendererProps) 
           }
           if (cls === "language-mermaid") {
             return <MermaidChart chart={String(children).replace(/\n$/, "")} />;
+          }
+          if (cls === "language-simulation-chart") {
+            try {
+              const chartData = JSON.parse(String(children).trim()) as SimulationChartData;
+              return <SimulationChart data={chartData} />;
+            } catch {
+              return (
+                <code className={cn("block overflow-x-auto px-9 py-8 bg-slate-100/80 dark:bg-slate-900 rounded-[1.5rem] text-[14.5px] font-mono shadow-inner border border-slate-200/80 dark:border-slate-800", cls)} {...props}>
+                  {children}
+                </code>
+              );
+            }
           }
           return <code className={cn("block overflow-x-auto px-9 py-8 bg-slate-100/80 dark:bg-slate-900 rounded-[1.5rem] text-[14.5px] font-mono shadow-inner border border-slate-200/80 dark:border-slate-800", cls)} {...props}>{children}</code>;
         },

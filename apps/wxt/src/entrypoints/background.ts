@@ -152,6 +152,7 @@ async function handleMessage(
   message: SWMessage,
   sendResponse: (response: unknown) => void,
 ): Promise<void> {
+  console.log("[BG] handleMessage type:", message.type);
   switch (message.type) {
     case "LOAD_MODEL": {
       console.log("[Background] Received LOAD_MODEL:", message.payload);
@@ -342,9 +343,11 @@ async function runGeneration(
     }
     cleanedOutput += token.text;
     if (requestId) {
+      console.log("[BG] sending TOKEN", { reqId: requestId, len: token.text.length, preview: token.text.slice(0, 30) });
       sendToSidePanel({ type: "TOKEN", text: token.text, state: token.state, requestId });
     }
   }
 
+  console.log("[BG] runGeneration done, cleanedOutput length:", cleanedOutput.length);
   return { cleanedOutput, tps };
 }

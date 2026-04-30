@@ -1,13 +1,23 @@
 ﻿"use client";
 
 import * as React from "react";
-import { Sparkles, CircleUser } from "lucide-react";
+import { Sparkles, CircleUser, CheckCircle2, Loader2 } from "lucide-react";
 import { cn } from "../lib/utils";
 import { MarkdownRenderer } from "./MarkdownRenderer";
 import { ThinkingBlock } from "./ThinkingBlock";
 import { FeedbackButtons } from "./FeedbackButtons";
 import { TpsWidget } from "./TpsWidget";
 import type { ProviderMetrics } from "@agentix/inference";
+
+export interface AgentStepStatus {
+  index: number;
+  /** Not known upfront in ReAct mode */
+  total?: number;
+  label: string;
+  agentId: string;
+  /** "running" while the agent is working, "done" when finished */
+  status: "running" | "done";
+}
 
 export interface ChatBubbleMessage {
   id: string;
@@ -17,7 +27,11 @@ export interface ChatBubbleMessage {
   isStreaming?: boolean;
   metrics?: Partial<ProviderMetrics>;
   attachments?: Array<{ name: string; type: string }>;
+  /** Parsed text from attached documents — injected into LLM context but not displayed */
+  documentText?: string;
   timestamp: number;
+  /** Present during / after a multi-agent plan execution */
+  agentSteps?: AgentStepStatus[];
 }
 
 interface ChatBubbleProps {
@@ -53,11 +67,34 @@ export function ChatBubble({ message, onFeedback, className }: ChatBubbleProps) 
             />
           )}
 
-          {/* Content — no bubble, straight text */}
-          <div className="px-6 py-4 text-[16px] leading-[1.85] w-full min-w-0 flow-root">
+          {/* Multi-agent step progress */}
+          {message.agentSteps && message.agentSteps.length > 0 && (
+            <div className="flex flex-col gap-1 rounded-xl border border-slate-200/60 dark:border-slate-700/60 bg-slate-50/60 dark:bg-slate-900/40 px-4 py-3 text-sm">
+              <p className="text-xs font-semibold uppercase tracking-wide text-slate-400 dark:text-slate-500 mb-1">
+                Multi-agent plan
+              </p>
+              {message.agentSteps.map((s) => (
+                <div key={s.index} className="flex items-center gap-2 text-slate-600 dark:text-slate-300">
+                  {s.status === "done" ? (
+                    <CheckCircle2 className="h-3.5 w-3.5 shrink-0 text-emerald-500" />
+                  ) : (
+                    <Loader2 className="h-3.5 w-3.5 shrink-0 text-blue-500 animate-spin" />
+                  )}
+                  <span className="font-medium">{s.index + 1}.</span>
+                  <span>{s.label}</span>
+                  {s.status === "running" && (
+                    <span className="text-xs text-slate-400 italic">working…</span>
+                  )}
+                </div>
+              ))}
+            </div>
+          )}
+
+          {/* Main response content */}
+          <div className="prose prose-sm dark:prose-invert max-w-none text-[14.5px] leading-[1.7]">
             <MarkdownRenderer content={message.content} />
-            {message.isStreaming && (
-              <span className="inline-block w-1.5 h-4 bg-blue-500 ml-0.5 animate-pulse rounded-sm align-middle" />
+            {message.isStreaming && !message.content && (
+              <span className="inline-block w-1.5 h-4 bg-current ml-0.5 animate-pulse rounded-sm align-middle" />
             )}
           </div>
 
