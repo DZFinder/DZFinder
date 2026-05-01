@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
-import { ExternalLink, Cpu, Zap } from "lucide-react";
+import { ExternalLink, Cpu, Zap, FileText, Globe } from "lucide-react";
 import type { SWMessage } from "@agentix/inference";
 
 export function Popup() {
@@ -29,7 +29,20 @@ export function Popup() {
   };
 
   return (
-    <div className="flex flex-col gap-3 p-4 bg-background text-foreground min-w-[240px]">
+    <div className="flex flex-col gap-3 p-4 bg-background text-foreground min-w-[250px]">
+      {/* Header Info */}
+      <div className="flex items-center justify-between border-b pb-2 mb-1">
+         <span className="text-xs font-semibold text-slate-500 tracking-wide">Hafid</span>
+         <a 
+            href="mailto:user.feedback@example.com?subject=AgentiX%20Wish%20List" 
+            title="Register wishes / user feedback"
+            className="flex items-center gap-1 text-slate-400 hover:text-slate-600 transition-colors"
+          >
+            <FileText className="w-3.5 h-3.5" />
+            <span className="text-[10px] font-medium uppercase tracking-wider">Feedback</span>
+         </a>
+      </div>
+
       {/* Logo + Status */}
       <div className="flex items-center gap-2">
         <span className="text-base font-bold text-primary">AgentiX</span>

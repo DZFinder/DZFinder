@@ -19,6 +19,7 @@ export default defineConfig({
       "scripting",
       "contextMenus",
       "unlimitedStorage",
+      "identity"
     ],
     host_permissions: ["<all_urls>"],
     side_panel: {

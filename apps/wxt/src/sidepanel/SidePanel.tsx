@@ -589,15 +589,22 @@ export function SidePanel() {
           <span className="text-[12px] font-bold tracking-wide">AgentiX</span>
         </div>
 
-        {/* Active model pill */}
-        <div className="flex-1 min-w-0">
-          <span className="inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-slate-50 px-2.5 py-0.5 text-xs font-medium text-slate-600 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300 truncate max-w-full">
-            <span className="h-1.5 w-1.5 rounded-full bg-green-400 shrink-0" />
-            {MODEL_LIST.find((m) => m.id === modelConfig.modelId)?.displayName ?? modelConfig.modelId}
-          </span>
+        <div className="flex-1 min-w-0"></div>
+        
+        {/* User Name & Feedback Icon */}
+        <div className="flex items-center justify-end gap-2 text-slate-500 dark:text-slate-400">
+          <span className="text-xs font-medium tracking-wide">Hafid</span>
+          <a 
+            href="mailto:user.feedback@example.com?subject=AgentiX%20Wish%20List" 
+            title="Register wishes / user feedback"
+            className="flex items-center justify-center p-1.5 rounded-md hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
+          >
+            <FileText className="w-4 h-4" />
+          </a>
         </div>
-          <button
-            onClick={() => setSettingsOpen(!settingsOpen)}
+
+        <button
+          onClick={() => setSettingsOpen(!settingsOpen)}
             className={cn(
               "rounded-full p-1.5 transition-colors",
               settingsOpen
@@ -700,11 +707,19 @@ export function SidePanel() {
 
       {/* Active tab banner */}
       {activeTab && (
-        <div className="flex items-center justify-center gap-2 px-3 py-2 bg-blue-50/50 border-b border-blue-100/50 text-xs text-blue-700 font-medium dark:bg-blue-950/20 dark:border-blue-900/30 dark:text-blue-300 backdrop-blur-sm z-[5]">
-          {activeTab.favIconUrl && (
-            <img src={activeTab.favIconUrl} className="h-3.5 w-3.5 rounded-sm shadow-sm ring-1 ring-blue-200/50" alt="" />
-          )}
-          <span className="truncate max-w-[80%]">{activeTab.title ?? "Active tab"}</span>
+        <div className="flex flex-col gap-1 px-3 py-2 bg-blue-50/50 border-b border-blue-100/50 text-xs text-blue-700 font-medium dark:bg-blue-950/20 dark:border-blue-900/30 dark:text-blue-300 backdrop-blur-sm z-[5]">
+          <div className="flex items-center justify-center gap-2">
+            {activeTab.favIconUrl && (
+              <img src={activeTab.favIconUrl} className="h-3.5 w-3.5 rounded-sm shadow-sm ring-1 ring-blue-200/50" alt="" />
+            )}
+            <span className="truncate max-w-[80%]">{activeTab.title ?? "Active tab"}</span>
+          </div>
+          <div className="flex items-center justify-center mt-1">
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-slate-50 px-2.5 py-0.5 text-[10px] font-medium text-slate-600 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300 truncate max-w-full shadow-sm">
+              <span className="h-1.5 w-1.5 rounded-full bg-green-400 shrink-0" />
+              {MODEL_LIST.find((m) => m.id === modelConfig.modelId)?.displayName ?? modelConfig.modelId}
+            </span>
+          </div>
         </div>
       )}
 

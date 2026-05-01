@@ -42,6 +42,7 @@ const globals = {
   "defineWxtPlugin": true,
   "fakeBrowser": true,
   "getAppConfig": true,
+  "handleInferenceRequest": true,
   "injectScript": true,
   "storage": true,
   "useAppConfig": true
