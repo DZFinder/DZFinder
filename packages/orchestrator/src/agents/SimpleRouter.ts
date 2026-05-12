@@ -65,11 +65,21 @@ export class SimpleRouter {
       return pick("pybamm-agent");
     }
 
+    // ── Hardware / Cell & Module Inventory ────────────────────────────────
+    if (
+      /\b(inventory|volvo\s*id|supplier|test\s*object|hardware|specifications?|specs|nominal\s*capacity|cell|module)\b/i.test(text)
+    ) {
+      return pick("cell-module-inventory-agent");
+    }
+
     // ── Maccor / test equipment ───────────────────────────────────────────
     if (/\b(maccor|cycler|test\s*protocol|charge|discharge|rest\s*step)\b/.test(text)) {
       return pick("maccor-agent");
     }
-
+    // ── Standards Projection ──────────────────────────────────────────────────
+    if (/\b(standard|project|guideline|tvs|requirement|gap\s*analysis|compliance|test\s*request|verification)\b/.test(text)) {
+      return pick("projection-agent");
+    }
     // ── Default: general conversation ─────────────────────────────────────
     return "general-agent";
   }

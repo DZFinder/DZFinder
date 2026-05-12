@@ -27,6 +27,8 @@ export interface ChatBubbleMessage {
   isStreaming?: boolean;
   metrics?: Partial<ProviderMetrics>;
   attachments?: Array<{ name: string; type: string }>;
+  /** Base64 native image data URLs to pass directly to vision models */
+  nativeImages?: string[];
   /** Parsed text from attached documents — injected into LLM context but not displayed */
   documentText?: string;
   timestamp: number;

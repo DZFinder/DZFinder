@@ -1,4 +1,5 @@
 export { Orchestrator } from "./Orchestrator.ts";
+export * from "./goap/index.ts";
 export type { AgentIntent, RouteDecision, AgentCapability, AgentRequest, AgentSkill, PlanStep, ExecutionPlan, StepResult, Observation, ReActDecision } from "./types.ts";
 export { BaseAgent } from "./agents/BaseAgent.ts";
 export { SimpleRouter } from "./agents/SimpleRouter.ts";
@@ -12,3 +13,5 @@ export { GitHubAgent } from "./agents/GitHubAgent.ts";
 export { BatteryAgent } from "./agents/BatteryAgent.ts";
 export { PyBaMMAgent } from "./agents/PyBaMMAgent.ts";
 export { MaccorAgent } from "./agents/MaccorAgent.ts";
+export { CellModuleInventoryAgent } from "./agents/CellModuleInventoryAgent.ts";
+export { ProjectionAgent } from './agents/ProjectionAgent.ts';

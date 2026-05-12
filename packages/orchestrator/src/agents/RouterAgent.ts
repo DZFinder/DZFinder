@@ -11,10 +11,22 @@ const ROUTER_SYSTEM_PROMPT = `You are an intent classifier for an AI assistant. 
 - GITHUB_ANALYSIS: Analyzing GitHub repositories, code structure, or pull requests
 - BATTERY_CELL_PROCEDURE: Converting, standardizing, or analyzing battery test procedures, charge/discharge cycles, rest periods, CCCV steps, or any battery testing protocol
 - PYBAMM_SIMULATION: Simulating a battery test profile or procedure, generating a battery simulation, running a PyBaMM simulation, visualising simulation results, translating a test procedure into PyBaMM experiment steps, or any request that involves simulating battery behaviour. IMPORTANT: if the user says "run the simulation", "simulate this", "simulate it", "run it", "simulate this test/procedure" — even as a short follow-up — always classify as PYBAMM_SIMULATION.
+- CELL_MODULE_INVENTORY: Questions about hardware, test objects, cell or module specifications. Examples: "what is the nominal capacity of CELLT505?", "who supplies component 1234?", "project details for module X", "search inventory for Y". If the user asks for properties (like size, weight, cell spec, location, nominal capacity) of any specific alphanumeric identifier, route to this!
 - MACCOR_SCRIPT: Generating a Maccor cycler script or procedure file (.000 XML or tabular CSV) from a battery test procedure, configuring Maccor step types, end conditions, safety limits, or reporting
+- SKILL_MANAGEMENT: Creating, editing, updating, removing, or patching an AI agent skill, workflow, or procedural instruction stored in the workspace knowledge base.
 
 Respond ONLY with a valid JSON object in this exact format, nothing else:
-{"intent": "<INTENT>", "confidence": <0.0-1.0>, "delegateTo": "<agent-id>"}
+{
+  "tasks": [
+    {
+      "intent": "<INTENT>",
+      "confidence": <0.0-1.0>,
+      "delegateTo": "<agent-id>",
+      "goal": "<what this specific task aims to achieve based on the user's prompt>"
+    }
+  ]
+}
+If the user's request contains multiple independent instructions, return multiple tasks. Otherwise, return just one.
 
 Agent IDs:
 - GENERAL_CHAT → "general-agent"
@@ -25,7 +37,9 @@ Agent IDs:
 - GITHUB_ANALYSIS → "github-agent"
 - BATTERY_CELL_PROCEDURE → "battery-agent"
 - PYBAMM_SIMULATION → "pybamm-agent"
-- MACCOR_SCRIPT → "maccor-agent"`;
+- CELL_MODULE_INVENTORY → "cell-module-inventory-agent"
+- MACCOR_SCRIPT → "maccor-agent"
+- SKILL_MANAGEMENT → "skill-manager-agent"`;
 
 const INTENT_TO_AGENT: Record<AgentIntent, string> = {
   GENERAL_CHAT: "general-agent",
@@ -36,13 +50,18 @@ const INTENT_TO_AGENT: Record<AgentIntent, string> = {
   GITHUB_ANALYSIS: "github-agent",
   BATTERY_CELL_PROCEDURE: "battery-agent",
   PYBAMM_SIMULATION: "pybamm-agent",
+  CELL_MODULE_INVENTORY: "cell-module-inventory-agent",
   MACCOR_SCRIPT: "maccor-agent",
+  SKILL_MANAGEMENT: "skill-manager-agent",
 };
 
 const FALLBACK_DECISION: RouteDecision = {
-  intent: "GENERAL_CHAT",
-  confidence: 1.0,
-  delegateTo: "general-agent",
+  tasks: [{
+    intent: "GENERAL_CHAT",
+    confidence: 1.0,
+    delegateTo: "general-agent",
+    goal: "Handle general request"
+  }]
 };
 
 // ── Keyword pre-filters (bypass LLM routing for unambiguous intents) ──────────
@@ -51,17 +70,17 @@ const KEYWORD_RULES: Array<{ pattern: RegExp; decision: RouteDecision }> = [
   {
     // Simulation trigger — short imperative phrases about running a simulation
     pattern: /\b(run|execute|start|do|perform)\s+(the\s+)?(pybamm\s+)?sim(ulation)?s?\b|\bsimulate\s+(this|it|the\s+test|the\s+(procedure|protocol)|battery)\b|\brun\s+(it|this)\b/i,
-    decision: { intent: "PYBAMM_SIMULATION", confidence: 0.95, delegateTo: "pybamm-agent" },
+    decision: { tasks: [{ intent: "PYBAMM_SIMULATION", confidence: 0.95, delegateTo: "pybamm-agent", goal: "Run a PyBaMM simulation" }] },
   },
   {
     // Maccor script generation
     pattern: /\b(generate|create|build|write|export)\s+(a\s+)?(maccor|\.000|cycler)\s+(script|procedure|file)\b/i,
-    decision: { intent: "MACCOR_SCRIPT", confidence: 0.95, delegateTo: "maccor-agent" },
+    decision: { tasks: [{ intent: "MACCOR_SCRIPT", confidence: 0.95, delegateTo: "maccor-agent", goal: "Generate Maccor script" }] },
   },
   {
     // GitHub analysis
     pattern: /\bgithub\.com\/[^\s]+\b/i,
-    decision: { intent: "GITHUB_ANALYSIS", confidence: 0.95, delegateTo: "github-agent" },
+    decision: { tasks: [{ intent: "GITHUB_ANALYSIS", confidence: 0.95, delegateTo: "github-agent", goal: "Analyze GitHub repository" }] },
   },
 ];
 
@@ -138,22 +157,36 @@ export class RouterAgent {
         }
       }
 
-      const jsonMatch = rawResponse.match(/\{[^}]+\}/);
+      const jsonMatch = rawResponse.match(/\{[\s\S]*\}/);
       if (!jsonMatch) return FALLBACK_DECISION;
 
-      const parsed = JSON.parse(jsonMatch[0]) as {
-        intent: AgentIntent;
-        confidence: number;
-        delegateTo: string;
-      };
+      const parsed = JSON.parse(jsonMatch[0]);
+      
+      if (parsed.tasks && Array.isArray(parsed.tasks)) {
+        return {
+          tasks: parsed.tasks.map((t: any) => {
+            const intent = t.intent in INTENT_TO_AGENT ? (t.intent as AgentIntent) : ("GENERAL_CHAT" as AgentIntent);
+            return {
+              intent,
+              confidence: t.confidence ?? 0.8,
+              delegateTo: INTENT_TO_AGENT[intent],
+              goal: t.goal
+            };
+          })
+        };
+      } else if (parsed.intent) {
+        // Fallback for single-intent response
+        const intent = parsed.intent in INTENT_TO_AGENT ? (parsed.intent as AgentIntent) : ("GENERAL_CHAT" as AgentIntent);
+        return {
+          tasks: [{
+            intent,
+            confidence: parsed.confidence ?? 0.8,
+            delegateTo: INTENT_TO_AGENT[intent]
+          }]
+        };
+      }
 
-      const intent = parsed.intent in INTENT_TO_AGENT ? parsed.intent : "GENERAL_CHAT";
-
-      return {
-        intent,
-        confidence: parsed.confidence ?? 0.8,
-        delegateTo: INTENT_TO_AGENT[intent],
-      };
+      return FALLBACK_DECISION;
     } catch {
       return FALLBACK_DECISION;
     }

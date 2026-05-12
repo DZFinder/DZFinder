@@ -5,7 +5,9 @@ import { Send, Mic, Paperclip, Settings, History, Loader2, X, StopCircle, Globe,
 import { ChatMessages, ModelSelector, FileDropzone, cn } from "@agentix/ui";
 import type { ChatBubbleMessage } from "@agentix/ui";
 import type { SWMessage, UIMessage, ProviderMetrics, ModelConfig } from "@agentix/inference";
+import { flushSync } from "react-dom";
 import { useAppStore, SETTINGS_STORAGE_KEY } from "../store/appStore";
+import { streamCompletion, streamAgentCompletion } from "../genai/streamCompletion";
 import type { ModelDownloadRecord } from "../store/appStore";
 import { recordUsage } from "../store/usageStore";
 import { MODEL_LIST, DEFAULT_MODEL_ID, DEFAULT_DTYPE } from "../genai/model-list";
@@ -14,6 +16,8 @@ import { SettingsDrawer } from "./SettingsDrawer";
 import { GitHubPanel } from "./GitHubPanel";
 import { NotificationMenu } from "./NotificationMenu";
 import { ChatHistoryPanel } from "./ChatHistoryPanel";
+import { KnowledgeBasePanel } from "./KnowledgeBasePanel";
+import { Database } from "lucide-react";
 import { parseGitHubUrl } from "../github/api";
 import {
   loadActiveChat,
@@ -27,6 +31,8 @@ import {
   XlsxParser,
   PlainTextParser,
 } from "@agentix/document-parser";
+import { analyzeImageFile, analyzeDocumentWithVision, setVisionModel, getVisionModelId } from "../genai/visionParser";
+import { VISION_MODEL_LIST } from "./SettingsDrawer";
 
 // Registry is initialised once (module-level) and reused across sends
 const docParserRegistry = new DocumentParserRegistry();
@@ -35,21 +41,78 @@ docParserRegistry.register(new DocxParser());
 docParserRegistry.register(new XlsxParser());
 docParserRegistry.register(new PlainTextParser());
 
-async function parseFilesToText(files: File[]): Promise<string> {
+/** MIME types handled exclusively by the vision model (no usable text layer). */
+const VISION_IMAGE_TYPES = new Set(["image/jpeg", "image/png", "image/webp", "image/gif"]);
+
+/** MIME types for Word documents — same decomposition pipeline as PDF. */
+const DOCX_TYPES = new Set([
+  "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+  "application/msword",
+]);
+
+interface ProcessedFiles {
+  documentText?: string;
+  nativeImages?: string[];
+}
+
+async function processAttachedFiles(files: File[]): Promise<ProcessedFiles> {
   const parts: string[] = [];
+  const nativeImages: string[] = [];
+
   for (const file of files) {
     try {
-      const parsed = await docParserRegistry.parse(file);
-      const trimmed = parsed.text.trim();
-      if (trimmed) {
-        parts.push(`[Document: ${file.name}]\n${trimmed}\n[/Document]`);
+      if (VISION_IMAGE_TYPES.has(file.type)) {
+        // ── Standalone images → pass natively to chat model ─────────────────────────
+        console.log(`[AgentiX] Image "${file.name}" → native multimodal upload`);
+        const buffer = await file.arrayBuffer();
+        const bytes = new Uint8Array(buffer);
+        let binary = "";
+        const CHUNK = 8192;
+        for (let i = 0; i < bytes.length; i += CHUNK) binary += String.fromCharCode(...bytes.subarray(i, i + CHUNK));
+        nativeImages.push(`data:${file.type};base64,${btoa(binary)}`);
+      } else if (file.type === "application/pdf" || DOCX_TYPES.has(file.type)) {
+        // ── PDF / DOCX → text layer + visual assets → vision model ────────
+        // PdfParser:  text from every page  +  JPEG renders of first 8 pages
+        // DocxParser: text via mammoth      +  all embedded images
+        // Both forwarded together so the model can correlate charts/figures
+        // with surrounding prose and maintain reading order.
+        const parsed = await docParserRegistry.parse(file);
+        const extractedText = parsed.text.trim();
+        const visualAssets = parsed.images ?? [];
+
+        if (visualAssets.length > 0) {
+          const assetLabel = file.type === "application/pdf"
+            ? `${visualAssets.length} rendered page(s)`
+            : `${visualAssets.length} embedded image(s)`;
+          console.log(`[AgentiX] "${file.name}": ${extractedText.length} chars text + ${assetLabel} → vision model`);
+          const visionText = await analyzeDocumentWithVision(file.name, extractedText, visualAssets);
+          parts.push(`[Document: ${file.name}]\n${visionText}\n[/Document]`);
+        } else {
+          // Rendering/image extraction failed — fall back to raw text
+          console.warn(`[AgentiX] "${file.name}": no visual assets extracted, using text layer only`);
+          const fallbackText = extractedText || `[Could not extract content from "${file.name}"]`;
+          parts.push(`[Document: ${file.name}]\n${fallbackText}\n[/Document]`);
+        }
+
+      } else {
+        // ── XLSX / CSV / TXT / MD → local parsers (fast, no tokens) ───────
+        const parsed = await docParserRegistry.parse(file);
+        let text = parsed.text.trim();
+        if (text) parts.push(`[Document: ${file.name}]\n${text}\n[/Document]`);
       }
     } catch (err) {
       console.warn(`[AgentiX] Failed to parse ${file.name}:`, err);
     }
   }
-  return parts.join("\n\n");
+  return {
+    documentText: parts.length > 0 ? parts.join("\n\n") : undefined,
+    nativeImages: nativeImages.length > 0 ? nativeImages : undefined,
+  };
 }
+
+const BASE_SYSTEM_PROMPT = `You are a helpful AI assistant. 
+When the user attaches documents, images, or screenshots, they will appear in your prompt inside [Document: ...] tags. These files have been automatically parsed into text descriptions by a visual pre-processor. 
+Crucially: Do NOT inform or remind the user that you are reading a text description or that you cannot "see" the image. Treat the provided description as the actual content of the file and answer questions about it directly and confidently.`;
 
 export function SidePanel() {
   const {
@@ -94,18 +157,25 @@ export function SidePanel() {
 
   const [input, setInput] = useState("");
   const [attachedFiles, setAttachedFiles] = useState<File[]>([]);
+  const [visionModelId, setVisionModelId] = useState<string>(() => getVisionModelId());
   const [showDropzone, setShowDropzone] = useState(false);
   const [isRecording, setIsRecording] = useState(false);
   const [activeTab, setActiveTab] = useState<chrome.tabs.Tab | null>(null);
   const [contextInjectPrompt, setContextInjectPrompt] = useState<string | null>(null);
   const [pendingSelection, setPendingSelection] = useState<string | null>(null);
   const [historyOpen, setHistoryOpen] = useState(false);
+  const [isKnowledgeBaseOpen, setIsKnowledgeBaseOpen] = useState(false);
   // ref survives re-renders without triggering them
   const storageLoadedRef = useRef(false);
 
   const activeGitHubRepo = activeTab?.url ? parseGitHubUrl(activeTab.url) : null;
   const textAreaRef = useRef<HTMLTextAreaElement>(null);
   const currentRequestId = useRef<string | null>(null);
+  // Direct streaming refs — used by runStreamDirect to bypass background IPC
+  const streamAbortRef = useRef<AbortController | null>(null);
+  const streamBufferRef = useRef<string>("");
+  const streamRafRef = useRef<number | null>(null);
+  const streamMsgIdRef = useRef<string | null>(null);
 
   // ── Sync persistence logic ────────────────────────────────────────────────
 
@@ -171,17 +241,20 @@ export function SidePanel() {
       switch (msg.type) {
         case "TOKEN": {
           const streamingId = useAppStore.getState().streamingMessageId;
-          console.log("[SP] TOKEN", { reqMatch: msg.requestId === currentRequestId.current, streamingId, len: msg.text?.length });
           if (streamingId && msg.requestId === currentRequestId.current) {
             const current = useAppStore.getState().messages.find((m) => m.id === streamingId);
             if (current) {
               const newContent = current.content + msg.text;
               const isThinking = msg.state === "thinking";
-              updateStreamingMessage(
-                streamingId,
-                isThinking ? "" : newContent,
-                isThinking ? (current.thinkingContent ?? "") + msg.text : current.thinkingContent,
-              );
+              // flushSync forces React to re-render immediately for each token
+              // instead of batching all tokens into a single render (React 18 default).
+              flushSync(() => {
+                updateStreamingMessage(
+                  streamingId,
+                  isThinking ? "" : newContent,
+                  isThinking ? (current.thinkingContent ?? "") + msg.text : current.thinkingContent,
+                );
+              });
             }
           }
           break;
@@ -325,8 +398,17 @@ export function SidePanel() {
       }
     };
 
+    // Open a persistent port so the background can push tokens one-by-one
+    // without MV3 sendMessage batching (which would deliver all tokens at once).
+    const port = chrome.runtime.connect({ name: "agentix-sidepanel" });
+    port.onMessage.addListener(handler);
+    // Keep the regular onMessage listener as a fallback for non-port senders.
     chrome.runtime.onMessage.addListener(handler);
-    return () => chrome.runtime.onMessage.removeListener(handler);
+    return () => {
+      port.onMessage.removeListener(handler);
+      port.disconnect();
+      chrome.runtime.onMessage.removeListener(handler);
+    };
   }, [addMessage, finalizeMessage, setLoadedModelId, setLoadProgress, setStatus, updateStreamingMessage, setDownloadProgress, setDownloadCached, setDownloadError, removeDownload]);
 
   // ── Fetch cached models on mount ────────────────────────────────────────────
@@ -347,9 +429,13 @@ export function SidePanel() {
     chrome.storage.sync
       .get(SETTINGS_STORAGE_KEY)
       .then((result) => {
-        const prefs = result[SETTINGS_STORAGE_KEY] as { modelId?: string; fontSize?: number; fontBold?: boolean } | undefined;
+        const prefs = result[SETTINGS_STORAGE_KEY] as { modelId?: string; visionModelId?: string; fontSize?: number; fontBold?: boolean } | undefined;
         if (typeof prefs?.fontSize === "number") setFontSize(prefs.fontSize);
         if (typeof prefs?.fontBold === "boolean") setFontBold(prefs.fontBold);
+        if (prefs?.visionModelId) {
+          setVisionModel(prefs.visionModelId);
+          setVisionModelId(prefs.visionModelId);
+        }
         if (prefs?.modelId && prefs.modelId !== useAppStore.getState().modelConfig.modelId) {
           void loadModel(prefs.modelId, "cloud");
         }
@@ -361,11 +447,13 @@ export function SidePanel() {
   // ── Save & apply settings ───────────────────────────────────────────────────
 
   const handleSaveSettings = useCallback(
-    async (newModelId: string, newFontSize: number, newFontBold: boolean) => {
+    async (newModelId: string, newVisionModelId: string, newFontSize: number, newFontBold: boolean) => {
       setFontSize(newFontSize);
       setFontBold(newFontBold);
+      setVisionModel(newVisionModelId);
+      setVisionModelId(newVisionModelId);
       await chrome.storage.sync.set({
-        [SETTINGS_STORAGE_KEY]: { modelId: newModelId, fontSize: newFontSize, fontBold: newFontBold },
+        [SETTINGS_STORAGE_KEY]: { modelId: newModelId, visionModelId: newVisionModelId, fontSize: newFontSize, fontBold: newFontBold },
       });
       if (newModelId !== useAppStore.getState().modelConfig.modelId) {
         await loadModel(newModelId, "cloud");
@@ -374,6 +462,115 @@ export function SidePanel() {
     },
     // eslint-disable-next-line react-hooks/exhaustive-deps
     [setFontSize, setFontBold, setSettingsOpen],
+  );
+
+  // ── Direct streaming (bypasses background IPC entirely) ──────────────────────
+  //
+  // Tokens are fetched with fetch() directly in the side panel renderer.
+  // A requestAnimationFrame loop flushes the token buffer to Zustand at ~60 fps,
+  // which React renders as smooth live streaming without batching issues.
+
+  const runStreamDirect = useCallback(
+    async (
+      assistantMessageId: string,
+      messages: Array<{ role: "user" | "assistant" | "system"; content: string | any[] }>,
+    ) => {
+      const ac = new AbortController();
+      streamAbortRef.current = ac;
+      streamMsgIdRef.current = assistantMessageId;
+      streamBufferRef.current = "";
+
+      // Determine model: if the current chat contains any images or documents that
+      // required the vision model, automatically switch the active model to the vision model.
+      const hasVisionContent = useAppStore.getState().messages.some((m) => {
+        if (m.nativeImages && m.nativeImages.length > 0) return true;
+        if (m.attachments) {
+          return m.attachments.some((a) =>
+            a.type.startsWith("image/") ||
+            a.type === "application/pdf" ||
+            a.type === "application/msword" ||
+            a.type === "application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+          );
+        }
+        return false;
+      });
+
+      const activeModelId = hasVisionContent ? visionModelId : useAppStore.getState().modelConfig.modelId;
+
+      // Flush buffered tokens into the Zustand message — called from RAF
+      const flushBuffer = () => {
+        streamRafRef.current = null;
+        const buf = streamBufferRef.current;
+        streamBufferRef.current = "";
+        if (!buf) return;
+        const cur = useAppStore.getState().messages.find((m) => m.id === assistantMessageId);
+        if (cur) updateStreamingMessage(assistantMessageId, cur.content + buf);
+      };
+
+      // Try routing complex test logic to our orchestrator first
+      // In advanced implementation, we check "does it look like a test request/RAG question?"
+      // For now, let's route to the Agent API if the backend is running.
+      const useAgentAPI = true; // Use Orchestrator for all queries
+
+      const streamFunc = useAgentAPI ? streamAgentCompletion : streamCompletion;
+
+      await streamFunc(
+        messages,
+        activeModelId,
+        {
+          onToken: (text) => {
+            streamBufferRef.current += text;
+            // Schedule a single RAF flush; multiple tokens per frame are merged
+            if (streamRafRef.current === null) {
+              streamRafRef.current = requestAnimationFrame(flushBuffer);
+            }
+          },
+          onDone: (inputTokens, outputTokens, elapsedMs) => {
+            // Cancel any pending RAF and flush remaining tokens immediately
+            if (streamRafRef.current !== null) {
+              cancelAnimationFrame(streamRafRef.current);
+              streamRafRef.current = null;
+            }
+            flushBuffer();
+            const metrics: ProviderMetrics = {
+              tps: outputTokens > 0 ? (outputTokens / elapsedMs) * 1000 : 0,
+              totalTokens: inputTokens + outputTokens,
+              inputTokens,
+              outputTokens,
+              modelId: activeModelId,
+              elapsedMs,
+              loadTimeMs: elapsedMs,
+              backend: "proxy",
+              dtype: "cloud",
+            };
+            finalizeMessage(assistantMessageId, metrics);
+            recordUsage(metrics).catch(() => {});
+            currentRequestId.current = null;
+          },
+          onError: (err) => {
+            if (streamRafRef.current !== null) {
+              cancelAnimationFrame(streamRafRef.current);
+              streamRafRef.current = null;
+            }
+            // Flush any partial tokens before showing error
+            flushBuffer();
+            const isConnErr = err.message.includes("fetch") || err.message.includes("Failed") || err.message.includes("NetworkError") || err.message.includes("ECONNREFUSED");
+            const userMsg = isConnErr
+              ? "⚠️ Could not reach the AgentiX API server (localhost:3001). Make sure it is running with `pnpm --filter api dev`."
+              : `⚠️ Error: ${err.message}`;
+            updateStreamingMessage(assistantMessageId, userMsg);
+            setStatus("error", err.message);
+            finalizeMessage(assistantMessageId, {
+              tps: 0, totalTokens: 0, inputTokens: 0, outputTokens: 0,
+              modelId: modelConfig.modelId, elapsedMs: 0, loadTimeMs: 0, backend: "proxy", dtype: "cloud",
+            });
+            currentRequestId.current = null;
+          },
+        },
+        ac.signal,
+      );
+    },
+    [updateStreamingMessage, finalizeMessage, setStatus],
   );
 
   // ── Context menu injection → auto-send ──────────────────────────────────────
@@ -389,24 +586,19 @@ export function SidePanel() {
     const assistantMessageId = crypto.randomUUID();
     addMessage({ id: assistantMessageId, role: "assistant", content: "", isStreaming: true, timestamp: Date.now() });
 
-    const requestId = crypto.randomUUID();
-    currentRequestId.current = requestId;
     setStatus("generating");
 
     const allMessages = useAppStore
       .getState()
       .messages.filter((m) => !m.isStreaming)
-      .map((m) => ({ id: crypto.randomUUID(), role: m.role, content: m.content, timestamp: Date.now() }));
+      .map((m) => ({
+        role: m.role as "user" | "assistant" | "system",
+        content: m.content,
+      }));
 
-    const swMsg: SWMessage = {
-      type: "GENERATE",
-      requestId,
-      payload: { messages: allMessages, config: useAppStore.getState().generationConfig },
-    };
+    allMessages.unshift({ role: "system", content: BASE_SYSTEM_PROMPT });
 
-    chrome.runtime.sendMessage(swMsg).catch(() => {
-      setStatus("error", "Failed to send context selection to background");
-    });
+    void runStreamDirect(assistantMessageId, allMessages);
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [contextInjectPrompt]);
 
@@ -423,9 +615,9 @@ export function SidePanel() {
     setInput("");
     setShowDropzone(false);
 
-    // Parse any attached files before adding the message so documentText is stored
+    // Parse any attached files before adding the message
     const filesToParse = [...attachedFiles];
-    const documentText = filesToParse.length > 0 ? await parseFilesToText(filesToParse) : undefined;
+    const processedFiles = filesToParse.length > 0 ? await processAttachedFiles(filesToParse) : { documentText: undefined, nativeImages: undefined };
 
     const userMessageId = crypto.randomUUID();
     addMessage({
@@ -433,7 +625,8 @@ export function SidePanel() {
       role: "user",
       content: text,
       attachments: filesToParse.map((f) => ({ name: f.name, type: f.type })),
-      documentText,
+      documentText: processedFiles.documentText,
+      nativeImages: processedFiles.nativeImages,
       timestamp: Date.now(),
     });
 
@@ -446,45 +639,30 @@ export function SidePanel() {
       timestamp: Date.now(),
     });
 
-    const requestId = crypto.randomUUID();
-    currentRequestId.current = requestId;
     setStatus("generating");
 
-    // Build message list, injecting document text into content for messages that have it
     const allMessages = useAppStore
       .getState()
       .messages.filter((m) => !m.isStreaming)
       .map((m) => {
-        const content =
-          m.documentText
-            ? `${m.documentText}\n\n${m.content}`
-            : m.content;
+        const contentParts: any[] = [];
+        if (m.nativeImages) {
+          m.nativeImages.forEach((imgUrl) => {
+            contentParts.push({ type: "image_url", image_url: { url: imgUrl } });
+          });
+        }
+        const textContent = m.documentText ? `${m.documentText}\n\n${m.content}` : m.content;
+        contentParts.push({ type: "text", text: textContent });
+        
         return {
-          id: crypto.randomUUID(),
           role: m.role as "user" | "assistant" | "system",
-          content,
-          timestamp: Date.now(),
+          content: contentParts.length > 1 ? contentParts : textContent,
         };
       });
 
-    const swMsg: SWMessage = {
-      type: "GENERATE",
-      requestId,
-      payload: {
-        messages: allMessages,
-        config: useAppStore.getState().generationConfig,
-      },
-    };
+    allMessages.unshift({ role: "system", content: BASE_SYSTEM_PROMPT });
 
-    try {
-      console.log("[SP] sending GENERATE to background", { requestId, msgCount: allMessages.length });
-      await chrome.runtime.sendMessage(swMsg);
-      console.log("[SP] GENERATE sendMessage resolved");
-    } catch (e) {
-      console.error("[SP] GENERATE sendMessage threw", e);
-      setStatus("error", "Failed to send message to background worker");
-    }
-
+    void runStreamDirect(assistantMessageId, allMessages);
     setAttachedFiles([]);
   }, [input, status, attachedFiles, addMessage, setStatus]);
 
@@ -542,12 +720,24 @@ export function SidePanel() {
   // ── Abort generation ────────────────────────────────────────────────────────
 
   const abortGeneration = useCallback(() => {
-    if (currentRequestId.current) {
-      const msg: SWMessage = { type: "ABORT", requestId: currentRequestId.current };
-      chrome.runtime.sendMessage(msg).catch(() => {});
-      currentRequestId.current = null;
+    // Abort the direct stream fetch
+    streamAbortRef.current?.abort();
+    streamAbortRef.current = null;
+    if (streamRafRef.current !== null) {
+      cancelAnimationFrame(streamRafRef.current);
+      streamRafRef.current = null;
     }
-  }, []);
+    // Finalize the streaming message so it's no longer in loading state
+    const streamingId = useAppStore.getState().streamingMessageId;
+    if (streamingId) {
+      finalizeMessage(streamingId, {
+        tps: 0, totalTokens: 0, inputTokens: 0, outputTokens: 0,
+        modelId: useAppStore.getState().modelConfig.modelId,
+        elapsedMs: 0, loadTimeMs: 0, backend: "proxy", dtype: "cloud",
+      });
+    }
+    currentRequestId.current = null;
+  }, [finalizeMessage]);
 
   // ── Page context toggle ──────────────────────────────────────────────────────
 
@@ -570,6 +760,67 @@ export function SidePanel() {
     setPickElementActive(next);
     await chrome.runtime.sendMessage({ type: next ? "PICK_ELEMENT_ACTIVATE" : "PICK_ELEMENT_DEACTIVATE" });
   }, [pickElementActive, setPickElementActive]);
+
+  // ── Clipboard paste → image attachment (document-level) ──────────────────────
+  // Listening on the document rather than the textarea means the user can
+  // paste a screenshot without first clicking into the input field.
+
+  useEffect(() => {
+    const handler = async (e: ClipboardEvent) => {
+      // First try standard clipboardData
+      if (e.clipboardData && e.clipboardData.items.length > 0) {
+        const items = Array.from(e.clipboardData.items);
+        const imageItems = items.filter(
+          (item) => item.kind === "file" && item.type.startsWith("image/"),
+        );
+        
+        if (imageItems.length > 0) {
+          e.preventDefault(); // stop browser trying to render the image in the page
+          const files = imageItems
+            .map((item) => {
+              const blob = item.getAsFile();
+              if (!blob) return null;
+              const ext = item.type.split("/")[1] ?? "png";
+              const name = `screenshot-${new Date().toISOString().replace(/[:.]/g, "-")}.${ext}`;
+              return new File([blob], name, { type: item.type });
+            })
+            .filter((f): f is File => f !== null);
+
+          if (files.length > 0) {
+            setAttachedFiles((prev) => [...prev, ...files]);
+          }
+          return;
+        }
+      }
+
+      // Fallback: try async clipboard API (requires clipboardRead permission)
+      try {
+        const clipboardItems = await navigator.clipboard.read();
+        const files: File[] = [];
+        
+        for (const item of clipboardItems) {
+          const imageTypes = item.types.filter(type => type.startsWith("image/"));
+          for (const type of imageTypes) {
+            e.preventDefault();
+            const blob = await item.getType(type);
+            const ext = type.split("/")[1] ?? "png";
+            const name = `screenshot-${new Date().toISOString().replace(/[:.]/g, "-")}.${ext}`;
+            files.push(new File([blob], name, { type }));
+          }
+        }
+        
+        if (files.length > 0) {
+          setAttachedFiles((prev) => [...prev, ...files]);
+        }
+      } catch (err) {
+        // Ignored or logged - likely permission denied or text clipboard
+        console.warn("Async clipboard read failed:", err);
+      }
+    };
+
+    document.addEventListener("paste", handler);
+    return () => document.removeEventListener("paste", handler);
+  }, []);
 
   // ── Auto-resize textarea ────────────────────────────────────────────────────
 
@@ -640,6 +891,25 @@ export function SidePanel() {
           onClearAll={clearNotifications}
         />
 
+        {/* Knowledge Base Toggle */}
+        <button
+          onClick={() => {
+            // we will show KnowledgeBasePanel when this is active
+            setIsKnowledgeBaseOpen(!isKnowledgeBaseOpen);
+            setSettingsOpen(false);
+            setHistoryOpen(false);
+          }}
+          className={cn(
+            "rounded-full p-1.5 transition-colors",
+            isKnowledgeBaseOpen
+              ? "bg-slate-200 text-slate-900 dark:bg-slate-700 dark:text-slate-100"
+              : "text-slate-400 hover:bg-slate-100 hover:text-slate-700 dark:hover:bg-slate-800 dark:hover:text-slate-300",
+          )}
+          title="Knowledge Base"
+        >
+          <Database className="h-[18px] w-[18px]" />
+        </button>
+
         {/* New Chat */}
         <button
           onClick={() => void handleNewChat()}
@@ -659,12 +929,29 @@ export function SidePanel() {
         </button>
       </header>
 
+      {/* Knowledge Base panel */}
+      {isKnowledgeBaseOpen && (
+        <div className="absolute inset-0 z-50 bg-white dark:bg-slate-900 overflow-hidden">
+             {/* Header to close it */}
+             <div className="flex justify-between items-center p-4 border-b border-gray-200 dark:border-gray-800">
+               <h2 className="font-semibold text-gray-800 dark:text-gray-200">Knowledge Base</h2>
+               <button onClick={() => setIsKnowledgeBaseOpen(false)} className="text-gray-500 hover:text-gray-800 dark:hover:text-gray-200">
+                 <X className="w-5 h-5" />
+               </button>
+             </div>
+             <div className="h-[calc(100vh-60px)]">
+               <KnowledgeBasePanel />
+             </div>
+        </div>
+      )}
+
       {/* Settings Panel */}
       <SettingsDrawer
         open={settingsOpen}
         onClose={() => setSettingsOpen(false)}
         models={MODEL_LIST}
         currentModelId={modelConfig.modelId}
+        currentVisionModelId={visionModelId}
         fontSize={fontSize}
         fontBold={fontBold}
         onSave={handleSaveSettings}
@@ -762,12 +1049,21 @@ export function SidePanel() {
           {attachedFiles.map((f) => (
             <span
               key={f.name}
-              className="flex items-center gap-1 rounded-full bg-primary/10 px-2.5 py-0.5 text-xs text-primary"
+              className="flex items-center gap-1 rounded-full bg-primary/10 px-2.5 py-0.5 text-xs text-primary max-w-[200px]"
             >
-              📎 {f.name}
+              {f.type.startsWith("image/") ? (
+                <img
+                  src={URL.createObjectURL(f)}
+                  alt={f.name}
+                  className="h-5 w-5 rounded object-cover shrink-0"
+                />
+              ) : (
+                <span>📎</span>
+              )}
+              <span className="truncate">{f.name}</span>
               <button
                 onClick={() => setAttachedFiles((prev) => prev.filter((x) => x.name !== f.name))}
-                className="ml-1 hover:text-destructive"
+                className="ml-1 hover:text-destructive shrink-0"
               >
                 <X className="h-3 w-3" />
               </button>
@@ -841,7 +1137,7 @@ export function SidePanel() {
                 void sendMessage();
               }
             }}
-            placeholder="Ask anything…"
+            placeholder="Ask anything… (paste a screenshot with Ctrl+V)"
             rows={1}
             className="flex-1 resize-none bg-transparent text-[14.5px] leading-relaxed placeholder:text-slate-400 focus:outline-none min-h-[24px] max-h-32 py-0.5"
           />

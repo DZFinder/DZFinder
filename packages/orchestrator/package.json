@@ -12,11 +12,14 @@
   },
   "dependencies": {
     "@agentix/a2a": "workspace:*",
-    "@agentix/inference": "workspace:*"
+    "@agentix/inference": "workspace:*",
+    "xlsx": "^0.18.5",
+    "zod": "^4.4.3"
   },
   "devDependencies": {
-    "@agentix/typescript-config": "workspace:*",
     "@agentix/eslint-config": "workspace:*",
+    "@agentix/typescript-config": "workspace:*",
+    "@types/node": "^25.6.2",
     "typescript": "^5.8.3"
   }
 }

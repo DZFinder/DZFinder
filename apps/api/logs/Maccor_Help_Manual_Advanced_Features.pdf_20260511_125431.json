@@ -1,0 +1,36 @@
+[
+  {
+    "total_page_number": 60
+  },
+  {
+    "total_token": 25179
+  },
+  {
+    "toc_content": "Maccor Automated Test System Help Manual 476\n\u00a9 2011 Maccor, Inc10.3.2 Type 22 Maccor details\nEnter topic text here.\n10.3.3 Type 23 V\u00f6tsch details\nOn the V\u00f6tsch S!MCOM controller the following default settings must be made:\nProtocol: J-Bus TCP/IP\nTCP/IP address*: Chamber 1: 192.168.1.101\nChamber 2: 192.168.1.102\nChamber 3: 192.168.1.103\netc.\nPort: 7778**\nNetmask 255.255.0.0 or\n255.255.255.0\nGateway Don't care\nREMOTE\nSystem.ini file default settings:\nEnvironmental_Chamber=23\nEnvironmental_Chamber_Use_IP=1\nEnvironmental_Chamber_IP=192.168.1.100\nEnvironmental_Chamber_Port=7778\n*) The base address 192.168.1.100 is set in the System.ini file as Environmental_Chamber_IP. The\nchamber number is basically added to this address. Please be aware of possible conflicts including t he\ntester PC itself. The tester PC must have an IP address in the same segment setup in Windows.\n**) The port is setup in the System.ini file as Environmental_Chamber_Port. This value must be the\nsame as in the controllers.\n11 Advanced features\nThe Maccor test system have several advanced and specialized features. These features may require\nspecial Maccor hardware, third party software as well as specific knowledge by the user. It is not\npossible nor the intent to document the third party software. The documentation is only for the feat ures\nand their interface to the third party software and it is assumed that the user fully capable the th ird\nparty software in question. It is also assumed that the user is comfortable with the general operati on of\nthe Maccor battery test system.\n\uf0b7Regimes\n\uf0b7Smart Battery Support\n\uf0b7Functions\n\uf0b7User DLLs\n\uf0b7Waveforms\n\uf0b7LabView477\n96\n500\n509\n523\n527",
+    "toc_page_list": [
+      0
+    ],
+    "page_index_given_in_toc": "yes"
+  },
+  {
+    "message": "toc_with_page_number: [{'structure': '10.3.2', 'title': 'Type 22 Maccor details', 'page': None}, {'structure': '10.3.3', 'title': 'Type 23 V\u00f6tsch details', 'page': None}, {'structure': '11', 'title': 'Advanced features', 'page': None}, {'structure': '11.1', 'title': 'Regimes', 'page': 477}, {'structure': '11.2', 'title': 'Smart Battery Support', 'page': 96}, {'structure': '11.3', 'title': 'Functions', 'page': 500}, {'structure': '11.4', 'title': 'User DLLs', 'page': 509}, {'structure': '11.5', 'title': 'Waveforms', 'page': 523}, {'structure': '11.6', 'title': 'LabView', 'page': 527}]"
+  },
+  {
+    "message": "toc_with_physical_index: [{'structure': '10.3.2', 'title': 'Type 22 Maccor details', 'physical_index': None}, {'structure': '10.3.3', 'title': 'Type 23 V\u00f6tsch details', 'physical_index': None}, {'structure': '11', 'title': 'Advanced features', 'physical_index': '<physical_index_2>'}, {'structure': '11.1', 'title': 'Regimes', 'physical_index': '<physical_index_2>'}, {'structure': '11.2', 'title': 'Smart Battery Support', 'physical_index': '<physical_index_3>'}, {'structure': '11.3', 'title': 'Functions', 'physical_index': None}, {'structure': '11.4', 'title': 'User DLLs', 'physical_index': None}, {'structure': '11.5', 'title': 'Waveforms', 'physical_index': None}, {'structure': '11.6', 'title': 'LabView', 'physical_index': None}]"
+  },
+  {
+    "message": "toc_with_physical_index: [{'structure': '10.3.2', 'title': 'Type 22 Maccor details', 'physical_index': None}, {'structure': '10.3.3', 'title': 'Type 23 V\u00f6tsch details', 'physical_index': None}, {'structure': '11', 'title': 'Advanced features', 'physical_index': 2}, {'structure': '11.1', 'title': 'Regimes', 'physical_index': 2}, {'structure': '11.2', 'title': 'Smart Battery Support', 'physical_index': 3}, {'structure': '11.3', 'title': 'Functions', 'physical_index': None}, {'structure': '11.4', 'title': 'User DLLs', 'physical_index': None}, {'structure': '11.5', 'title': 'Waveforms', 'physical_index': None}, {'structure': '11.6', 'title': 'LabView', 'physical_index': None}]"
+  },
+  {
+    "message": "matching_pairs: [{'title': 'Advanced features', 'page': None, 'physical_index': 2}, {'title': 'Regimes', 'page': 477, 'physical_index': 2}, {'title': 'Smart Battery Support', 'page': 96, 'physical_index': 3}]"
+  },
+  {
+    "message": "offset: -475"
+  },
+  {
+    "message": "toc_with_page_number: [{'structure': '10.3.2', 'title': 'Type 22 Maccor details', 'page': None}, {'structure': '10.3.3', 'title': 'Type 23 V\u00f6tsch details', 'page': None}, {'structure': '11', 'title': 'Advanced features', 'page': None}, {'structure': '11.1', 'title': 'Regimes', 'physical_index': 2}, {'structure': '11.2', 'title': 'Smart Battery Support', 'physical_index': -379}, {'structure': '11.3', 'title': 'Functions', 'physical_index': 25}, {'structure': '11.4', 'title': 'User DLLs', 'physical_index': 34}, {'structure': '11.5', 'title': 'Waveforms', 'physical_index': 48}, {'structure': '11.6', 'title': 'LabView', 'physical_index': 52}]"
+  },
+  {
+    "message": "toc_with_page_number: [{'structure': '10.3.2', 'title': 'Type 22 Maccor details', 'physical_index': 1}, {'structure': '10.3.3', 'title': 'Type 23 V\u00f6tsch details', 'physical_index': 1}, {'structure': '11', 'title': 'Advanced features', 'physical_index': 1}, {'structure': '11.1', 'title': 'Regimes', 'physical_index': 2}, {'structure': '11.2', 'title': 'Smart Battery Support', 'physical_index': -379}, {'structure': '11.3', 'title': 'Functions', 'physical_index': 25}, {'structure': '11.4', 'title': 'User DLLs', 'physical_index': 34}, {'structure': '11.5', 'title': 'Waveforms', 'physical_index': 48}, {'structure': '11.6', 'title': 'LabView', 'physical_index': 52}]"
+  }
+]

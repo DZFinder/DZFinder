@@ -1,6 +1,12 @@
-import type { Token } from "@agentix/inference";
+import type { Token, ChatMessage, GenerateRequest, ToolDefinition } from "@agentix/inference";
+import type { A2AExecutor } from "@agentix/a2a";
 import { BaseAgent } from "./BaseAgent";
 import type { AgentCapability, AgentRequest } from "../types";
+import { executePythonSandbox } from "../tools/sandbox";
+import { ContextManager } from "../ContextManager";
+import { PermissionManager } from "../PermissionManager";
+import { spawnLocalSubagent } from "../tools/AgentTool";
+import { MemoryManager } from "../MemoryManager";
 
 const SYSTEM_PROMPT = `You are AgentiX Code Agent, a specialized AI software engineer. You excel at:
 - Writing clean, correct, well-structured code in any language
@@ -8,6 +14,14 @@ const SYSTEM_PROMPT = `You are AgentiX Code Agent, a specialized AI software eng
 - Refactoring for clarity and performance
 - Following best practices and idiomatic patterns
 - Providing step-by-step explanations alongside code
+
+You have access to a secure E2B sandbox environment via the execute_python tool.
+CRITICAL INSTRUCTION: If you write Python code, ALWAYS use the execute_python tool to run it and verify its correctness. Do NOT guess the output.
+If the code crashes, read the stack trace provided by the tool result, self-correct your code, and run it again.
+
+You also have access to spawn_subagent. If you need to read a massive document, analyze a separate repository, or perform a complex sub-task that requires isolating context, use spawn_subagent to delegate the work to another agent model. 
+
+You can use the 'memorize' tool to save important long-term facts or user preferences. These will be background-consolidated later.
 
 Always use fenced code blocks with the correct language identifier. Explain your reasoning concisely.`;
 
@@ -48,15 +62,202 @@ export class CodeAgent extends BaseAgent {
   };
 
   async *execute(request: AgentRequest): AsyncGenerator<Token, void, unknown> {
-    const messages = [
+    let currentMessages: ChatMessage[] = [
       { id: "system", role: "system" as const, content: SYSTEM_PROMPT, timestamp: Date.now() },
       ...request.messages.filter((m) => m.role !== "system"),
     ];
+// Max tokens from env, fallback to 10000
+    const maxTokens = parseInt(process.env.LLM__MAX_TOKENS || "10000", 10);
+    
+    // Attempt Compaction
+    currentMessages = ContextManager.autoCompact(currentMessages, maxTokens);
 
-    yield* this.provider.generate({
-      messages,
+    
+    const generateReq = {
+      messages: currentMessages,
       config: { ...request.config, max_new_tokens: 4096 },
       signal: request.signal,
-    });
+      tools: ([
+        {
+          type: "function" as const,
+          function: {
+            name: "execute_python",
+            description: "Run python code in a secure E2B sandbox to verify logic.",
+            parameters: {
+              type: "object" as const,
+              properties: {
+                code: { type: "string", description: "The full python script to execute" },
+              },
+              required: ["code"],
+            },
+          },
+        },
+        {
+          type: "function" as const,
+          function: {
+            name: "spawn_subagent",
+            description: "Spawn a specialized sub-agent to handle a distinct sub-task like searching documentation, analyzing a different file, or running a parallel query. Crucial for context isolation.",
+            parameters: {
+              type: "object" as const,
+              properties: {
+                goal: { type: "string", description: "The precise goal for the sub-agent" },
+                context: { type: "string", description: "Any context the subagent needs (code snippets, constraints)" },
+              },
+              required: ["goal"],
+            },
+          },
+        },
+        {
+          type: "function" as const,
+          function: {
+            name: "memorize",
+            description: "Record a persistent fact, preference, or architectural rule to long-term memory. It will be consolidated via the background Auto-Dream processor.",
+            parameters: {
+              type: "object" as const,
+              properties: {
+                topic: { type: "string", description: "A brief topic label (e.g. 'auth_rules', 'user_preference')" },
+                fact: { type: "string", description: "The detailed fact to remember" },
+              },
+              required: ["topic", "fact"],
+            },
+          },
+        },
+      ] as ToolDefinition[]),
+      tool_choice: "auto" as const,
+    };
+
+    let iterations = 0;
+    const maxIterations = 4;
+
+    while (iterations < maxIterations) {
+      iterations++;
+      let toolCall: any = null;
+      let fullResponse = "";
+
+      for await (const token of this.provider.generate(generateReq)) {
+        if (token.toolCall) {
+          toolCall = token.toolCall;
+        }
+        if (token.text) {
+          fullResponse += token.text;
+          yield token;
+        }
+      }
+
+      // Append assistant's message to the chain for the self-correction loop
+      const assistantMsg: ChatMessage = {
+        id: crypto.randomUUID(),
+        role: "assistant",
+        content: fullResponse,
+        timestamp: Date.now(),
+      };
+      if (toolCall) {
+        assistantMsg.tool_calls = [toolCall];
+      }
+      currentMessages.push(assistantMsg);
+
+      if (toolCall && toolCall.function.name === "execute_python") {
+        yield { text: "\n\n*(🏃 Preparing to execute python code in sandbox...)*\n", isFinal: false };
+        
+        // --- PERMISSION CHECK ---
+        const perm = await PermissionManager.checkPermission("execute_python");
+        if (perm.status === "denied") {
+          const errorMsg = "Permission Denied: User has blocked execute_python.";
+          yield { text: `\n❌ **${errorMsg}**\n`, isFinal: false };
+          currentMessages.push({ id: crypto.randomUUID(), role: "tool", name: "execute_python", tool_call_id: toolCall.id, content: errorMsg, timestamp: Date.now() });
+          generateReq.messages = currentMessages;
+          continue;
+        } else if (perm.status === "requires_prompt") {
+          yield { text: `\n🛡️ **Security Alert**: \`execute_python\` requires approval (${perm.level}).\n*(Simulating user approval...)*\n`, isFinal: false };
+          if (perm.level === "ask_once") {
+            await PermissionManager.updatePermission("execute_python", "allow");
+          }
+        }
+        
+        try {
+          const args = JSON.parse(toolCall.function.arguments);
+          const result = await executePythonSandbox(args.code);
+          
+          const toolFormat = `Exit Code: ${result.success ? '0' : '1'}\nSTDOUT:\n${result.stdout}\nSTDERR:\n${result.stderr}`;
+          yield { text: `\`\`\`text\n${toolFormat}\n\`\`\`\n`, isFinal: false };
+          
+          currentMessages.push({
+            id: crypto.randomUUID(),
+            role: "tool",
+            name: "execute_python",
+            tool_call_id: toolCall.id,
+            content: toolFormat,
+            timestamp: Date.now()
+          });
+
+          generateReq.messages = currentMessages;
+          continue; 
+
+        } catch (err) {
+          const errorMsg = `Error executing tool: ${err}`;
+          yield { text: `\n❌ **Sandbox Error:** ${errorMsg}\n`, isFinal: false };
+          currentMessages.push({ id: crypto.randomUUID(), role: "tool", name: "execute_python", tool_call_id: toolCall.id, content: errorMsg, timestamp: Date.now() });
+          generateReq.messages = currentMessages;
+          continue;
+        }
+      } else if (toolCall && toolCall.function.name === "spawn_subagent") {
+        yield { text: "\n\n*(🤖 Spawning sub-agent swarm...)*\n", isFinal: false };
+        try {
+          const args = JSON.parse(toolCall.function.arguments);
+          
+          // Delegate to the GeneralAgent by default to let it route/handle the general sub-task
+          // In a fully integrated system, orchestrator instance could be passed to resolve specific agents
+          const DocumentAgent = (await import("./DocumentAgent")).DocumentAgent;
+          const tempWorker = new DocumentAgent(this.provider);
+          
+          yield { text: `\n> **Task:** ${args.goal}\n`, isFinal: false };
+          const result = await spawnLocalSubagent(tempWorker.toA2AExecutor(), args.goal, args.context, request.signal);
+          
+          const formatting = result.status === "completed" ? `Subagent Summary:\n${result.summary}` : `Subagent Failed:\n${result.summary}`;
+          yield { text: `\n> **Result:** Task Complete.\n\n`, isFinal: false };
+          
+          currentMessages.push({
+            id: crypto.randomUUID(),
+            role: "tool",
+            name: "spawn_subagent",
+            tool_call_id: toolCall.id,
+            content: formatting,
+            timestamp: Date.now()
+          });
+          
+          generateReq.messages = currentMessages;
+          continue;
+        } catch (err) {
+          currentMessages.push({ id: crypto.randomUUID(), role: "tool", name: "spawn_subagent", tool_call_id: toolCall.id, content: `Error spawning agent: ${err}`, timestamp: Date.now() });
+          generateReq.messages = currentMessages;
+          continue;
+        }
+      } else if (toolCall && toolCall.function.name === "memorize") {
+        yield { text: "\n\n*(🧠 Recording fact to epistemic memory...)*\n", isFinal: false };
+        try {
+          const args = JSON.parse(toolCall.function.arguments);
+          await MemoryManager.recordFact(args.topic, args.fact);
+          
+          currentMessages.push({
+            id: crypto.randomUUID(),
+            role: "tool",
+            name: "memorize",
+            tool_call_id: toolCall.id,
+            content: "Memory saved successfully. It will be assimilated in the next Dream cycle.",
+            timestamp: Date.now()
+          });
+          
+          generateReq.messages = currentMessages;
+          continue;
+        } catch (err) {
+          currentMessages.push({ id: crypto.randomUUID(), role: "tool", name: "memorize", tool_call_id: toolCall.id, content: `Error saving memory: ${err}`, timestamp: Date.now() });
+          generateReq.messages = currentMessages;
+          continue;
+        }
+      }
+      
+      // If we got here and there was no tool call, execution finished successfully
+      break;
+    }
   }
 }

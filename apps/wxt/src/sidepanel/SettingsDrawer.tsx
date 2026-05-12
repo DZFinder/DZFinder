@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
-import { X, Check, Bold } from "lucide-react";
+import { X, Check, Bold, Eye } from "lucide-react";
 import { cn } from "@agentix/ui";
 import type { ModelEntry } from "@agentix/inference";
 import { UsageStats } from "./UsageStats";
@@ -10,14 +10,34 @@ const FONT_SIZE_MIN = 75;
 const FONT_SIZE_MAX = 150;
 const FONT_SIZE_DEFAULT = 100;
 
+export interface VisionModelEntry {
+  id: string;
+  displayName: string;
+  description: string;
+}
+
+export const VISION_MODEL_LIST: VisionModelEntry[] = [
+  {
+    id: "claude-opus-4-5",
+    displayName: "Claude Opus 4.5",
+    description: "High-accuracy vision, strong at charts & scanned docs",
+  },
+  {
+    id: "claude-opus-4-6",
+    displayName: "Claude Opus 4.6",
+    description: "Latest Opus — improved layout understanding",
+  },
+];
+
 interface SettingsDrawerProps {
   open: boolean;
   onClose: () => void;
   models: ModelEntry[];
   currentModelId: string;
+  currentVisionModelId: string;
   fontSize: number;
   fontBold: boolean;
-  onSave: (modelId: string, fontSize: number, fontBold: boolean) => void;
+  onSave: (modelId: string, visionModelId: string, fontSize: number, fontBold: boolean) => void;
 }
 
 export function SettingsDrawer({
@@ -25,21 +45,24 @@ export function SettingsDrawer({
   onClose,
   models,
   currentModelId,
+  currentVisionModelId,
   fontSize,
   fontBold,
   onSave,
 }: SettingsDrawerProps) {
   const [draftModelId, setDraftModelId] = useState(currentModelId);
+  const [draftVisionModelId, setDraftVisionModelId] = useState(currentVisionModelId);
   const [draftFontSize, setDraftFontSize] = useState(fontSize);
   const [draftBold, setDraftBold] = useState(fontBold);
 
   useEffect(() => {
     if (open) {
       setDraftModelId(currentModelId);
+      setDraftVisionModelId(currentVisionModelId);
       setDraftFontSize(fontSize);
       setDraftBold(fontBold);
     }
-  }, [open, currentModelId, fontSize, fontBold]);
+  }, [open, currentModelId, currentVisionModelId, fontSize, fontBold]);
 
   const displayedModels = models.filter(
     (m) => m.task === "llm" || m.task === "reasoning",
@@ -101,6 +124,49 @@ export function SettingsDrawer({
                       reasoning
                     </span>
                   )}
+                </button>
+              );
+            })}
+          </div>
+        </div>
+
+        {/* Vision Model selection */}
+        <div className="flex flex-col gap-2">
+          <p className="text-[10px] font-semibold uppercase tracking-widest text-slate-400 dark:text-slate-500 flex items-center gap-1.5">
+            <Eye className="h-3 w-3" />
+            Vision Model
+          </p>
+          <p className="text-[10px] text-slate-400 dark:text-slate-500 -mt-1">
+            Used for images, PDFs, and DOCX files with charts or embedded visuals.
+          </p>
+          <div className="flex flex-col gap-1.5">
+            {VISION_MODEL_LIST.map((vm) => {
+              const selected = draftVisionModelId === vm.id;
+              return (
+                <button
+                  key={vm.id}
+                  onClick={() => setDraftVisionModelId(vm.id)}
+                  className={cn(
+                    "flex items-start gap-2.5 rounded-xl px-3 py-2 text-left text-sm transition-all border",
+                    selected
+                      ? "bg-violet-50 border-violet-200 text-violet-700 dark:bg-violet-950/40 dark:border-violet-800 dark:text-violet-300"
+                      : "bg-slate-50/80 border-slate-200/50 text-slate-600 hover:bg-slate-100 hover:border-slate-300 dark:bg-slate-800/50 dark:border-slate-700 dark:text-slate-300 dark:hover:bg-slate-800",
+                  )}
+                >
+                  <span
+                    className={cn(
+                      "flex h-4 w-4 shrink-0 items-center justify-center rounded-full border-2 transition-colors mt-0.5",
+                      selected
+                        ? "border-violet-500 bg-violet-500"
+                        : "border-slate-300 dark:border-slate-600",
+                    )}
+                  >
+                    {selected && <Check className="h-2.5 w-2.5 text-white" />}
+                  </span>
+                  <span className="flex flex-col min-w-0">
+                    <span className="font-medium leading-tight">{vm.displayName}</span>
+                    <span className="text-[10px] text-slate-400 dark:text-slate-500 leading-tight mt-0.5">{vm.description}</span>
+                  </span>
                 </button>
               );
             })}
@@ -183,7 +249,7 @@ export function SettingsDrawer({
 
         {/* Save button */}
         <button
-          onClick={() => onSave(draftModelId, draftFontSize, draftBold)}
+          onClick={() => onSave(draftModelId, draftVisionModelId, draftFontSize, draftBold)}
           className="w-full rounded-xl bg-blue-600 py-2 text-sm font-semibold text-white shadow-sm hover:bg-blue-700 active:scale-[0.98] transition-all"
         >
           Save &amp; Apply

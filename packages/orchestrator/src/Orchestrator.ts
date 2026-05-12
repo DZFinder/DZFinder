@@ -1,7 +1,7 @@
 import type { InferenceProvider, GenerateRequest, Token } from "@agentix/inference";
 import type { AgentCard, A2AExecutor } from "@agentix/a2a";
 import { buildOrchestratorCard } from "@agentix/a2a";
-import { SimpleRouter } from "./agents/SimpleRouter.ts";
+import { RouterAgent } from "./agents/RouterAgent.ts";
 import { GeneralAgent } from "./agents/GeneralAgent.ts";
 import { CodeAgent } from "./agents/CodeAgent.ts";
 import { SummaryAgent } from "./agents/SummaryAgent.ts";
@@ -10,16 +10,26 @@ import { GitHubAgent } from "./agents/GitHubAgent.ts";
 import { BatteryAgent } from "./agents/BatteryAgent.ts";
 import { PyBaMMAgent } from "./agents/PyBaMMAgent.ts";
 import { MaccorAgent } from "./agents/MaccorAgent.ts";
+import { CellModuleInventoryAgent } from "./agents/CellModuleInventoryAgent.ts";
+import { SkillManagerAgent } from "./agents/SkillManagerAgent.ts";
+import { ProjectionAgent } from "./agents/ProjectionAgent.ts";
 import type { BaseAgent } from "./agents/BaseAgent.ts";
+import * as ImportedAgents from "./agents/imported/index.ts";
+import { ToolRegistry } from "./tools/ToolRegistry.ts";
+import * as ImportedTools from "./tools/imported/index.ts";
 
 export class Orchestrator {
-  private router: SimpleRouter;
+  private router: RouterAgent;
   private agents: Map<string, BaseAgent>;
+  readonly tools: ToolRegistry;
 
   constructor(private provider: InferenceProvider) {
-    this.router = new SimpleRouter();
+    // Build the global tool registry from all imported tool definitions
+    const allTools = Object.values(ImportedTools).filter(Array.isArray).flat();
+    this.tools = new ToolRegistry(allTools as any);
+    this.router = new RouterAgent(provider);
 
-    const agentList: BaseAgent[] = [
+    const nativeAgents: BaseAgent[] = [
       new GeneralAgent(provider),
       new CodeAgent(provider),
       new SummaryAgent(provider),
@@ -28,7 +38,16 @@ export class Orchestrator {
       new BatteryAgent(provider),
       new PyBaMMAgent(provider),
       new MaccorAgent(provider),
+      new CellModuleInventoryAgent(provider),
+      new SkillManagerAgent(provider),
+      new ProjectionAgent(provider),
     ];
+
+    const importedExternalAgents: BaseAgent[] = Object.values(ImportedAgents).map(
+      (AgentClass) => new (AgentClass as any)(provider)
+    );
+
+    const agentList: BaseAgent[] = [...nativeAgents, ...importedExternalAgents];
 
     this.agents = new Map(agentList.map((agent) => [agent.capability.id, agent]));
   }
@@ -38,11 +57,10 @@ export class Orchestrator {
    *
    * 1. Reason — call ReasonerAgent once to decide which specialist to use.
   /**
-   * ReAct — single Reason + Act cycle, zero extra LLM calls.
+   * ReAct — single Reason + Act cycle
    *
-   * Reason:  SimpleRouter picks the best agent using keyword/pattern rules
-   *          (no LLM call, no quota spent on routing).
-   * Act:     The chosen agent is called once — the ONLY LLM call per user turn.
+   * Reason:  RouterAgent (LLM classification) picks the best agent
+   * Act:     The chosen agent is called once
    */
   async *orchestrate(request: GenerateRequest): AsyncGenerator<Token, void, unknown> {
     if (request.signal?.aborted) {
@@ -50,38 +68,91 @@ export class Orchestrator {
       return;
     }
 
-    const agentCapabilities = Array.from(this.agents.values()).map((a) => a.capability);
-
-    // ── Reason (rule-based, no LLM) ──────────────────────────────────────────
-    const agentId = this.router.route(request.messages, agentCapabilities);
-    const agent = this.agents.get(agentId) ?? this.agents.get("general-agent")!;
-    const label = agent.capability.name;
-
-    // ── Step start marker ────────────────────────────────────────────────────
+    // ── Reason (LLM intent classification) ───────────────────────────────────
     yield {
       text: "",
       isFinal: false,
-      step: { index: 0, label, agentId: agent.capability.id, event: "start" },
+      step: { index: 0, label: "Analyzing Request Intent...", agentId: "router-agent", event: "start" },
     };
 
-    // ── Act: single LLM call with the original conversation ──────────────────
-    for await (const token of agent.execute({
-      messages: request.messages,
-      intent: agent.capability.intents[0] ?? "GENERAL_CHAT",
-      config: request.config,
-      signal: request.signal,
-    })) {
-      if (!token.isFinal) {
-        yield token;
+    const decision = await this.router.route(request.messages, request.config, request.signal);
+    
+    yield {
+      text: "",
+      isFinal: false,
+      step: { index: 0, label: "Analyzing Request Intent...", agentId: "router-agent", event: "done" },
+    };
+
+    if (decision.tasks.length === 1) {
+      const task = decision.tasks[0];
+      if (!task) return;
+      const agent = this.agents.get(task.delegateTo) ?? this.agents.get("general-agent")!;
+      const label = agent.capability.name;
+
+      yield {
+        text: "",
+        isFinal: false,
+        step: { index: 1, label, agentId: agent.capability.id, event: "start" },
+      };
+
+      for await (const token of agent.execute({
+        messages: request.messages,
+        intent: task.intent,
+        config: request.config,
+        signal: request.signal,
+        tools: this.tools,
+      })) {
+        if (!token.isFinal) {
+          yield token;
+        }
       }
+
+      yield {
+        text: "",
+        isFinal: false,
+        step: { index: 1, label, agentId: agent.capability.id, event: "done" },
+      };
+
+      yield { text: "", isFinal: true };
+      return;
     }
 
-    // ── Step done marker ─────────────────────────────────────────────────────
+    // Parallel Subtask Delegation
     yield {
-      text: "",
+      text: "\n\n*Delegating multiple tasks in parallel...*\n",
       isFinal: false,
-      step: { index: 0, label, agentId: agent.capability.id, event: "done" },
     };
+
+    // To prevent multiplexing collisions in standard Chat UI, we will wait 
+    // for all sub-agents to finish and then yield their combined markdown results.
+    // In a fully integrated environment, you'd use delegateTask via the A2AClient,
+    // but here we can directly execute the subtasks and capture their outputs in parallel.
+    
+    const taskPromises = decision.tasks.map(async (task, idx) => {        if (!task) return "";      const agent = this.agents.get(task.delegateTo) ?? this.agents.get("general-agent")!;
+      let subResponse = "";
+      
+      try {
+        for await (const token of agent.execute({
+          messages: request.messages,
+          intent: task.intent,
+          config: request.config,
+          signal: request.signal,
+          tools: this.tools,
+        })) {
+          if (token.text) subResponse += token.text;
+        }
+      } catch (err) {
+        subResponse = `Error executing task: ${err}`;
+      }
+
+      return `\n### Task ${idx + 1}: ${task.goal || task.intent}\n**Agent**: ${agent.capability.name}\n${subResponse}\n`;
+    });
+
+    const results = await Promise.all(taskPromises);
+
+    for (const res of results) {
+      yield { text: res, isFinal: false };
+    }
 
     yield { text: "", isFinal: true };
   }

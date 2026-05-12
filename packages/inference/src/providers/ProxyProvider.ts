@@ -11,6 +11,9 @@ import type {
 interface OpenAIMessage {
   role: string;
   content: string | Array<{ type: string; text?: string; image_url?: { url: string } }>;
+  name?: string;
+  tool_calls?: any[];
+  tool_call_id?: string;
 }
 
 /**
@@ -96,17 +99,32 @@ export class ProxyProvider implements InferenceProvider {
     this.outputTokens = 0;
 
     const messages: OpenAIMessage[] = request.messages.map((m) => {
+      const base: OpenAIMessage = { role: m.role, content: m.content };
+      if (m.name) base.name = m.name;
+      if (m.tool_calls) base.tool_calls = m.tool_calls;
+      if (m.tool_call_id) base.tool_call_id = m.tool_call_id;
+
       if (m.image) {
-        return {
-          role: m.role,
-          content: [
-            { type: "image_url", image_url: { url: m.image } },
-            { type: "text", text: m.content },
-          ],
-        };
+        base.content = [
+          { type: "image_url", image_url: { url: m.image } },
+          { type: "text", text: m.content },
+        ];
       }
-      return { role: m.role, content: m.content };
+      return base;
     });
+
+    const bodyPayload: any = {
+      model: this.modelName,
+      messages,
+      stream: true,
+      max_tokens: request.config.max_new_tokens,
+      ...(request.config.temperature !== undefined ? { temperature: request.config.temperature } : { top_p: request.config.top_p }),
+    };
+
+    if (request.tools && request.tools.length > 0) {
+      bodyPayload.tools = request.tools;
+      if (request.tool_choice) bodyPayload.tool_choice = request.tool_choice;
+    }
 
     const res = await fetch(`${this.endpointUrl}/chat/completions`, {
       method: "POST",
@@ -114,13 +132,7 @@ export class ProxyProvider implements InferenceProvider {
         "Content-Type": "application/json",
         ...(this.apiKey ? { Authorization: `Bearer ${this.apiKey}` } : {}),
       },
-      body: JSON.stringify({
-        model: this.modelName,
-        messages,
-        stream: true,
-        max_tokens: request.config.max_new_tokens,
-        ...(request.config.temperature !== undefined ? { temperature: request.config.temperature } : { top_p: request.config.top_p }),
-      }),
+      body: JSON.stringify(bodyPayload),
       signal,
     });
 
@@ -169,17 +181,40 @@ export class ProxyProvider implements InferenceProvider {
 
         try {
           const parsed = JSON.parse(data) as {
-            choices: Array<{ delta: { content?: string } }>;
+            choices: Array<{
+              delta: {
+                content?: string;
+                tool_calls?: Array<{
+                  index: number;
+                  id?: string;
+                  type?: "function";
+                  function?: { name?: string; arguments?: string };
+                }>;
+              };
+            }>;
           };
-          const text = parsed.choices[0]?.delta?.content ?? "";
+          const delta = parsed.choices[0]?.delta;
+          if (!delta) continue;
+
+          // Handle Tool Calls
+          if (delta.tool_calls && delta.tool_calls.length > 0) {
+            for (const tc of delta.tool_calls) {
+              const toolCall: any = {
+                id: tc.id ?? "",
+                type: "function",
+                function: { name: tc.function?.name ?? "", arguments: tc.function?.arguments ?? "" }
+              };
+              yield { text: "", isFinal: false, toolCall };
+            }
+          }
+
+          const text = delta.content ?? "";
           if (text) {
             numTokens++;
             this.totalTokens++;
             this.outputTokens++;
             this.tps = (numTokens / (performance.now() - startTime)) * 1000;
             yield { text, isFinal: false, tps: this.tps };
-          } else {
-            console.log("[ProxyProvider] empty delta:", data.slice(0, 200));
           }
         } catch (e) {
           console.warn("[ProxyProvider] parse error:", data.slice(0, 200), e);

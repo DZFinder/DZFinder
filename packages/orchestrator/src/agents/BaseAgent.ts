@@ -1,4 +1,4 @@
-import type { InferenceProvider, Token } from "@agentix/inference";
+import type { InferenceProvider, Token, ToolDefinition } from "@agentix/inference";
 import type { AgentCard, A2AExecutor } from "@agentix/a2a";
 import { buildAgentCard } from "@agentix/a2a";
 import type { AgentCapability, AgentRequest } from "../types.ts";
@@ -7,6 +7,27 @@ export abstract class BaseAgent {
   abstract readonly capability: AgentCapability;
 
   constructor(protected provider: InferenceProvider) {}
+
+  /**
+   * Convert the request's ToolRegistry into ToolDefinitions for the LLM.
+   * Subclasses can call this in execute() to enable function-calling.
+   * Pass an optional filter to only expose relevant tools.
+   */
+  protected getToolDefinitions(
+    request: AgentRequest,
+    filter?: (tool: import("../tools/imported/types.ts").AgentiXTool) => boolean
+  ): ToolDefinition[] {
+    return request.tools?.toToolDefinitions(filter) ?? [];
+  }
+
+  /**
+   * Dispatch a tool call returned by the LLM back through the registry.
+   * Returns a stringified result safe to append as a tool-role message.
+   */
+  protected async callTool(request: AgentRequest, name: string, args: unknown): Promise<string> {
+    if (!request.tools) return JSON.stringify({ error: "No tool registry available" });
+    return request.tools.call(name, args);
+  }
 
   abstract execute(request: AgentRequest): AsyncGenerator<Token, void, unknown>;
 

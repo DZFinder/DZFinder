@@ -1,6 +1,9 @@
-import type { Token } from "@agentix/inference";
+import type { Token, ChatMessage, GenerateRequest } from "@agentix/inference";
 import { BaseAgent } from "./BaseAgent";
 import type { AgentCapability, AgentRequest } from "../types";
+import { searchKnowledgeBase } from "../tools/rag";
+import { ContextManager } from "../ContextManager";
+import { IncrementalIndexer } from "../IncrementalIndexer";
 
 const SYSTEM_PROMPT = `You are AgentiX Document Agent, specialized in analyzing documents, files, and structured data. You:
 - Extract and accurately interpret information from document content
@@ -8,6 +11,8 @@ const SYSTEM_PROMPT = `You are AgentiX Document Agent, specialized in analyzing 
 - Identify patterns, trends, anomalies, and insights in structured data
 - Compare and contrast information across sections
 - Flag important entities: names, dates, figures, clauses, requirements
+
+You have access to a local knowledge base. Use the search_knowledge_base tool to look up technical documentation or operational manuals.
 
 Ground your answers strictly in the provided document content. If something is not in the document, say so clearly.
 
@@ -61,15 +66,83 @@ export class DocumentAgent extends BaseAgent {
     ],  };
 
   async *execute(request: AgentRequest): AsyncGenerator<Token, void, unknown> {
-    const messages = [
+    // ---- RAG CAPABILITY DELEGATED TO COCOINDEX ----
+    // We no longer mock a local Delta-sync. 
+    // We assume the Python cocoindex daemon (services/cocoindex/indexer.py) is running
+    // asynchronously in the background, updating Postgres via streaming ETL.
+    // The `search_knowledge_base` tool now queries the live vector DB directly.
+
+    let currentMessages: ChatMessage[] = [
       { id: "system", role: "system" as const, content: SYSTEM_PROMPT, timestamp: Date.now() },
       ...request.messages.filter((m) => m.role !== "system"),
     ];
+    
+    // Attempt Compaction
+    const maxTokensLimit = parseInt(process.env.LLM__MAX_TOKENS || "10000", 10);
+    currentMessages = ContextManager.autoCompact(currentMessages, maxTokensLimit);
 
-    yield* this.provider.generate({
-      messages,
+    const generateReq = {
+      messages: currentMessages,
       config: { ...request.config, max_new_tokens: 4096 },
       signal: request.signal,
-    });
+      tools: [
+        {
+          type: "function" as const,
+          function: {
+            name: "search_knowledge_base",
+            description: "Search the local knowledge base markdown/text files for a specific query.",
+            parameters: {
+              type: "object" as const,
+              properties: {
+                query: { type: "string", description: "The term or concept to search for" },
+                folder: { type: "string", description: "Optional folder/domain limits in data/Knowledge_base (e.g. 'User_manuels')", default: "User_manuels" }
+              },
+              required: ["query"],
+            },
+          },
+        },
+      ],
+      tool_choice: "auto" as const,
+    };
+
+    let iterations = 0;
+    while (iterations < 2) {
+      iterations++;
+      let toolCall: any = null;
+      let fullResponse = "";
+
+      for await (const token of this.provider.generate(generateReq)) {
+        if (token.toolCall) toolCall = token.toolCall;
+        if (token.text) {
+          fullResponse += token.text;
+          yield token;
+        }
+      }
+
+      const assistantMsg: ChatMessage = { id: crypto.randomUUID(), role: "assistant", content: fullResponse, timestamp: Date.now() };
+      if (toolCall) assistantMsg.tool_calls = [toolCall];
+      currentMessages.push(assistantMsg);
+
+      if (toolCall && toolCall.function.name === "search_knowledge_base") {
+        yield { text: "\n*(🔍 Searching local knowledge base...)*\n", isFinal: false };
+        try {
+          const args = JSON.parse(toolCall.function.arguments);
+          const result = await searchKnowledgeBase(args.query, args.folder);
+          
+          yield { text: `\`\`\`text\nRetrieved ${result.length} characters of context.\n\`\`\`\n`, isFinal: false };
+          currentMessages.push({ id: crypto.randomUUID(), role: "tool", name: "search_knowledge_base", tool_call_id: toolCall.id, content: result, timestamp: Date.now() });
+          
+          generateReq.messages = currentMessages;
+          continue;
+        } catch (err) {
+          const errorMsg = `Error reading knowledge base: ${err}`;
+          currentMessages.push({ id: crypto.randomUUID(), role: "tool", name: "search_knowledge_base", tool_call_id: toolCall.id, content: errorMsg, timestamp: Date.now() });
+          generateReq.messages = currentMessages;
+          continue;
+        }
+      }
+      
+      break; // Exit loop if no tool calls
+    }
   }
 }

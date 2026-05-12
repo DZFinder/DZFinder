@@ -4,7 +4,21 @@ import { DEFAULT_MODEL_CONFIG, DEFAULT_GENERATION_CONFIG } from "../genai/defaul
 
 // ─── Helper: send message to side panel ──────────────────────────────────────
 
+/** Persistent port opened by the side panel — used for high-frequency streaming. */
+let sidePanelPort: chrome.runtime.Port | null = null;
+
 function sendToSidePanel(data: UIMessage) {
+  // Prefer the persistent port: avoids the MV3 sendMessage batching issue
+  // that causes all tokens to arrive at once instead of one-by-one.
+  if (sidePanelPort) {
+    try {
+      sidePanelPort.postMessage(data);
+      return;
+    } catch {
+      sidePanelPort = null;
+    }
+  }
+  // Fallback for when the port is not yet open (e.g. non-streaming messages).
   try {
     const result = chrome.runtime.sendMessage(data) as Promise<unknown> | undefined;
     result?.catch?.(() => {
@@ -115,6 +129,16 @@ export default defineBackground(() => {
 
   // Register context menus and their handlers
   registerContextMenus();
+
+  // Accept a persistent port from the side panel for live token streaming.
+  chrome.runtime.onConnect.addListener((port) => {
+    if (port.name === "agentix-sidepanel") {
+      sidePanelPort = port;
+      port.onDisconnect.addListener(() => {
+        sidePanelPort = null;
+      });
+    }
+  });
 
   chrome.runtime.onMessage.addListener((message: SWMessage & Record<string, unknown>, sender, sendResponse) => {
     // ── Messages FROM content scripts ────────────────────────────────────────

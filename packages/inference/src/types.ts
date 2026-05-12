@@ -60,7 +60,7 @@ export interface GenerationConfig {
 
 export interface ChatMessage {
   id: string;
-  role: "system" | "user" | "assistant";
+  role: "system" | "user" | "assistant" | "tool";
   content: string;
   /** base64 data URL for inline images */
   image?: string;
@@ -69,6 +69,19 @@ export interface ChatMessage {
   /** Parsed document content */
   documentText?: string;
   timestamp: number;
+  /** Name of the tool this message is a response to (when role="tool") */
+  name?: string;
+  /** Tool calls made by the assistant (when role="assistant") */
+  tool_calls?: Array<{
+    id: string;
+    type: "function";
+    function: {
+      name: string;
+      arguments: string;
+    };
+  }>;
+  /** The tool call ID this message responds to (when role="tool") */
+  tool_call_id?: string;
 }
 
 export interface ImageInput {
@@ -103,8 +116,12 @@ export interface Token {
   tps?: number;
   firstTokenLatencyMs?: number;
   /** Emitted when generation state changes (e.g. "thinking" → "answering") */
-  state?: "thinking" | "answering";
-  /**
+  state?: "thinking" | "answering";  /** Emitted when the assistant invokes a tool */
+  toolCall?: {
+    id: string;
+    type: "function";
+    function: { name: string; arguments: string };
+  };  /**
    * Present on step-boundary tokens emitted by the multi-agent planner.
    * Consumers can use these to render progress indicators in the UI.
    */
@@ -124,6 +141,28 @@ export interface Token {
 
 // ─── Provider Interface ───────────────────────────────────────────────────────
 
+export interface ToolProperty {
+  type: string;
+  description?: string;
+  enum?: string[];
+  items?: ToolProperty;
+  properties?: Record<string, ToolProperty>;
+  required?: string[];
+}
+
+export interface ToolDefinition {
+  type: "function";
+  function: {
+    name: string;
+    description?: string;
+    parameters?: {
+      type: "object";
+      properties?: Record<string, ToolProperty>;
+      required?: string[];
+    };
+  };
+}
+
 export interface GenerateRequest {
   messages: ChatMessage[];
   images?: ImageInput[];
@@ -131,6 +170,8 @@ export interface GenerateRequest {
   document?: ParsedDocument;
   config: GenerationConfig;
   signal?: AbortSignal;
+  tools?: ToolDefinition[];
+  tool_choice?: "auto" | "none" | "any" | { type: "function"; function: { name: string } };
 }
 
 export interface ProviderMetrics {

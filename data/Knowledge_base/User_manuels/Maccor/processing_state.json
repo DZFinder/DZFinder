@@ -1,0 +1,11 @@
+{
+  "status": "completed",
+  "progress": 100,
+  "totalFiles": 1,
+  "processedFiles": 1,
+  "tokens": {
+    "input": 900197,
+    "output": 35356
+  },
+  "details": "Completed pages 46-60 of 60"
+}

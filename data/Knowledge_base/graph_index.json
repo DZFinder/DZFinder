@@ -1,0 +1,6136 @@
+{
+  "nodes": [
+    {
+      "id": "index",
+      "type": "Document",
+      "sourceFile": "index.md"
+    },
+    {
+      "id": "Maccor Automated Test System",
+      "type": "Concept",
+      "sourceFile": "Extracted from index"
+    },
+    {
+      "id": "Maccor Regimes",
+      "type": "Concept",
+      "sourceFile": "Extracted from index"
+    },
+    {
+      "id": "Maccor Smart Battery Support",
+      "type": "Concept",
+      "sourceFile": "Extracted from index"
+    },
+    {
+      "id": "Vötsch Environmental Chamber Integration",
+      "type": "Concept",
+      "sourceFile": "Extracted from index"
+    },
+    {
+      "id": "Maccor System.ini Configuration",
+      "type": "Concept",
+      "sourceFile": "Extracted from index"
+    },
+    {
+      "id": "log",
+      "type": "Document",
+      "sourceFile": "log.md"
+    },
+    {
+      "id": "Vötsch Environmental Chamber Integration\\|Vötsch",
+      "type": "Concept",
+      "sourceFile": "Extracted from Maccor Automated Test System"
+    },
+    {
+      "id": "Maccor System.ini Configuration|System.ini",
+      "type": "Concept",
+      "sourceFile": "Extracted from Maccor Automated Test System"
+    },
+    {
+      "id": "Vötsch Environmental Chamber Integration|Vötsch (Type 23)",
+      "type": "Concept",
+      "sourceFile": "Extracted from Maccor System.ini Configuration"
+    },
+    {
+      "id": "Maccor Smart Battery Support|Smart Battery (SMB)",
+      "type": "Concept",
+      "sourceFile": "Extracted from Maccor System.ini Configuration"
+    },
+    {
+      "id": "Maccor Regimes|Regime",
+      "type": "Concept",
+      "sourceFile": "Extracted from Maccor System.ini Configuration"
+    },
+    {
+      "id": "Advanced Features Overview",
+      "type": "Document",
+      "sourceFile": "User_manuels\\Maccor\\wiki\\Advanced Features Overview.md"
+    },
+    {
+      "id": "Maccor Hardware",
+      "type": "Concept",
+      "sourceFile": "Extracted from Advanced Features Overview"
+    },
+    {
+      "id": "Maccor Battery Test System",
+      "type": "Concept",
+      "sourceFile": "Extracted from Advanced Features Overview"
+    },
+    {
+      "id": "Regimes",
+      "type": "Concept",
+      "sourceFile": "Extracted from Advanced Features Overview"
+    },
+    {
+      "id": "System.ini Configuration",
+      "type": "Concept",
+      "sourceFile": "Extracted from Advanced Features Overview"
+    },
+    {
+      "id": "Smart Battery SMB Support",
+      "type": "Concept",
+      "sourceFile": "Extracted from Advanced Features Overview"
+    },
+    {
+      "id": "Functions",
+      "type": "Concept",
+      "sourceFile": "Extracted from Advanced Features Overview"
+    },
+    {
+      "id": "User DLLs",
+      "type": "Concept",
+      "sourceFile": "Extracted from Advanced Features Overview"
+    },
+    {
+      "id": "Waveforms",
+      "type": "Concept",
+      "sourceFile": "Extracted from Advanced Features Overview"
+    },
+    {
+      "id": "LabView Integration",
+      "type": "Concept",
+      "sourceFile": "Extracted from Advanced Features Overview"
+    },
+    {
+      "id": "CAN Bus Support",
+      "type": "Concept",
+      "sourceFile": "Extracted from Advanced Features Overview"
+    },
+    {
+      "id": "Smart Battery Configuration",
+      "type": "Concept",
+      "sourceFile": "Extracted from Advanced Features Overview"
+    },
+    {
+      "id": "Environmental Chamber Integration",
+      "type": "Concept",
+      "sourceFile": "Extracted from Advanced Features Overview"
+    },
+    {
+      "id": "Series 8500 High Power System",
+      "type": "Concept",
+      "sourceFile": "Extracted from Advanced Features Overview"
+    },
+    {
+      "id": "OnLoad Function",
+      "type": "Concept",
+      "sourceFile": "Extracted from Advanced Features Overview"
+    },
+    {
+      "id": "OnStepStart Function",
+      "type": "Concept",
+      "sourceFile": "Extracted from Advanced Features Overview"
+    },
+    {
+      "id": "GetSetpoint Function",
+      "type": "Concept",
+      "sourceFile": "Extracted from Advanced Features Overview"
+    },
+    {
+      "id": "OnStepEnd Function",
+      "type": "Concept",
+      "sourceFile": "Extracted from Advanced Features Overview"
+    },
+    {
+      "id": "OnSuspend Function",
+      "type": "Concept",
+      "sourceFile": "Extracted from Advanced Features Overview"
+    },
+    {
+      "id": "OnResume Function",
+      "type": "Concept",
+      "sourceFile": "Extracted from Advanced Features Overview"
+    },
+    {
+      "id": "OnUnLoad Function",
+      "type": "Concept",
+      "sourceFile": "Extracted from Advanced Features Overview"
+    },
+    {
+      "id": "SpecData Record",
+      "type": "Concept",
+      "sourceFile": "Extracted from Advanced Features Overview"
+    },
+    {
+      "id": "TestData Record",
+      "type": "Concept",
+      "sourceFile": "Extracted from Advanced Features Overview"
+    },
+    {
+      "id": "StatusData Record",
+      "type": "Concept",
+      "sourceFile": "Extracted from Advanced Features Overview"
+    },
+    {
+      "id": "OutData Record",
+      "type": "Concept",
+      "sourceFile": "Extracted from Advanced Features Overview"
+    },
+    {
+      "id": "Waveform File Format",
+      "type": "Concept",
+      "sourceFile": "Extracted from Advanced Features Overview"
+    },
+    {
+      "id": "Regime Editor",
+      "type": "Concept",
+      "sourceFile": "Extracted from Advanced Features Overview"
+    },
+    {
+      "id": "Environmental Chamber IP Configuration",
+      "type": "Concept",
+      "sourceFile": "Extracted from Advanced Features Overview"
+    },
+    {
+      "id": "SMB Details Screen",
+      "type": "Concept",
+      "sourceFile": "Extracted from Advanced Features Overview"
+    },
+    {
+      "id": "Subroutines",
+      "type": "Concept",
+      "sourceFile": "Extracted from Advanced Features Overview"
+    },
+    {
+      "id": "Active Smart Battery",
+      "type": "Concept",
+      "sourceFile": "Extracted from Advanced Features Overview"
+    },
+    {
+      "id": "Auxiliary Inputs",
+      "type": "Concept",
+      "sourceFile": "Extracted from Advanced Features Overview"
+    },
+    {
+      "id": "DLL Template C",
+      "type": "Concept",
+      "sourceFile": "Extracted from Advanced Features Overview"
+    },
+    {
+      "id": "FastWave Step",
+      "type": "Concept",
+      "sourceFile": "Extracted from Advanced Features Overview"
+    },
+    {
+      "id": "Regimes Enable Flag",
+      "type": "Entity",
+      "sourceFile": "User_manuels\\Maccor\\wiki\\Advanced Features Overview.md"
+    },
+    {
+      "id": "SMB Hardware Modules",
+      "type": "Entity",
+      "sourceFile": "User_manuels\\Maccor\\wiki\\Advanced Features Overview.md"
+    },
+    {
+      "id": "Lab Systems",
+      "type": "Entity",
+      "sourceFile": "User_manuels\\Maccor\\wiki\\Advanced Features Overview.md"
+    },
+    {
+      "id": "8 per Controller",
+      "type": "Entity",
+      "sourceFile": "User_manuels\\Maccor\\wiki\\Advanced Features Overview.md"
+    },
+    {
+      "id": "Tick Time",
+      "type": "Entity",
+      "sourceFile": "User_manuels\\Maccor\\wiki\\Advanced Features Overview.md"
+    },
+    {
+      "id": "10 ms",
+      "type": "Entity",
+      "sourceFile": "User_manuels\\Maccor\\wiki\\Advanced Features Overview.md"
+    },
+    {
+      "id": "MacUserFunctions.dll",
+      "type": "Entity",
+      "sourceFile": "User_manuels\\Maccor\\wiki\\Advanced Features Overview.md"
+    },
+    {
+      "id": "Channel Specifications",
+      "type": "Entity",
+      "sourceFile": "User_manuels\\Maccor\\wiki\\Advanced Features Overview.md"
+    },
+    {
+      "id": "Real-time Readings",
+      "type": "Entity",
+      "sourceFile": "User_manuels\\Maccor\\wiki\\Advanced Features Overview.md"
+    },
+    {
+      "id": "Test Metadata",
+      "type": "Entity",
+      "sourceFile": "User_manuels\\Maccor\\wiki\\Advanced Features Overview.md"
+    },
+    {
+      "id": "Setpoints and Execution",
+      "type": "Entity",
+      "sourceFile": "User_manuels\\Maccor\\wiki\\Advanced Features Overview.md"
+    },
+    {
+      "id": "Third Party Software",
+      "type": "Entity",
+      "sourceFile": "User_manuels\\Maccor\\wiki\\Advanced Features Overview.md"
+    },
+    {
+      "id": "CAN Hardware Interface",
+      "type": "Entity",
+      "sourceFile": "User_manuels\\Maccor\\wiki\\Advanced Features Overview.md"
+    },
+    {
+      "id": "TSpecData C",
+      "type": "Entity",
+      "sourceFile": "User_manuels\\Maccor\\wiki\\DLL Template C.md"
+    },
+    {
+      "id": "SpecData Record Pascal",
+      "type": "Entity",
+      "sourceFile": "User_manuels\\Maccor\\wiki\\DLL Template C.md"
+    },
+    {
+      "id": "TTestData C",
+      "type": "Entity",
+      "sourceFile": "User_manuels\\Maccor\\wiki\\DLL Template C.md"
+    },
+    {
+      "id": "TestData Record Pascal",
+      "type": "Entity",
+      "sourceFile": "User_manuels\\Maccor\\wiki\\DLL Template C.md"
+    },
+    {
+      "id": "TStatusData C",
+      "type": "Entity",
+      "sourceFile": "User_manuels\\Maccor\\wiki\\DLL Template C.md"
+    },
+    {
+      "id": "StatusData Record Pascal",
+      "type": "Entity",
+      "sourceFile": "User_manuels\\Maccor\\wiki\\DLL Template C.md"
+    },
+    {
+      "id": "TOutData C",
+      "type": "Entity",
+      "sourceFile": "User_manuels\\Maccor\\wiki\\DLL Template C.md"
+    },
+    {
+      "id": "OutData Record Pascal",
+      "type": "Entity",
+      "sourceFile": "User_manuels\\Maccor\\wiki\\DLL Template C.md"
+    },
+    {
+      "id": "DLL_rc_t",
+      "type": "Entity",
+      "sourceFile": "User_manuels\\Maccor\\wiki\\DLL Template C.md"
+    },
+    {
+      "id": "GetSetpoint Return Codes",
+      "type": "Entity",
+      "sourceFile": "User_manuels\\Maccor\\wiki\\DLL Template C.md"
+    },
+    {
+      "id": "ABORT_TEST",
+      "type": "Entity",
+      "sourceFile": "User_manuels\\Maccor\\wiki\\DLL Template C.md"
+    },
+    {
+      "id": "Fault State",
+      "type": "Entity",
+      "sourceFile": "User_manuels\\Maccor\\wiki\\DLL Template C.md"
+    },
+    {
+      "id": "PAUSE_TEST",
+      "type": "Entity",
+      "sourceFile": "User_manuels\\Maccor\\wiki\\DLL Template C.md"
+    },
+    {
+      "id": "Channel Suspension",
+      "type": "Entity",
+      "sourceFile": "User_manuels\\Maccor\\wiki\\DLL Template C.md"
+    },
+    {
+      "id": "Environmental_Chamber_IP",
+      "type": "Entity",
+      "sourceFile": "User_manuels\\Maccor\\wiki\\Environmental Chamber IP Configuration.md"
+    },
+    {
+      "id": "Chamber IP Calculation",
+      "type": "Entity",
+      "sourceFile": "User_manuels\\Maccor\\wiki\\Environmental Chamber IP Configuration.md"
+    },
+    {
+      "id": "Chamber Number",
+      "type": "Entity",
+      "sourceFile": "User_manuels\\Maccor\\wiki\\Environmental Chamber IP Configuration.md"
+    },
+    {
+      "id": "Base IP",
+      "type": "Entity",
+      "sourceFile": "User_manuels\\Maccor\\wiki\\Environmental Chamber IP Configuration.md"
+    },
+    {
+      "id": "Individual Chamber IP",
+      "type": "Entity",
+      "sourceFile": "User_manuels\\Maccor\\wiki\\Environmental Chamber IP Configuration.md"
+    },
+    {
+      "id": "Environmental_Chamber_IP Parameter",
+      "type": "Entity",
+      "sourceFile": "User_manuels\\Maccor\\wiki\\Environmental Chamber IP Configuration.md"
+    },
+    {
+      "id": "Vötsch S!MCOM Controller",
+      "type": "Entity",
+      "sourceFile": "User_manuels\\Maccor\\wiki\\Environmental Chamber IP Configuration.md"
+    },
+    {
+      "id": "Chamber IP Address",
+      "type": "Entity",
+      "sourceFile": "User_manuels\\Maccor\\wiki\\Environmental Chamber IP Configuration.md"
+    },
+    {
+      "id": "Port 7778",
+      "type": "Entity",
+      "sourceFile": "User_manuels\\Maccor\\wiki\\Environmental Chamber IP Configuration.md"
+    },
+    {
+      "id": "Maccor Tester PC",
+      "type": "Entity",
+      "sourceFile": "User_manuels\\Maccor\\wiki\\Environmental Chamber IP Configuration.md"
+    },
+    {
+      "id": "Same Network Segment",
+      "type": "Entity",
+      "sourceFile": "User_manuels\\Maccor\\wiki\\Environmental Chamber IP Configuration.md"
+    },
+    {
+      "id": "Environmental Chambers",
+      "type": "Entity",
+      "sourceFile": "User_manuels\\Maccor\\wiki\\Environmental Chamber IP Configuration.md"
+    },
+    {
+      "id": "File Based Remote Control",
+      "type": "Document",
+      "sourceFile": "User_manuels\\Maccor\\wiki\\File Based Remote Control.md"
+    },
+    {
+      "id": "RemStart.nnn",
+      "type": "Concept",
+      "sourceFile": "Extracted from File Based Remote Control"
+    },
+    {
+      "id": "RemSuspend.nnn",
+      "type": "Concept",
+      "sourceFile": "Extracted from File Based Remote Control"
+    },
+    {
+      "id": "RemResume.nnn",
+      "type": "Concept",
+      "sourceFile": "Extracted from File Based Remote Control"
+    },
+    {
+      "id": "RemClear.nnn",
+      "type": "Concept",
+      "sourceFile": "Extracted from File Based Remote Control"
+    },
+    {
+      "id": "RemReset.nnn",
+      "type": "Concept",
+      "sourceFile": "Extracted from File Based Remote Control"
+    },
+    {
+      "id": "RemStart File Format",
+      "type": "Concept",
+      "sourceFile": "Extracted from File Based Remote Control"
+    },
+    {
+      "id": "RemSuspend File Format",
+      "type": "Concept",
+      "sourceFile": "Extracted from File Based Remote Control"
+    },
+    {
+      "id": "RemResume File Format",
+      "type": "Concept",
+      "sourceFile": "Extracted from File Based Remote Control"
+    },
+    {
+      "id": "RemClear File Format",
+      "type": "Concept",
+      "sourceFile": "Extracted from File Based Remote Control"
+    },
+    {
+      "id": "RemReset File Format",
+      "type": "Concept",
+      "sourceFile": "Extracted from File Based Remote Control"
+    },
+    {
+      "id": "RemError File Format",
+      "type": "Concept",
+      "sourceFile": "Extracted from File Based Remote Control"
+    },
+    {
+      "id": "Test Channel",
+      "type": "Concept",
+      "sourceFile": "Extracted from File Based Remote Control"
+    },
+    {
+      "id": "External Program",
+      "type": "Entity",
+      "sourceFile": "User_manuels\\Maccor\\wiki\\File Based Remote Control.md"
+    },
+    {
+      "id": "Instruction File",
+      "type": "Entity",
+      "sourceFile": "User_manuels\\Maccor\\wiki\\File Based Remote Control.md"
+    },
+    {
+      "id": "RemoteCtrl Directory",
+      "type": "Entity",
+      "sourceFile": "User_manuels\\Maccor\\wiki\\File Based Remote Control.md"
+    },
+    {
+      "id": "Maccor Tester Program",
+      "type": "Entity",
+      "sourceFile": "User_manuels\\Maccor\\wiki\\File Based Remote Control.md"
+    },
+    {
+      "id": "1 Second",
+      "type": "Entity",
+      "sourceFile": "User_manuels\\Maccor\\wiki\\File Based Remote Control.md"
+    },
+    {
+      "id": "Successful Request",
+      "type": "Entity",
+      "sourceFile": "User_manuels\\Maccor\\wiki\\File Based Remote Control.md"
+    },
+    {
+      "id": "Failed Request",
+      "type": "Entity",
+      "sourceFile": "User_manuels\\Maccor\\wiki\\File Based Remote Control.md"
+    },
+    {
+      "id": "RemError File",
+      "type": "Entity",
+      "sourceFile": "User_manuels\\Maccor\\wiki\\File Based Remote Control.md"
+    },
+    {
+      "id": "Smart Battery SMB Installation",
+      "type": "Concept",
+      "sourceFile": "Extracted from index"
+    },
+    {
+      "id": "Smart Battery Header Setup",
+      "type": "Concept",
+      "sourceFile": "Extracted from index"
+    },
+    {
+      "id": "Smart Battery Register Formats",
+      "type": "Concept",
+      "sourceFile": "Extracted from index"
+    },
+    {
+      "id": "Smart Battery End Conditions",
+      "type": "Concept",
+      "sourceFile": "Extracted from index"
+    },
+    {
+      "id": "Smart Battery Alarm Bits and Status Codes",
+      "type": "Concept",
+      "sourceFile": "Extracted from index"
+    },
+    {
+      "id": "National Instruments LabView",
+      "type": "Concept",
+      "sourceFile": "Extracted from LabView Integration"
+    },
+    {
+      "id": "ActiveX",
+      "type": "Concept",
+      "sourceFile": "Extracted from LabView Integration"
+    },
+    {
+      "id": "Test Channel|test channels",
+      "type": "Concept",
+      "sourceFile": "Extracted from LabView Integration"
+    },
+    {
+      "id": "GetValue Method",
+      "type": "Concept",
+      "sourceFile": "Extracted from LabView Integration"
+    },
+    {
+      "id": "SetValue Method",
+      "type": "Concept",
+      "sourceFile": "Extracted from LabView Integration"
+    },
+    {
+      "id": "MaccorActiveX.dll",
+      "type": "Concept",
+      "sourceFile": "Extracted from LabView Integration"
+    },
+    {
+      "id": "MaccorControl Open Method",
+      "type": "Concept",
+      "sourceFile": "Extracted from LabView Integration"
+    },
+    {
+      "id": "MaccorControl Close Method",
+      "type": "Concept",
+      "sourceFile": "Extracted from LabView Integration"
+    },
+    {
+      "id": "MaccorControl GetValue Method",
+      "type": "Concept",
+      "sourceFile": "Extracted from LabView Integration"
+    },
+    {
+      "id": "MaccorControl SetValue Method",
+      "type": "Concept",
+      "sourceFile": "Extracted from LabView Integration"
+    },
+    {
+      "id": "ActiveX Interface",
+      "type": "Entity",
+      "sourceFile": "User_manuels\\Maccor\\wiki\\LabView Integration.md"
+    },
+    {
+      "id": "Maccor Test System",
+      "type": "Entity",
+      "sourceFile": "User_manuels\\Maccor\\wiki\\LabView Integration.md"
+    },
+    {
+      "id": "MaccorControl Object",
+      "type": "Entity",
+      "sourceFile": "User_manuels\\Maccor\\wiki\\LabView Integration.md"
+    },
+    {
+      "id": "LabView Program",
+      "type": "Entity",
+      "sourceFile": "User_manuels\\Maccor\\wiki\\LabView Integration.md"
+    },
+    {
+      "id": "MaccorControl Methods",
+      "type": "Entity",
+      "sourceFile": "User_manuels\\Maccor\\wiki\\LabView Integration.md"
+    },
+    {
+      "id": "MaccorActiveX.MaccorControl",
+      "type": "Entity",
+      "sourceFile": "User_manuels\\Maccor\\wiki\\LabView Integration.md"
+    },
+    {
+      "id": "Automation Open",
+      "type": "Entity",
+      "sourceFile": "User_manuels\\Maccor\\wiki\\LabView Integration.md"
+    },
+    {
+      "id": "IMaccorControl Open",
+      "type": "Entity",
+      "sourceFile": "User_manuels\\Maccor\\wiki\\LabView Integration.md"
+    },
+    {
+      "id": "U32",
+      "type": "Entity",
+      "sourceFile": "User_manuels\\Maccor\\wiki\\LabView Integration.md"
+    },
+    {
+      "id": "IMaccorControl SetValue",
+      "type": "Entity",
+      "sourceFile": "User_manuels\\Maccor\\wiki\\LabView Integration.md"
+    },
+    {
+      "id": "Description(U16)",
+      "type": "Entity",
+      "sourceFile": "User_manuels\\Maccor\\wiki\\LabView Integration.md"
+    },
+    {
+      "id": "Set Error(U8)",
+      "type": "Entity",
+      "sourceFile": "User_manuels\\Maccor\\wiki\\LabView Integration.md"
+    },
+    {
+      "id": "IMaccorControl GetValue",
+      "type": "Entity",
+      "sourceFile": "User_manuels\\Maccor\\wiki\\LabView Integration.md"
+    },
+    {
+      "id": "Mode",
+      "type": "Entity",
+      "sourceFile": "User_manuels\\Maccor\\wiki\\LabView Integration.md"
+    },
+    {
+      "id": "State",
+      "type": "Entity",
+      "sourceFile": "User_manuels\\Maccor\\wiki\\LabView Integration.md"
+    },
+    {
+      "id": "Range",
+      "type": "Entity",
+      "sourceFile": "User_manuels\\Maccor\\wiki\\LabView Integration.md"
+    },
+    {
+      "id": "Voltage",
+      "type": "Entity",
+      "sourceFile": "User_manuels\\Maccor\\wiki\\LabView Integration.md"
+    },
+    {
+      "id": "Current",
+      "type": "Entity",
+      "sourceFile": "User_manuels\\Maccor\\wiki\\LabView Integration.md"
+    },
+    {
+      "id": "Get Error",
+      "type": "Entity",
+      "sourceFile": "User_manuels\\Maccor\\wiki\\LabView Integration.md"
+    },
+    {
+      "id": "Power(DBL)",
+      "type": "Entity",
+      "sourceFile": "User_manuels\\Maccor\\wiki\\LabView Integration.md"
+    },
+    {
+      "id": "Resistance(DBL)",
+      "type": "Entity",
+      "sourceFile": "User_manuels\\Maccor\\wiki\\LabView Integration.md"
+    },
+    {
+      "id": "IMaccorControl Close",
+      "type": "Entity",
+      "sourceFile": "User_manuels\\Maccor\\wiki\\LabView Integration.md"
+    },
+    {
+      "id": "Stop(TF)",
+      "type": "Entity",
+      "sourceFile": "User_manuels\\Maccor\\wiki\\LabView Integration.md"
+    },
+    {
+      "id": "Loop termination",
+      "type": "Entity",
+      "sourceFile": "User_manuels\\Maccor\\wiki\\LabView Integration.md"
+    },
+    {
+      "id": "MaccorControl Close",
+      "type": "Entity",
+      "sourceFile": "User_manuels\\Maccor\\wiki\\MaccorControl Close Method.md"
+    },
+    {
+      "id": "ActiveX Connection",
+      "type": "Entity",
+      "sourceFile": "User_manuels\\Maccor\\wiki\\MaccorControl Close Method.md"
+    },
+    {
+      "id": "MaccorControl Open",
+      "type": "Entity",
+      "sourceFile": "User_manuels\\Maccor\\wiki\\MaccorControl Close Method.md"
+    },
+    {
+      "id": "SetValue/GetValue",
+      "type": "Entity",
+      "sourceFile": "User_manuels\\Maccor\\wiki\\MaccorControl Close Method.md"
+    },
+    {
+      "id": "Close Error (U32)",
+      "type": "Entity",
+      "sourceFile": "User_manuels\\Maccor\\wiki\\MaccorControl Close Method.md"
+    },
+    {
+      "id": "Automation Close",
+      "type": "Entity",
+      "sourceFile": "User_manuels\\Maccor\\wiki\\MaccorControl Close Method.md"
+    },
+    {
+      "id": "MaccorControl GetValue",
+      "type": "Entity",
+      "sourceFile": "User_manuels\\Maccor\\wiki\\MaccorControl GetValue Method.md"
+    },
+    {
+      "id": "Channel (U32)",
+      "type": "Entity",
+      "sourceFile": "User_manuels\\Maccor\\wiki\\MaccorControl GetValue Method.md"
+    },
+    {
+      "id": "Mode (U8)",
+      "type": "Entity",
+      "sourceFile": "User_manuels\\Maccor\\wiki\\MaccorControl GetValue Method.md"
+    },
+    {
+      "id": "State (U8)",
+      "type": "Entity",
+      "sourceFile": "User_manuels\\Maccor\\wiki\\MaccorControl GetValue Method.md"
+    },
+    {
+      "id": "Range (U8)",
+      "type": "Entity",
+      "sourceFile": "User_manuels\\Maccor\\wiki\\MaccorControl GetValue Method.md"
+    },
+    {
+      "id": "Voltage (SGL)",
+      "type": "Entity",
+      "sourceFile": "User_manuels\\Maccor\\wiki\\MaccorControl GetValue Method.md"
+    },
+    {
+      "id": "Current (SGL)",
+      "type": "Entity",
+      "sourceFile": "User_manuels\\Maccor\\wiki\\MaccorControl GetValue Method.md"
+    },
+    {
+      "id": "Get Error (U32)",
+      "type": "Entity",
+      "sourceFile": "User_manuels\\Maccor\\wiki\\MaccorControl GetValue Method.md"
+    },
+    {
+      "id": "Update Indicators",
+      "type": "Entity",
+      "sourceFile": "User_manuels\\Maccor\\wiki\\MaccorControl GetValue Method.md"
+    },
+    {
+      "id": "Loop continues",
+      "type": "Entity",
+      "sourceFile": "User_manuels\\Maccor\\wiki\\MaccorControl GetValue Method.md"
+    },
+    {
+      "id": "Loop terminates",
+      "type": "Entity",
+      "sourceFile": "User_manuels\\Maccor\\wiki\\MaccorControl GetValue Method.md"
+    },
+    {
+      "id": "MaccorControl SetValue Method|SetValue",
+      "type": "Concept",
+      "sourceFile": "Extracted from MaccorControl Open Method"
+    },
+    {
+      "id": "MaccorControl GetValue Method|GetValue",
+      "type": "Concept",
+      "sourceFile": "Extracted from MaccorControl Open Method"
+    },
+    {
+      "id": "Automation Refnum",
+      "type": "Entity",
+      "sourceFile": "User_manuels\\Maccor\\wiki\\MaccorControl Open Method.md"
+    },
+    {
+      "id": "Invoke Node: Open",
+      "type": "Entity",
+      "sourceFile": "User_manuels\\Maccor\\wiki\\MaccorControl Open Method.md"
+    },
+    {
+      "id": "Open Error (U32)",
+      "type": "Entity",
+      "sourceFile": "User_manuels\\Maccor\\wiki\\MaccorControl Open Method.md"
+    },
+    {
+      "id": "MaccorControl SetValue",
+      "type": "Entity",
+      "sourceFile": "User_manuels\\Maccor\\wiki\\MaccorControl SetValue Method.md"
+    },
+    {
+      "id": "Power",
+      "type": "Entity",
+      "sourceFile": "User_manuels\\Maccor\\wiki\\MaccorControl SetValue Method.md"
+    },
+    {
+      "id": "Resistance",
+      "type": "Entity",
+      "sourceFile": "User_manuels\\Maccor\\wiki\\MaccorControl SetValue Method.md"
+    },
+    {
+      "id": "ON (Boolean)",
+      "type": "Entity",
+      "sourceFile": "User_manuels\\Maccor\\wiki\\MaccorControl SetValue Method.md"
+    },
+    {
+      "id": "Set Error (U32)",
+      "type": "Entity",
+      "sourceFile": "User_manuels\\Maccor\\wiki\\MaccorControl SetValue Method.md"
+    },
+    {
+      "id": "Description (U16)",
+      "type": "Entity",
+      "sourceFile": "User_manuels\\Maccor\\wiki\\MaccorControl SetValue Method.md"
+    },
+    {
+      "id": "Update Setpoints",
+      "type": "Entity",
+      "sourceFile": "User_manuels\\Maccor\\wiki\\MaccorControl SetValue Method.md"
+    },
+    {
+      "id": "Read Feedback",
+      "type": "Entity",
+      "sourceFile": "User_manuels\\Maccor\\wiki\\MaccorControl SetValue Method.md"
+    },
+    {
+      "id": "Calculate New Setpoint",
+      "type": "Entity",
+      "sourceFile": "User_manuels\\Maccor\\wiki\\MaccorControl SetValue Method.md"
+    },
+    {
+      "id": "SetValue (ON=False)",
+      "type": "Entity",
+      "sourceFile": "User_manuels\\Maccor\\wiki\\MaccorControl SetValue Method.md"
+    },
+    {
+      "id": "Exit",
+      "type": "Entity",
+      "sourceFile": "User_manuels\\Maccor\\wiki\\MaccorControl SetValue Method.md"
+    },
+    {
+      "id": "10 times per second",
+      "type": "Entity",
+      "sourceFile": "User_manuels\\Maccor\\wiki\\OutData Record.md"
+    },
+    {
+      "id": "OutData.Current",
+      "type": "Entity",
+      "sourceFile": "User_manuels\\Maccor\\wiki\\OutData Record.md"
+    },
+    {
+      "id": "Ignore Current Setpoint",
+      "type": "Entity",
+      "sourceFile": "User_manuels\\Maccor\\wiki\\OutData Record.md"
+    },
+    {
+      "id": "Active Current Setpoint in Amps",
+      "type": "Entity",
+      "sourceFile": "User_manuels\\Maccor\\wiki\\OutData Record.md"
+    },
+    {
+      "id": "OutData.Voltage",
+      "type": "Entity",
+      "sourceFile": "User_manuels\\Maccor\\wiki\\OutData Record.md"
+    },
+    {
+      "id": "Ignore Voltage Setpoint",
+      "type": "Entity",
+      "sourceFile": "User_manuels\\Maccor\\wiki\\OutData Record.md"
+    },
+    {
+      "id": "Active Voltage Setpoint in Volts",
+      "type": "Entity",
+      "sourceFile": "User_manuels\\Maccor\\wiki\\OutData Record.md"
+    },
+    {
+      "id": "OutData.Power",
+      "type": "Entity",
+      "sourceFile": "User_manuels\\Maccor\\wiki\\OutData Record.md"
+    },
+    {
+      "id": "Ignore Power Setpoint",
+      "type": "Entity",
+      "sourceFile": "User_manuels\\Maccor\\wiki\\OutData Record.md"
+    },
+    {
+      "id": "Active Power Setpoint in Watts",
+      "type": "Entity",
+      "sourceFile": "User_manuels\\Maccor\\wiki\\OutData Record.md"
+    },
+    {
+      "id": "OutData.Resistance",
+      "type": "Entity",
+      "sourceFile": "User_manuels\\Maccor\\wiki\\OutData Record.md"
+    },
+    {
+      "id": "Ignore Resistance Setpoint",
+      "type": "Entity",
+      "sourceFile": "User_manuels\\Maccor\\wiki\\OutData Record.md"
+    },
+    {
+      "id": "Active Resistance Setpoint in Ohms",
+      "type": "Entity",
+      "sourceFile": "User_manuels\\Maccor\\wiki\\OutData Record.md"
+    },
+    {
+      "id": "OutData.Flags = 1",
+      "type": "Entity",
+      "sourceFile": "User_manuels\\Maccor\\wiki\\OutData Record.md"
+    },
+    {
+      "id": "Continue Current Step",
+      "type": "Entity",
+      "sourceFile": "User_manuels\\Maccor\\wiki\\OutData Record.md"
+    },
+    {
+      "id": "OutData.Flags = 2",
+      "type": "Entity",
+      "sourceFile": "User_manuels\\Maccor\\wiki\\OutData Record.md"
+    },
+    {
+      "id": "Go To Next Step",
+      "type": "Entity",
+      "sourceFile": "User_manuels\\Maccor\\wiki\\OutData Record.md"
+    },
+    {
+      "id": "OutData.Flags = 3",
+      "type": "Entity",
+      "sourceFile": "User_manuels\\Maccor\\wiki\\OutData Record.md"
+    },
+    {
+      "id": "Terminate Test With Error",
+      "type": "Entity",
+      "sourceFile": "User_manuels\\Maccor\\wiki\\OutData Record.md"
+    },
+    {
+      "id": "OutData.Flags = 4",
+      "type": "Entity",
+      "sourceFile": "User_manuels\\Maccor\\wiki\\OutData Record.md"
+    },
+    {
+      "id": "Pause Test",
+      "type": "Entity",
+      "sourceFile": "User_manuels\\Maccor\\wiki\\OutData Record.md"
+    },
+    {
+      "id": "Test Procedures",
+      "type": "Concept",
+      "sourceFile": "Extracted from Regime Editor"
+    },
+    {
+      "id": "Smart Battery SMB Details",
+      "type": "Concept",
+      "sourceFile": "Extracted from Regime Editor"
+    },
+    {
+      "id": "Tools Menu",
+      "type": "Entity",
+      "sourceFile": "User_manuels\\Maccor\\wiki\\Regime Editor.md"
+    },
+    {
+      "id": "Edit Regimes",
+      "type": "Entity",
+      "sourceFile": "User_manuels\\Maccor\\wiki\\Regime Editor.md"
+    },
+    {
+      "id": "Regime File (.MRF)",
+      "type": "Entity",
+      "sourceFile": "User_manuels\\Maccor\\wiki\\Regime Editor.md"
+    },
+    {
+      "id": "Insert procedure Button",
+      "type": "Entity",
+      "sourceFile": "User_manuels\\Maccor\\wiki\\Regime Editor.md"
+    },
+    {
+      "id": "Procedure Selection Dialog",
+      "type": "Entity",
+      "sourceFile": "User_manuels\\Maccor\\wiki\\Regime Editor.md"
+    },
+    {
+      "id": "Regime File",
+      "type": "Entity",
+      "sourceFile": "User_manuels\\Maccor\\wiki\\Regime Editor.md"
+    },
+    {
+      "id": "Ordered Procedure List",
+      "type": "Entity",
+      "sourceFile": "User_manuels\\Maccor\\wiki\\Regime Editor.md"
+    },
+    {
+      "id": "Procedure List",
+      "type": "Entity",
+      "sourceFile": "User_manuels\\Maccor\\wiki\\Regime Editor.md"
+    },
+    {
+      "id": "Execution Order",
+      "type": "Entity",
+      "sourceFile": "User_manuels\\Maccor\\wiki\\Regime Editor.md"
+    },
+    {
+      "id": "Test Procedure",
+      "type": "Concept",
+      "sourceFile": "Extracted from Regimes"
+    },
+    {
+      "id": "Regimes Feature",
+      "type": "Entity",
+      "sourceFile": "User_manuels\\Maccor\\wiki\\Regimes.md"
+    },
+    {
+      "id": "List of Test Procedures",
+      "type": "Entity",
+      "sourceFile": "User_manuels\\Maccor\\wiki\\Regimes.md"
+    },
+    {
+      "id": "Procedure Sequence",
+      "type": "Entity",
+      "sourceFile": "User_manuels\\Maccor\\wiki\\Regimes.md"
+    },
+    {
+      "id": "User",
+      "type": "Entity",
+      "sourceFile": "User_manuels\\Maccor\\wiki\\Regimes.md"
+    },
+    {
+      "id": "Procedure 1",
+      "type": "Entity",
+      "sourceFile": "User_manuels\\Maccor\\wiki\\Regimes.md"
+    },
+    {
+      "id": "Procedure 2",
+      "type": "Entity",
+      "sourceFile": "User_manuels\\Maccor\\wiki\\Regimes.md"
+    },
+    {
+      "id": "Procedure N",
+      "type": "Entity",
+      "sourceFile": "User_manuels\\Maccor\\wiki\\Regimes.md"
+    },
+    {
+      "id": "FNAME_000.CCC",
+      "type": "Entity",
+      "sourceFile": "User_manuels\\Maccor\\wiki\\Regimes.md"
+    },
+    {
+      "id": "FNAME_001.CCC",
+      "type": "Entity",
+      "sourceFile": "User_manuels\\Maccor\\wiki\\Regimes.md"
+    },
+    {
+      "id": "C:\\Maccor\\RemoteCtrl",
+      "type": "Entity",
+      "sourceFile": "User_manuels\\Maccor\\wiki\\RemClear File Format.md"
+    },
+    {
+      "id": "Completed Test on Channel nnn",
+      "type": "Entity",
+      "sourceFile": "User_manuels\\Maccor\\wiki\\RemClear File Format.md"
+    },
+    {
+      "id": "Test Channel nnn",
+      "type": "Entity",
+      "sourceFile": "User_manuels\\Maccor\\wiki\\RemClear File Format.md"
+    },
+    {
+      "id": "Available",
+      "type": "Entity",
+      "sourceFile": "User_manuels\\Maccor\\wiki\\RemClear File Format.md"
+    },
+    {
+      "id": "Maccor Tester",
+      "type": "Entity",
+      "sourceFile": "User_manuels\\Maccor\\wiki\\RemClear File Format.md"
+    },
+    {
+      "id": "Test on Channel nnn",
+      "type": "Entity",
+      "sourceFile": "User_manuels\\Maccor\\wiki\\RemClear File Format.md"
+    },
+    {
+      "id": "Channel nnn",
+      "type": "Entity",
+      "sourceFile": "User_manuels\\Maccor\\wiki\\RemClear File Format.md"
+    },
+    {
+      "id": "RemError.nnn",
+      "type": "Entity",
+      "sourceFile": "User_manuels\\Maccor\\wiki\\RemClear File Format.md"
+    },
+    {
+      "id": "Test Running",
+      "type": "Entity",
+      "sourceFile": "User_manuels\\Maccor\\wiki\\RemClear File Format.md"
+    },
+    {
+      "id": "Channel Available",
+      "type": "Entity",
+      "sourceFile": "User_manuels\\Maccor\\wiki\\RemClear File Format.md"
+    },
+    {
+      "id": "Next Test",
+      "type": "Entity",
+      "sourceFile": "User_manuels\\Maccor\\wiki\\RemClear File Format.md"
+    },
+    {
+      "id": "RemStart File Format\\|RemStart",
+      "type": "Concept",
+      "sourceFile": "Extracted from RemError File Format"
+    },
+    {
+      "id": "RemSuspend File Format\\|RemSuspend",
+      "type": "Concept",
+      "sourceFile": "Extracted from RemError File Format"
+    },
+    {
+      "id": "RemResume File Format\\|RemResume",
+      "type": "Concept",
+      "sourceFile": "Extracted from RemError File Format"
+    },
+    {
+      "id": "RemClear File Format\\|RemClear",
+      "type": "Concept",
+      "sourceFile": "Extracted from RemError File Format"
+    },
+    {
+      "id": "RemReset File Format\\|RemReset",
+      "type": "Concept",
+      "sourceFile": "Extracted from RemError File Format"
+    },
+    {
+      "id": "Remote Control Operation",
+      "type": "Entity",
+      "sourceFile": "User_manuels\\Maccor\\wiki\\RemError File Format.md"
+    },
+    {
+      "id": "Error Description",
+      "type": "Entity",
+      "sourceFile": "User_manuels\\Maccor\\wiki\\RemError File Format.md"
+    },
+    {
+      "id": "New Remote Start",
+      "type": "Entity",
+      "sourceFile": "User_manuels\\Maccor\\wiki\\RemError File Format.md"
+    },
+    {
+      "id": "Automation System",
+      "type": "Entity",
+      "sourceFile": "User_manuels\\Maccor\\wiki\\RemError File Format.md"
+    },
+    {
+      "id": "Error State",
+      "type": "Entity",
+      "sourceFile": "User_manuels\\Maccor\\wiki\\RemError File Format.md"
+    },
+    {
+      "id": "RemError.nnn exists",
+      "type": "Entity",
+      "sourceFile": "User_manuels\\Maccor\\wiki\\RemError File Format.md"
+    },
+    {
+      "id": "RemStart.nnn processing",
+      "type": "Entity",
+      "sourceFile": "User_manuels\\Maccor\\wiki\\RemError File Format.md"
+    },
+    {
+      "id": "Delete RemError.nnn",
+      "type": "Entity",
+      "sourceFile": "User_manuels\\Maccor\\wiki\\RemError File Format.md"
+    },
+    {
+      "id": "External Monitor",
+      "type": "Entity",
+      "sourceFile": "User_manuels\\Maccor\\wiki\\RemReset File Format.md"
+    },
+    {
+      "id": "Unsafe Condition",
+      "type": "Entity",
+      "sourceFile": "User_manuels\\Maccor\\wiki\\RemReset File Format.md"
+    },
+    {
+      "id": "Stops Channel nnn",
+      "type": "Entity",
+      "sourceFile": "User_manuels\\Maccor\\wiki\\RemReset File Format.md"
+    },
+    {
+      "id": "Problem State",
+      "type": "Entity",
+      "sourceFile": "User_manuels\\Maccor\\wiki\\RemReset File Format.md"
+    },
+    {
+      "id": "Suspended Test on Channel nnn",
+      "type": "Entity",
+      "sourceFile": "User_manuels\\Maccor\\wiki\\RemResume File Format.md"
+    },
+    {
+      "id": "Test Suspended",
+      "type": "Entity",
+      "sourceFile": "User_manuels\\Maccor\\wiki\\RemResume File Format.md"
+    },
+    {
+      "id": "Test Completes",
+      "type": "Entity",
+      "sourceFile": "User_manuels\\Maccor\\wiki\\RemResume File Format.md"
+    },
+    {
+      "id": "RemError File Format|RemError.nnn",
+      "type": "Concept",
+      "sourceFile": "Extracted from RemStart File Format"
+    },
+    {
+      "id": "StartData",
+      "type": "Entity",
+      "sourceFile": "User_manuels\\Maccor\\wiki\\RemStart File Format.md"
+    },
+    {
+      "id": "ProcedureName",
+      "type": "Entity",
+      "sourceFile": "User_manuels\\Maccor\\wiki\\RemStart File Format.md"
+    },
+    {
+      "id": "TestName",
+      "type": "Entity",
+      "sourceFile": "User_manuels\\Maccor\\wiki\\RemStart File Format.md"
+    },
+    {
+      "id": "StartData section",
+      "type": "Entity",
+      "sourceFile": "User_manuels\\Maccor\\wiki\\RemStart File Format.md"
+    },
+    {
+      "id": "Smart Battery SMB Support|Smart Battery",
+      "type": "Concept",
+      "sourceFile": "Extracted from Smart Battery Alarm Bits and Status Codes"
+    },
+    {
+      "id": "Smart Battery End Conditions|SMB End Conditions",
+      "type": "Concept",
+      "sourceFile": "Extracted from Smart Battery Alarm Bits and Status Codes"
+    },
+    {
+      "id": "Active Smart Battery|Active Smart Batteries",
+      "type": "Concept",
+      "sourceFile": "Extracted from Smart Battery Alarm Bits and Status Codes"
+    },
+    {
+      "id": "SMBus Functionality Reference",
+      "type": "Concept",
+      "sourceFile": "Extracted from Smart Battery Alarm Bits and Status Codes"
+    },
+    {
+      "id": "Build Test",
+      "type": "Concept",
+      "sourceFile": "Extracted from Smart Battery Alarm Bits and Status Codes"
+    },
+    {
+      "id": "Status Word (16-bit)",
+      "type": "Entity",
+      "sourceFile": "User_manuels\\Maccor\\wiki\\Smart Battery Alarm Bits and Status Codes.md"
+    },
+    {
+      "id": "MSB (Bits 15-8)",
+      "type": "Entity",
+      "sourceFile": "User_manuels\\Maccor\\wiki\\Smart Battery Alarm Bits and Status Codes.md"
+    },
+    {
+      "id": "LSB (Bits 7-0)",
+      "type": "Entity",
+      "sourceFile": "User_manuels\\Maccor\\wiki\\Smart Battery Alarm Bits and Status Codes.md"
+    },
+    {
+      "id": "MSB",
+      "type": "Entity",
+      "sourceFile": "User_manuels\\Maccor\\wiki\\Smart Battery Alarm Bits and Status Codes.md"
+    },
+    {
+      "id": "Alarm Bits",
+      "type": "Entity",
+      "sourceFile": "User_manuels\\Maccor\\wiki\\Smart Battery Alarm Bits and Status Codes.md"
+    },
+    {
+      "id": "LSB",
+      "type": "Entity",
+      "sourceFile": "User_manuels\\Maccor\\wiki\\Smart Battery Alarm Bits and Status Codes.md"
+    },
+    {
+      "id": "Status Bits",
+      "type": "Entity",
+      "sourceFile": "User_manuels\\Maccor\\wiki\\Smart Battery Alarm Bits and Status Codes.md"
+    },
+    {
+      "id": "Error Codes",
+      "type": "Entity",
+      "sourceFile": "User_manuels\\Maccor\\wiki\\Smart Battery Alarm Bits and Status Codes.md"
+    },
+    {
+      "id": "ES Code 35",
+      "type": "Entity",
+      "sourceFile": "User_manuels\\Maccor\\wiki\\Smart Battery Alarm Bits and Status Codes.md"
+    },
+    {
+      "id": "Data File",
+      "type": "Entity",
+      "sourceFile": "User_manuels\\Maccor\\wiki\\Smart Battery Alarm Bits and Status Codes.md"
+    },
+    {
+      "id": "Bit Pattern Matching",
+      "type": "Entity",
+      "sourceFile": "User_manuels\\Maccor\\wiki\\Smart Battery Alarm Bits and Status Codes.md"
+    },
+    {
+      "id": "BatteryStatus (0x16)",
+      "type": "Entity",
+      "sourceFile": "User_manuels\\Maccor\\wiki\\Smart Battery Alarm Bits and Status Codes.md"
+    },
+    {
+      "id": "Status Word",
+      "type": "Entity",
+      "sourceFile": "User_manuels\\Maccor\\wiki\\Smart Battery Alarm Bits and Status Codes.md"
+    },
+    {
+      "id": "Test Channel|channels",
+      "type": "Concept",
+      "sourceFile": "Extracted from Smart Battery Configuration"
+    },
+    {
+      "id": "Smart Battery SMB Support|SMB positions",
+      "type": "Concept",
+      "sourceFile": "Extracted from Smart Battery Configuration"
+    },
+    {
+      "id": "Maintenance Menu",
+      "type": "Entity",
+      "sourceFile": "User_manuels\\Maccor\\wiki\\Smart Battery Configuration.md"
+    },
+    {
+      "id": "Setup Smart Battery Dialog",
+      "type": "Entity",
+      "sourceFile": "User_manuels\\Maccor\\wiki\\Smart Battery Configuration.md"
+    },
+    {
+      "id": "Channel Assignment",
+      "type": "Entity",
+      "sourceFile": "User_manuels\\Maccor\\wiki\\Smart Battery Configuration.md"
+    },
+    {
+      "id": "SMB Position",
+      "type": "Entity",
+      "sourceFile": "User_manuels\\Maccor\\wiki\\Smart Battery Configuration.md"
+    },
+    {
+      "id": "SB Position Setup",
+      "type": "Entity",
+      "sourceFile": "User_manuels\\Maccor\\wiki\\Smart Battery Configuration.md"
+    },
+    {
+      "id": "Register Monitoring",
+      "type": "Entity",
+      "sourceFile": "User_manuels\\Maccor\\wiki\\Smart Battery Configuration.md"
+    },
+    {
+      "id": "Device Address 0x16",
+      "type": "Entity",
+      "sourceFile": "User_manuels\\Maccor\\wiki\\Smart Battery Configuration.md"
+    },
+    {
+      "id": "System Management Bus Specification",
+      "type": "Entity",
+      "sourceFile": "User_manuels\\Maccor\\wiki\\Smart Battery Configuration.md"
+    },
+    {
+      "id": "Save Position",
+      "type": "Entity",
+      "sourceFile": "User_manuels\\Maccor\\wiki\\Smart Battery Configuration.md"
+    },
+    {
+      "id": "Configuration to Hardware",
+      "type": "Entity",
+      "sourceFile": "User_manuels\\Maccor\\wiki\\Smart Battery Configuration.md"
+    },
+    {
+      "id": "Configure SMB Register",
+      "type": "Entity",
+      "sourceFile": "User_manuels\\Maccor\\wiki\\Smart Battery End Conditions.md"
+    },
+    {
+      "id": "SMB Register",
+      "type": "Entity",
+      "sourceFile": "User_manuels\\Maccor\\wiki\\Smart Battery End Conditions.md"
+    },
+    {
+      "id": "SMB End Condition",
+      "type": "Entity",
+      "sourceFile": "User_manuels\\Maccor\\wiki\\Smart Battery End Conditions.md"
+    },
+    {
+      "id": "Test Step",
+      "type": "Entity",
+      "sourceFile": "User_manuels\\Maccor\\wiki\\Smart Battery End Conditions.md"
+    },
+    {
+      "id": "SMB Condition Met",
+      "type": "Entity",
+      "sourceFile": "User_manuels\\Maccor\\wiki\\Smart Battery End Conditions.md"
+    },
+    {
+      "id": "SMB Register Value",
+      "type": "Entity",
+      "sourceFile": "User_manuels\\Maccor\\wiki\\Smart Battery End Conditions.md"
+    },
+    {
+      "id": "Compare to Threshold",
+      "type": "Entity",
+      "sourceFile": "User_manuels\\Maccor\\wiki\\Smart Battery End Conditions.md"
+    },
+    {
+      "id": "If Value <= Threshold",
+      "type": "Entity",
+      "sourceFile": "User_manuels\\Maccor\\wiki\\Smart Battery End Conditions.md"
+    },
+    {
+      "id": "Step Termination",
+      "type": "Entity",
+      "sourceFile": "User_manuels\\Maccor\\wiki\\Smart Battery End Conditions.md"
+    },
+    {
+      "id": "If Value => Threshold",
+      "type": "Entity",
+      "sourceFile": "User_manuels\\Maccor\\wiki\\Smart Battery End Conditions.md"
+    },
+    {
+      "id": "SMB Status Register",
+      "type": "Entity",
+      "sourceFile": "User_manuels\\Maccor\\wiki\\Smart Battery End Conditions.md"
+    },
+    {
+      "id": "Apply Bit Mask",
+      "type": "Entity",
+      "sourceFile": "User_manuels\\Maccor\\wiki\\Smart Battery End Conditions.md"
+    },
+    {
+      "id": "Bit Pattern",
+      "type": "Entity",
+      "sourceFile": "User_manuels\\Maccor\\wiki\\Smart Battery End Conditions.md"
+    },
+    {
+      "id": "X Bits",
+      "type": "Entity",
+      "sourceFile": "User_manuels\\Maccor\\wiki\\Smart Battery End Conditions.md"
+    },
+    {
+      "id": "Don't Care",
+      "type": "Entity",
+      "sourceFile": "User_manuels\\Maccor\\wiki\\Smart Battery End Conditions.md"
+    },
+    {
+      "id": "Smart Battery Configuration Screen",
+      "type": "Entity",
+      "sourceFile": "User_manuels\\Maccor\\wiki\\Smart Battery Header Setup.md"
+    },
+    {
+      "id": "SB Position Setup Panel",
+      "type": "Entity",
+      "sourceFile": "User_manuels\\Maccor\\wiki\\Smart Battery Header Setup.md"
+    },
+    {
+      "id": "Position Tab",
+      "type": "Entity",
+      "sourceFile": "User_manuels\\Maccor\\wiki\\Smart Battery Header Setup.md"
+    },
+    {
+      "id": "Header Tab",
+      "type": "Entity",
+      "sourceFile": "User_manuels\\Maccor\\wiki\\Smart Battery Header Setup.md"
+    },
+    {
+      "id": "SMB Position Header Information",
+      "type": "Entity",
+      "sourceFile": "User_manuels\\Maccor\\wiki\\Smart Battery Header Setup.md"
+    },
+    {
+      "id": "Header Information",
+      "type": "Entity",
+      "sourceFile": "User_manuels\\Maccor\\wiki\\Smart Battery Header Setup.md"
+    },
+    {
+      "id": "Data Files",
+      "type": "Entity",
+      "sourceFile": "User_manuels\\Maccor\\wiki\\Smart Battery Header Setup.md"
+    },
+    {
+      "id": "Smart Battery Configuration|SMB register",
+      "type": "Concept",
+      "sourceFile": "Extracted from Smart Battery Register Formats"
+    },
+    {
+      "id": "Smart Battery Configuration|Current register",
+      "type": "Concept",
+      "sourceFile": "Extracted from Smart Battery Register Formats"
+    },
+    {
+      "id": "Smart Battery Configuration|Voltage register",
+      "type": "Concept",
+      "sourceFile": "Extracted from Smart Battery Register Formats"
+    },
+    {
+      "id": "Register Address",
+      "type": "Entity",
+      "sourceFile": "User_manuels\\Maccor\\wiki\\Smart Battery Register Formats.md"
+    },
+    {
+      "id": "Data Location",
+      "type": "Entity",
+      "sourceFile": "User_manuels\\Maccor\\wiki\\Smart Battery Register Formats.md"
+    },
+    {
+      "id": "Smart Battery",
+      "type": "Entity",
+      "sourceFile": "User_manuels\\Maccor\\wiki\\Smart Battery Register Formats.md"
+    },
+    {
+      "id": "Data Type",
+      "type": "Entity",
+      "sourceFile": "User_manuels\\Maccor\\wiki\\Smart Battery Register Formats.md"
+    },
+    {
+      "id": "Bytes Required",
+      "type": "Entity",
+      "sourceFile": "User_manuels\\Maccor\\wiki\\Smart Battery Register Formats.md"
+    },
+    {
+      "id": "Format",
+      "type": "Entity",
+      "sourceFile": "User_manuels\\Maccor\\wiki\\Smart Battery Register Formats.md"
+    },
+    {
+      "id": "Raw Value",
+      "type": "Entity",
+      "sourceFile": "User_manuels\\Maccor\\wiki\\Smart Battery Register Formats.md"
+    },
+    {
+      "id": "Display Value",
+      "type": "Entity",
+      "sourceFile": "User_manuels\\Maccor\\wiki\\Smart Battery Register Formats.md"
+    },
+    {
+      "id": "Celsius Format",
+      "type": "Entity",
+      "sourceFile": "User_manuels\\Maccor\\wiki\\Smart Battery Register Formats.md"
+    },
+    {
+      "id": "Kelvin to Celsius Conversion",
+      "type": "Entity",
+      "sourceFile": "User_manuels\\Maccor\\wiki\\Smart Battery Register Formats.md"
+    },
+    {
+      "id": "Error val",
+      "type": "Entity",
+      "sourceFile": "User_manuels\\Maccor\\wiki\\Smart Battery Register Formats.md"
+    },
+    {
+      "id": "Read Error Occurs",
+      "type": "Entity",
+      "sourceFile": "User_manuels\\Maccor\\wiki\\Smart Battery Register Formats.md"
+    },
+    {
+      "id": "Test Channel|Test Channels",
+      "type": "Concept",
+      "sourceFile": "Extracted from Smart Battery SMB Installation"
+    },
+    {
+      "id": "SMB Channel Connector",
+      "type": "Concept",
+      "sourceFile": "Extracted from Smart Battery SMB Installation"
+    },
+    {
+      "id": "TEST CH: 01 B+",
+      "type": "Entity",
+      "sourceFile": "User_manuels\\Maccor\\wiki\\Smart Battery SMB Installation.md"
+    },
+    {
+      "id": "Device + Terminal",
+      "type": "Entity",
+      "sourceFile": "User_manuels\\Maccor\\wiki\\Smart Battery SMB Installation.md"
+    },
+    {
+      "id": "TEST CH: 01 B-",
+      "type": "Entity",
+      "sourceFile": "User_manuels\\Maccor\\wiki\\Smart Battery SMB Installation.md"
+    },
+    {
+      "id": "Device - Terminal",
+      "type": "Entity",
+      "sourceFile": "User_manuels\\Maccor\\wiki\\Smart Battery SMB Installation.md"
+    },
+    {
+      "id": "TEST CH: 01 S+",
+      "type": "Entity",
+      "sourceFile": "User_manuels\\Maccor\\wiki\\Smart Battery SMB Installation.md"
+    },
+    {
+      "id": "TEST CH: 01 S-",
+      "type": "Entity",
+      "sourceFile": "User_manuels\\Maccor\\wiki\\Smart Battery SMB Installation.md"
+    },
+    {
+      "id": "SMB CH: 01 DATA",
+      "type": "Entity",
+      "sourceFile": "User_manuels\\Maccor\\wiki\\Smart Battery SMB Installation.md"
+    },
+    {
+      "id": "Device DATA",
+      "type": "Entity",
+      "sourceFile": "User_manuels\\Maccor\\wiki\\Smart Battery SMB Installation.md"
+    },
+    {
+      "id": "SMB CH: 01 CLK",
+      "type": "Entity",
+      "sourceFile": "User_manuels\\Maccor\\wiki\\Smart Battery SMB Installation.md"
+    },
+    {
+      "id": "Device CLK",
+      "type": "Entity",
+      "sourceFile": "User_manuels\\Maccor\\wiki\\Smart Battery SMB Installation.md"
+    },
+    {
+      "id": "SMB CH: 01 GND",
+      "type": "Entity",
+      "sourceFile": "User_manuels\\Maccor\\wiki\\Smart Battery SMB Installation.md"
+    },
+    {
+      "id": "Device GND",
+      "type": "Entity",
+      "sourceFile": "User_manuels\\Maccor\\wiki\\Smart Battery SMB Installation.md"
+    },
+    {
+      "id": "SMB CH: 01 THM",
+      "type": "Entity",
+      "sourceFile": "User_manuels\\Maccor\\wiki\\Smart Battery SMB Installation.md"
+    },
+    {
+      "id": "Device THM",
+      "type": "Entity",
+      "sourceFile": "User_manuels\\Maccor\\wiki\\Smart Battery SMB Installation.md"
+    },
+    {
+      "id": "Passive Smart Battery",
+      "type": "Concept",
+      "sourceFile": "Extracted from Smart Battery SMB Support"
+    },
+    {
+      "id": "SMB Interface Position",
+      "type": "Entity",
+      "sourceFile": "User_manuels\\Maccor\\wiki\\Smart Battery SMB Support.md"
+    },
+    {
+      "id": "DATA Pin",
+      "type": "Entity",
+      "sourceFile": "User_manuels\\Maccor\\wiki\\Smart Battery SMB Support.md"
+    },
+    {
+      "id": "CLK Pin",
+      "type": "Entity",
+      "sourceFile": "User_manuels\\Maccor\\wiki\\Smart Battery SMB Support.md"
+    },
+    {
+      "id": "GND Pin",
+      "type": "Entity",
+      "sourceFile": "User_manuels\\Maccor\\wiki\\Smart Battery SMB Support.md"
+    },
+    {
+      "id": "THM Pin (optional)",
+      "type": "Entity",
+      "sourceFile": "User_manuels\\Maccor\\wiki\\Smart Battery SMB Support.md"
+    },
+    {
+      "id": "Modified Level 1 SBCharger",
+      "type": "Entity",
+      "sourceFile": "User_manuels\\Maccor\\wiki\\Smart Battery SMB Support.md"
+    },
+    {
+      "id": "State of Charge",
+      "type": "Entity",
+      "sourceFile": "User_manuels\\Maccor\\wiki\\Smart Battery SMB Support.md"
+    },
+    {
+      "id": "Smart Battery SMB Support|Smart Batteries",
+      "type": "Concept",
+      "sourceFile": "Extracted from SMB Details Screen"
+    },
+    {
+      "id": "Smart Battery Configuration|Channel Assignment table",
+      "type": "Concept",
+      "sourceFile": "Extracted from SMB Details Screen"
+    },
+    {
+      "id": "Channel",
+      "type": "Entity",
+      "sourceFile": "User_manuels\\Maccor\\wiki\\SMB Details Screen.md"
+    },
+    {
+      "id": "SB Board",
+      "type": "Entity",
+      "sourceFile": "User_manuels\\Maccor\\wiki\\SMB Details Screen.md"
+    },
+    {
+      "id": "SB Position",
+      "type": "Entity",
+      "sourceFile": "User_manuels\\Maccor\\wiki\\SMB Details Screen.md"
+    },
+    {
+      "id": "Attach Smart Battery",
+      "type": "Entity",
+      "sourceFile": "User_manuels\\Maccor\\wiki\\SMB Details Screen.md"
+    },
+    {
+      "id": "Empty SMB Position",
+      "type": "Entity",
+      "sourceFile": "User_manuels\\Maccor\\wiki\\SMB Details Screen.md"
+    },
+    {
+      "id": "Open SMB Details",
+      "type": "Entity",
+      "sourceFile": "User_manuels\\Maccor\\wiki\\SMB Details Screen.md"
+    },
+    {
+      "id": "All Status = OK",
+      "type": "Entity",
+      "sourceFile": "User_manuels\\Maccor\\wiki\\SMB Details Screen.md"
+    },
+    {
+      "id": "Check Secs Since Last Read",
+      "type": "Entity",
+      "sourceFile": "User_manuels\\Maccor\\wiki\\SMB Details Screen.md"
+    },
+    {
+      "id": "< 2 seconds",
+      "type": "Entity",
+      "sourceFile": "User_manuels\\Maccor\\wiki\\SMB Details Screen.md"
+    },
+    {
+      "id": "Click Get Header",
+      "type": "Entity",
+      "sourceFile": "User_manuels\\Maccor\\wiki\\SMB Details Screen.md"
+    },
+    {
+      "id": "Header Registers",
+      "type": "Entity",
+      "sourceFile": "User_manuels\\Maccor\\wiki\\SMB Details Screen.md"
+    },
+    {
+      "id": "Header Read Complete",
+      "type": "Entity",
+      "sourceFile": "User_manuels\\Maccor\\wiki\\SMB Details Screen.md"
+    },
+    {
+      "id": "Start Test Channel",
+      "type": "Entity",
+      "sourceFile": "User_manuels\\Maccor\\wiki\\SMB Details Screen.md"
+    },
+    {
+      "id": "SMB Details",
+      "type": "Entity",
+      "sourceFile": "User_manuels\\Maccor\\wiki\\SMB Details Screen.md"
+    },
+    {
+      "id": "Smart Battery Readings Screen",
+      "type": "Entity",
+      "sourceFile": "User_manuels\\Maccor\\wiki\\SMB Details Screen.md"
+    },
+    {
+      "id": "Header Table",
+      "type": "Entity",
+      "sourceFile": "User_manuels\\Maccor\\wiki\\SMB Details Screen.md"
+    },
+    {
+      "id": "Data Table",
+      "type": "Entity",
+      "sourceFile": "User_manuels\\Maccor\\wiki\\SMB Details Screen.md"
+    },
+    {
+      "id": "Channel Selector",
+      "type": "Entity",
+      "sourceFile": "User_manuels\\Maccor\\wiki\\SMB Details Screen.md"
+    },
+    {
+      "id": "Get Header Button",
+      "type": "Entity",
+      "sourceFile": "User_manuels\\Maccor\\wiki\\SMB Details Screen.md"
+    },
+    {
+      "id": "Header Data Read",
+      "type": "Entity",
+      "sourceFile": "User_manuels\\Maccor\\wiki\\SMB Details Screen.md"
+    },
+    {
+      "id": "Secs Since Last Read",
+      "type": "Entity",
+      "sourceFile": "User_manuels\\Maccor\\wiki\\SMB Details Screen.md"
+    },
+    {
+      "id": "Communication Health",
+      "type": "Entity",
+      "sourceFile": "User_manuels\\Maccor\\wiki\\SMB Details Screen.md"
+    },
+    {
+      "id": "8 Auxiliary Inputs Maximum",
+      "type": "Entity",
+      "sourceFile": "User_manuels\\Maccor\\wiki\\SMB Details Screen.md"
+    },
+    {
+      "id": "Vmax Field",
+      "type": "Entity",
+      "sourceFile": "User_manuels\\Maccor\\wiki\\SpecData Record.md"
+    },
+    {
+      "id": "Channel Maximum Voltage",
+      "type": "Entity",
+      "sourceFile": "User_manuels\\Maccor\\wiki\\SpecData Record.md"
+    },
+    {
+      "id": "Vmin Field",
+      "type": "Entity",
+      "sourceFile": "User_manuels\\Maccor\\wiki\\SpecData Record.md"
+    },
+    {
+      "id": "Channel Minimum Voltage",
+      "type": "Entity",
+      "sourceFile": "User_manuels\\Maccor\\wiki\\SpecData Record.md"
+    },
+    {
+      "id": "ChI Field",
+      "type": "Entity",
+      "sourceFile": "User_manuels\\Maccor\\wiki\\SpecData Record.md"
+    },
+    {
+      "id": "Maximum Charge Current",
+      "type": "Entity",
+      "sourceFile": "User_manuels\\Maccor\\wiki\\SpecData Record.md"
+    },
+    {
+      "id": "DisI Field",
+      "type": "Entity",
+      "sourceFile": "User_manuels\\Maccor\\wiki\\SpecData Record.md"
+    },
+    {
+      "id": "Maximum Discharge Current",
+      "type": "Entity",
+      "sourceFile": "User_manuels\\Maccor\\wiki\\SpecData Record.md"
+    },
+    {
+      "id": "SMB Data",
+      "type": "Concept",
+      "sourceFile": "Extracted from StatusData Record"
+    },
+    {
+      "id": "Voltage Field",
+      "type": "Entity",
+      "sourceFile": "User_manuels\\Maccor\\wiki\\StatusData Record.md"
+    },
+    {
+      "id": "Volts",
+      "type": "Entity",
+      "sourceFile": "User_manuels\\Maccor\\wiki\\StatusData Record.md"
+    },
+    {
+      "id": "Current Field",
+      "type": "Entity",
+      "sourceFile": "User_manuels\\Maccor\\wiki\\StatusData Record.md"
+    },
+    {
+      "id": "Amps",
+      "type": "Entity",
+      "sourceFile": "User_manuels\\Maccor\\wiki\\StatusData Record.md"
+    },
+    {
+      "id": "Capacity Field",
+      "type": "Entity",
+      "sourceFile": "User_manuels\\Maccor\\wiki\\StatusData Record.md"
+    },
+    {
+      "id": "Ah",
+      "type": "Entity",
+      "sourceFile": "User_manuels\\Maccor\\wiki\\StatusData Record.md"
+    },
+    {
+      "id": "Energy Field",
+      "type": "Entity",
+      "sourceFile": "User_manuels\\Maccor\\wiki\\StatusData Record.md"
+    },
+    {
+      "id": "Wh",
+      "type": "Entity",
+      "sourceFile": "User_manuels\\Maccor\\wiki\\StatusData Record.md"
+    },
+    {
+      "id": "AUXdata Array",
+      "type": "Entity",
+      "sourceFile": "User_manuels\\Maccor\\wiki\\StatusData Record.md"
+    },
+    {
+      "id": "Auxiliary Input Values",
+      "type": "Entity",
+      "sourceFile": "User_manuels\\Maccor\\wiki\\StatusData Record.md"
+    },
+    {
+      "id": "AUXtype Array",
+      "type": "Entity",
+      "sourceFile": "User_manuels\\Maccor\\wiki\\StatusData Record.md"
+    },
+    {
+      "id": "Auxiliary Input Types",
+      "type": "Entity",
+      "sourceFile": "User_manuels\\Maccor\\wiki\\StatusData Record.md"
+    },
+    {
+      "id": "SMBdata Array",
+      "type": "Entity",
+      "sourceFile": "User_manuels\\Maccor\\wiki\\StatusData Record.md"
+    },
+    {
+      "id": "SMB Register Values",
+      "type": "Entity",
+      "sourceFile": "User_manuels\\Maccor\\wiki\\StatusData Record.md"
+    },
+    {
+      "id": "RF1 Field",
+      "type": "Entity",
+      "sourceFile": "User_manuels\\Maccor\\wiki\\StatusData Record.md"
+    },
+    {
+      "id": "Test Step Mode",
+      "type": "Entity",
+      "sourceFile": "User_manuels\\Maccor\\wiki\\StatusData Record.md"
+    },
+    {
+      "id": "RF2 Field",
+      "type": "Entity",
+      "sourceFile": "User_manuels\\Maccor\\wiki\\StatusData Record.md"
+    },
+    {
+      "id": "ES Code",
+      "type": "Entity",
+      "sourceFile": "User_manuels\\Maccor\\wiki\\StatusData Record.md"
+    },
+    {
+      "id": "Step Field",
+      "type": "Entity",
+      "sourceFile": "User_manuels\\Maccor\\wiki\\StatusData Record.md"
+    },
+    {
+      "id": "Zero Based Index",
+      "type": "Entity",
+      "sourceFile": "User_manuels\\Maccor\\wiki\\StatusData Record.md"
+    },
+    {
+      "id": "System.ini",
+      "type": "Entity",
+      "sourceFile": "User_manuels\\Maccor\\wiki\\System.ini Configuration.md"
+    },
+    {
+      "id": "Environmental_Chamber",
+      "type": "Entity",
+      "sourceFile": "User_manuels\\Maccor\\wiki\\System.ini Configuration.md"
+    },
+    {
+      "id": "Chamber Type",
+      "type": "Entity",
+      "sourceFile": "User_manuels\\Maccor\\wiki\\System.ini Configuration.md"
+    },
+    {
+      "id": "Communication Protocol",
+      "type": "Entity",
+      "sourceFile": "User_manuels\\Maccor\\wiki\\System.ini Configuration.md"
+    },
+    {
+      "id": "Environmental_Chamber_Port",
+      "type": "Entity",
+      "sourceFile": "User_manuels\\Maccor\\wiki\\System.ini Configuration.md"
+    },
+    {
+      "id": "Vötsch S!MCOM Controller Port",
+      "type": "Entity",
+      "sourceFile": "User_manuels\\Maccor\\wiki\\System.ini Configuration.md"
+    },
+    {
+      "id": "Smart_Battery_Boards",
+      "type": "Entity",
+      "sourceFile": "User_manuels\\Maccor\\wiki\\System.ini Configuration.md"
+    },
+    {
+      "id": "SMB Hardware Support",
+      "type": "Entity",
+      "sourceFile": "User_manuels\\Maccor\\wiki\\System.ini Configuration.md"
+    },
+    {
+      "id": "APIversion Field",
+      "type": "Entity",
+      "sourceFile": "User_manuels\\Maccor\\wiki\\TestData Record.md"
+    },
+    {
+      "id": "Interface Compatibility Check",
+      "type": "Entity",
+      "sourceFile": "User_manuels\\Maccor\\wiki\\TestData Record.md"
+    },
+    {
+      "id": "SWversion Field",
+      "type": "Entity",
+      "sourceFile": "User_manuels\\Maccor\\wiki\\TestData Record.md"
+    },
+    {
+      "id": "Software Compatibility Check",
+      "type": "Entity",
+      "sourceFile": "User_manuels\\Maccor\\wiki\\TestData Record.md"
+    },
+    {
+      "id": "SMBinfo Array",
+      "type": "Entity",
+      "sourceFile": "User_manuels\\Maccor\\wiki\\TestData Record.md"
+    },
+    {
+      "id": "StatusData.SMBdata",
+      "type": "Entity",
+      "sourceFile": "User_manuels\\Maccor\\wiki\\TestData Record.md"
+    },
+    {
+      "id": "CRate Field",
+      "type": "Entity",
+      "sourceFile": "User_manuels\\Maccor\\wiki\\TestData Record.md"
+    },
+    {
+      "id": "Test Start",
+      "type": "Entity",
+      "sourceFile": "User_manuels\\Maccor\\wiki\\TestData Record.md"
+    },
+    {
+      "id": "MaccorPath",
+      "type": "Entity",
+      "sourceFile": "User_manuels\\Maccor\\wiki\\TestData Record.md"
+    },
+    {
+      "id": "C:\\Maccor",
+      "type": "Entity",
+      "sourceFile": "User_manuels\\Maccor\\wiki\\TestData Record.md"
+    },
+    {
+      "id": "SysPath",
+      "type": "Entity",
+      "sourceFile": "User_manuels\\Maccor\\wiki\\TestData Record.md"
+    },
+    {
+      "id": "C:\\Maccor\\System\\SystemID",
+      "type": "Entity",
+      "sourceFile": "User_manuels\\Maccor\\wiki\\TestData Record.md"
+    },
+    {
+      "id": "ProcPath",
+      "type": "Entity",
+      "sourceFile": "User_manuels\\Maccor\\wiki\\TestData Record.md"
+    },
+    {
+      "id": "C:\\Maccor\\Procedur",
+      "type": "Entity",
+      "sourceFile": "User_manuels\\Maccor\\wiki\\TestData Record.md"
+    },
+    {
+      "id": "DLL Initialization",
+      "type": "Entity",
+      "sourceFile": "User_manuels\\Maccor\\wiki\\User DLLs.md"
+    },
+    {
+      "id": "DLL Step Start",
+      "type": "Entity",
+      "sourceFile": "User_manuels\\Maccor\\wiki\\User DLLs.md"
+    },
+    {
+      "id": "Step Initialization",
+      "type": "Entity",
+      "sourceFile": "User_manuels\\Maccor\\wiki\\User DLLs.md"
+    },
+    {
+      "id": "DLL Step Execution",
+      "type": "Entity",
+      "sourceFile": "User_manuels\\Maccor\\wiki\\User DLLs.md"
+    },
+    {
+      "id": "Up to 10 times/second",
+      "type": "Entity",
+      "sourceFile": "User_manuels\\Maccor\\wiki\\User DLLs.md"
+    },
+    {
+      "id": "DLL Step Suspended",
+      "type": "Entity",
+      "sourceFile": "User_manuels\\Maccor\\wiki\\User DLLs.md"
+    },
+    {
+      "id": "DLL Step Resumed",
+      "type": "Entity",
+      "sourceFile": "User_manuels\\Maccor\\wiki\\User DLLs.md"
+    },
+    {
+      "id": "DLL Step End",
+      "type": "Entity",
+      "sourceFile": "User_manuels\\Maccor\\wiki\\User DLLs.md"
+    },
+    {
+      "id": "Test End",
+      "type": "Entity",
+      "sourceFile": "User_manuels\\Maccor\\wiki\\User DLLs.md"
+    },
+    {
+      "id": "DLL Cleanup",
+      "type": "Entity",
+      "sourceFile": "User_manuels\\Maccor\\wiki\\User DLLs.md"
+    },
+    {
+      "id": "Maccor Environmental Chamber",
+      "type": "Concept",
+      "sourceFile": "Extracted from Vötsch Environmental Chamber Integration"
+    },
+    {
+      "id": "TCP/IP Port 7778",
+      "type": "Entity",
+      "sourceFile": "User_manuels\\Maccor\\wiki\\Vötsch Environmental Chamber Integration.md"
+    },
+    {
+      "id": "Chamber Address Calculation",
+      "type": "Entity",
+      "sourceFile": "User_manuels\\Maccor\\wiki\\Vötsch Environmental Chamber Integration.md"
+    },
+    {
+      "id": "Base IP Address",
+      "type": "Entity",
+      "sourceFile": "User_manuels\\Maccor\\wiki\\Vötsch Environmental Chamber Integration.md"
+    },
+    {
+      "id": "Chamber TCP/IP Address",
+      "type": "Entity",
+      "sourceFile": "User_manuels\\Maccor\\wiki\\Vötsch Environmental Chamber Integration.md"
+    },
+    {
+      "id": "Current Range",
+      "type": "Concept",
+      "sourceFile": "Extracted from Waveform File Format"
+    },
+    {
+      "id": "Federal Urban Driving Schedule",
+      "type": "Concept",
+      "sourceFile": "Extracted from Waveform File Format"
+    },
+    {
+      "id": "Waveform File",
+      "type": "Entity",
+      "sourceFile": "User_manuels\\Maccor\\wiki\\Waveform File Format.md"
+    },
+    {
+      "id": "C:\\Maccor\\Waveforms",
+      "type": "Entity",
+      "sourceFile": "User_manuels\\Maccor\\wiki\\Waveform File Format.md"
+    },
+    {
+      "id": ".MWF",
+      "type": "Entity",
+      "sourceFile": "User_manuels\\Maccor\\wiki\\Waveform File Format.md"
+    },
+    {
+      "id": "12 Tab-Delimited Columns",
+      "type": "Entity",
+      "sourceFile": "User_manuels\\Maccor\\wiki\\Waveform File Format.md"
+    },
+    {
+      "id": "Column 1 Type",
+      "type": "Entity",
+      "sourceFile": "User_manuels\\Maccor\\wiki\\Waveform File Format.md"
+    },
+    {
+      "id": "Charge OR Discharge",
+      "type": "Entity",
+      "sourceFile": "User_manuels\\Maccor\\wiki\\Waveform File Format.md"
+    },
+    {
+      "id": "Column 2 Mode",
+      "type": "Entity",
+      "sourceFile": "User_manuels\\Maccor\\wiki\\Waveform File Format.md"
+    },
+    {
+      "id": "Current OR Power OR Voltage",
+      "type": "Entity",
+      "sourceFile": "User_manuels\\Maccor\\wiki\\Waveform File Format.md"
+    },
+    {
+      "id": "Column 4 Limit",
+      "type": "Entity",
+      "sourceFile": "User_manuels\\Maccor\\wiki\\Waveform File Format.md"
+    },
+    {
+      "id": "Column 6 Duration",
+      "type": "Entity",
+      "sourceFile": "User_manuels\\Maccor\\wiki\\Waveform File Format.md"
+    },
+    {
+      "id": "50 ms",
+      "type": "Entity",
+      "sourceFile": "User_manuels\\Maccor\\wiki\\Waveform File Format.md"
+    },
+    {
+      "id": "Column 12 Range",
+      "type": "Entity",
+      "sourceFile": "User_manuels\\Maccor\\wiki\\Waveform File Format.md"
+    },
+    {
+      "id": "Current Range for Multi-Range Channels",
+      "type": "Entity",
+      "sourceFile": "User_manuels\\Maccor\\wiki\\Waveform File Format.md"
+    },
+    {
+      "id": "Waveform Step",
+      "type": "Entity",
+      "sourceFile": "User_manuels\\Maccor\\wiki\\Waveform File Format.md"
+    },
+    {
+      "id": "Step Start and Step End",
+      "type": "Entity",
+      "sourceFile": "User_manuels\\Maccor\\wiki\\Waveform File Format.md"
+    },
+    {
+      "id": "Column 10 Report",
+      "type": "Entity",
+      "sourceFile": "User_manuels\\Maccor\\wiki\\Waveform File Format.md"
+    },
+    {
+      "id": "Data Points During Step",
+      "type": "Entity",
+      "sourceFile": "User_manuels\\Maccor\\wiki\\Waveform File Format.md"
+    },
+    {
+      "id": "Waveform Format Conversion",
+      "type": "Document",
+      "sourceFile": "User_manuels\\Maccor\\wiki\\Waveform Format Conversion.md"
+    },
+    {
+      "id": "ConvertWF.exe",
+      "type": "Concept",
+      "sourceFile": "Extracted from Waveform Format Conversion"
+    },
+    {
+      "id": "Waveform File Format|MWF format",
+      "type": "Concept",
+      "sourceFile": "Extracted from Waveform Format Conversion"
+    },
+    {
+      "id": "FastWave",
+      "type": "Concept",
+      "sourceFile": "Extracted from Waveform Format Conversion"
+    },
+    {
+      "id": "MWF File Format",
+      "type": "Entity",
+      "sourceFile": "User_manuels\\Maccor\\wiki\\Waveform Format Conversion.md"
+    },
+    {
+      "id": "Input File",
+      "type": "Entity",
+      "sourceFile": "User_manuels\\Maccor\\wiki\\Waveform Format Conversion.md"
+    },
+    {
+      "id": "Value Scale",
+      "type": "Entity",
+      "sourceFile": "User_manuels\\Maccor\\wiki\\Waveform Format Conversion.md"
+    },
+    {
+      "id": "Input Setpoints",
+      "type": "Entity",
+      "sourceFile": "User_manuels\\Maccor\\wiki\\Waveform Format Conversion.md"
+    },
+    {
+      "id": "Scaled Output",
+      "type": "Entity",
+      "sourceFile": "User_manuels\\Maccor\\wiki\\Waveform Format Conversion.md"
+    },
+    {
+      "id": "Raw Waveform Data",
+      "type": "Entity",
+      "sourceFile": "User_manuels\\Maccor\\wiki\\Waveform Format Conversion.md"
+    },
+    {
+      "id": "Setpoints",
+      "type": "Entity",
+      "sourceFile": "User_manuels\\Maccor\\wiki\\Waveform Format Conversion.md"
+    },
+    {
+      "id": "Charge Limit",
+      "type": "Entity",
+      "sourceFile": "User_manuels\\Maccor\\wiki\\Waveform Format Conversion.md"
+    },
+    {
+      "id": "Charge Steps",
+      "type": "Entity",
+      "sourceFile": "User_manuels\\Maccor\\wiki\\Waveform Format Conversion.md"
+    },
+    {
+      "id": "Discharge Limit",
+      "type": "Entity",
+      "sourceFile": "User_manuels\\Maccor\\wiki\\Waveform Format Conversion.md"
+    },
+    {
+      "id": "Discharge Steps",
+      "type": "Entity",
+      "sourceFile": "User_manuels\\Maccor\\wiki\\Waveform Format Conversion.md"
+    },
+    {
+      "id": "Charge End",
+      "type": "Entity",
+      "sourceFile": "User_manuels\\Maccor\\wiki\\Waveform Format Conversion.md"
+    },
+    {
+      "id": "Discharge End",
+      "type": "Entity",
+      "sourceFile": "User_manuels\\Maccor\\wiki\\Waveform Format Conversion.md"
+    },
+    {
+      "id": "Compress",
+      "type": "Entity",
+      "sourceFile": "User_manuels\\Maccor\\wiki\\Waveform Format Conversion.md"
+    },
+    {
+      "id": "Identical Consecutive Steps",
+      "type": "Entity",
+      "sourceFile": "User_manuels\\Maccor\\wiki\\Waveform Format Conversion.md"
+    },
+    {
+      "id": "MWF File",
+      "type": "Entity",
+      "sourceFile": "User_manuels\\Maccor\\wiki\\Waveform Format Conversion.md"
+    },
+    {
+      "id": "Normal Test Procedure",
+      "type": "Entity",
+      "sourceFile": "User_manuels\\Maccor\\wiki\\Waveforms.md"
+    },
+    {
+      "id": "Mode Change to Stream",
+      "type": "Entity",
+      "sourceFile": "User_manuels\\Maccor\\wiki\\Waveforms.md"
+    },
+    {
+      "id": "Stream Mode",
+      "type": "Entity",
+      "sourceFile": "User_manuels\\Maccor\\wiki\\Waveforms.md"
+    },
+    {
+      "id": "Waveform Execution",
+      "type": "Entity",
+      "sourceFile": "User_manuels\\Maccor\\wiki\\Waveforms.md"
+    },
+    {
+      "id": "Waveform Steps",
+      "type": "Entity",
+      "sourceFile": "User_manuels\\Maccor\\wiki\\Waveforms.md"
+    },
+    {
+      "id": "Waveform Complete OR Termination Condition",
+      "type": "Entity",
+      "sourceFile": "User_manuels\\Maccor\\wiki\\Waveforms.md"
+    },
+    {
+      "id": "Mode Revert",
+      "type": "Entity",
+      "sourceFile": "User_manuels\\Maccor\\wiki\\Waveforms.md"
+    },
+    {
+      "id": "Next Test Procedure Step",
+      "type": "Entity",
+      "sourceFile": "User_manuels\\Maccor\\wiki\\Waveforms.md"
+    },
+    {
+      "id": "Waveforms Feature",
+      "type": "Entity",
+      "sourceFile": "User_manuels\\Maccor\\wiki\\Waveforms.md"
+    },
+    {
+      "id": "Test System",
+      "type": "Entity",
+      "sourceFile": "User_manuels\\Maccor\\wiki\\Waveforms.md"
+    },
+    {
+      "id": "200 per second",
+      "type": "Entity",
+      "sourceFile": "User_manuels\\Maccor\\wiki\\Waveforms.md"
+    }
+  ],
+  "edges": [
+    {
+      "source": "index",
+      "target": "Maccor Automated Test System",
+      "relation": "references"
+    },
+    {
+      "source": "index",
+      "target": "Maccor Regimes",
+      "relation": "references"
+    },
+    {
+      "source": "index",
+      "target": "Maccor Smart Battery Support",
+      "relation": "references"
+    },
+    {
+      "source": "index",
+      "target": "Vötsch Environmental Chamber Integration",
+      "relation": "references"
+    },
+    {
+      "source": "index",
+      "target": "Maccor System.ini Configuration",
+      "relation": "references"
+    },
+    {
+      "source": "Maccor Automated Test System",
+      "target": "Maccor Regimes",
+      "relation": "references"
+    },
+    {
+      "source": "Maccor Automated Test System",
+      "target": "Maccor Smart Battery Support",
+      "relation": "references"
+    },
+    {
+      "source": "Maccor Automated Test System",
+      "target": "Vötsch Environmental Chamber Integration\\|Vötsch",
+      "relation": "references"
+    },
+    {
+      "source": "Maccor Automated Test System",
+      "target": "Maccor System.ini Configuration|System.ini",
+      "relation": "references"
+    },
+    {
+      "source": "Maccor Automated Test System",
+      "target": "Vötsch Environmental Chamber Integration",
+      "relation": "references"
+    },
+    {
+      "source": "Maccor Automated Test System",
+      "target": "Maccor System.ini Configuration",
+      "relation": "references"
+    },
+    {
+      "source": "Maccor Regimes",
+      "target": "Maccor Automated Test System",
+      "relation": "references"
+    },
+    {
+      "source": "Maccor Regimes",
+      "target": "Maccor System.ini Configuration|System.ini",
+      "relation": "references"
+    },
+    {
+      "source": "Maccor Regimes",
+      "target": "Maccor System.ini Configuration",
+      "relation": "references"
+    },
+    {
+      "source": "Maccor Smart Battery Support",
+      "target": "Maccor Automated Test System",
+      "relation": "references"
+    },
+    {
+      "source": "Maccor Smart Battery Support",
+      "target": "Maccor System.ini Configuration",
+      "relation": "references"
+    },
+    {
+      "source": "Maccor System.ini Configuration",
+      "target": "Maccor Automated Test System",
+      "relation": "references"
+    },
+    {
+      "source": "Maccor System.ini Configuration",
+      "target": "Vötsch Environmental Chamber Integration|Vötsch (Type 23)",
+      "relation": "references"
+    },
+    {
+      "source": "Maccor System.ini Configuration",
+      "target": "Maccor Smart Battery Support|Smart Battery (SMB)",
+      "relation": "references"
+    },
+    {
+      "source": "Maccor System.ini Configuration",
+      "target": "Maccor Regimes|Regime",
+      "relation": "references"
+    },
+    {
+      "source": "Maccor System.ini Configuration",
+      "target": "Vötsch Environmental Chamber Integration",
+      "relation": "references"
+    },
+    {
+      "source": "Maccor System.ini Configuration",
+      "target": "Maccor Smart Battery Support",
+      "relation": "references"
+    },
+    {
+      "source": "Maccor System.ini Configuration",
+      "target": "Maccor Regimes",
+      "relation": "references"
+    },
+    {
+      "source": "Advanced Features Overview",
+      "target": "Maccor Automated Test System",
+      "relation": "references"
+    },
+    {
+      "source": "Advanced Features Overview",
+      "target": "Maccor Hardware",
+      "relation": "references"
+    },
+    {
+      "source": "Advanced Features Overview",
+      "target": "Maccor Battery Test System",
+      "relation": "references"
+    },
+    {
+      "source": "Advanced Features Overview",
+      "target": "Regimes",
+      "relation": "references"
+    },
+    {
+      "source": "Advanced Features Overview",
+      "target": "System.ini Configuration",
+      "relation": "references"
+    },
+    {
+      "source": "Advanced Features Overview",
+      "target": "Smart Battery SMB Support",
+      "relation": "references"
+    },
+    {
+      "source": "Advanced Features Overview",
+      "target": "Functions",
+      "relation": "references"
+    },
+    {
+      "source": "Advanced Features Overview",
+      "target": "User DLLs",
+      "relation": "references"
+    },
+    {
+      "source": "Advanced Features Overview",
+      "target": "Waveforms",
+      "relation": "references"
+    },
+    {
+      "source": "Advanced Features Overview",
+      "target": "LabView Integration",
+      "relation": "references"
+    },
+    {
+      "source": "Advanced Features Overview",
+      "target": "CAN Bus Support",
+      "relation": "references"
+    },
+    {
+      "source": "Advanced Features Overview",
+      "target": "Smart Battery Configuration",
+      "relation": "references"
+    },
+    {
+      "source": "Advanced Features Overview",
+      "target": "Environmental Chamber Integration",
+      "relation": "references"
+    },
+    {
+      "source": "Advanced Features Overview",
+      "target": "Series 8500 High Power System",
+      "relation": "references"
+    },
+    {
+      "source": "Advanced Features Overview",
+      "target": "OnLoad Function",
+      "relation": "references"
+    },
+    {
+      "source": "Advanced Features Overview",
+      "target": "OnStepStart Function",
+      "relation": "references"
+    },
+    {
+      "source": "Advanced Features Overview",
+      "target": "GetSetpoint Function",
+      "relation": "references"
+    },
+    {
+      "source": "Advanced Features Overview",
+      "target": "OnStepEnd Function",
+      "relation": "references"
+    },
+    {
+      "source": "Advanced Features Overview",
+      "target": "OnSuspend Function",
+      "relation": "references"
+    },
+    {
+      "source": "Advanced Features Overview",
+      "target": "OnResume Function",
+      "relation": "references"
+    },
+    {
+      "source": "Advanced Features Overview",
+      "target": "OnUnLoad Function",
+      "relation": "references"
+    },
+    {
+      "source": "Advanced Features Overview",
+      "target": "SpecData Record",
+      "relation": "references"
+    },
+    {
+      "source": "Advanced Features Overview",
+      "target": "TestData Record",
+      "relation": "references"
+    },
+    {
+      "source": "Advanced Features Overview",
+      "target": "StatusData Record",
+      "relation": "references"
+    },
+    {
+      "source": "Advanced Features Overview",
+      "target": "OutData Record",
+      "relation": "references"
+    },
+    {
+      "source": "Advanced Features Overview",
+      "target": "Waveform File Format",
+      "relation": "references"
+    },
+    {
+      "source": "Advanced Features Overview",
+      "target": "Regime Editor",
+      "relation": "references"
+    },
+    {
+      "source": "Advanced Features Overview",
+      "target": "Environmental Chamber IP Configuration",
+      "relation": "references"
+    },
+    {
+      "source": "Advanced Features Overview",
+      "target": "SMB Details Screen",
+      "relation": "references"
+    },
+    {
+      "source": "Advanced Features Overview",
+      "target": "Subroutines",
+      "relation": "references"
+    },
+    {
+      "source": "Advanced Features Overview",
+      "target": "Active Smart Battery",
+      "relation": "references"
+    },
+    {
+      "source": "Advanced Features Overview",
+      "target": "Auxiliary Inputs",
+      "relation": "references"
+    },
+    {
+      "source": "Advanced Features Overview",
+      "target": "DLL Template C",
+      "relation": "references"
+    },
+    {
+      "source": "Advanced Features Overview",
+      "target": "FastWave Step",
+      "relation": "references"
+    },
+    {
+      "source": "Advanced Features Overview",
+      "target": "Vötsch Environmental Chamber Integration",
+      "relation": "references"
+    },
+    {
+      "source": "Regimes",
+      "target": "System.ini Configuration",
+      "relation": "requires"
+    },
+    {
+      "source": "System.ini Configuration",
+      "target": "Regimes Enable Flag",
+      "relation": "setting"
+    },
+    {
+      "source": "Smart Battery SMB Support",
+      "target": "SMB Hardware Modules",
+      "relation": "requires"
+    },
+    {
+      "source": "SMB Hardware Modules",
+      "target": "System.ini Configuration",
+      "relation": "configured_via"
+    },
+    {
+      "source": "Waveforms",
+      "target": "Lab Systems",
+      "relation": "requires"
+    },
+    {
+      "source": "Lab Systems",
+      "target": "8 per Controller",
+      "relation": "max_channels"
+    },
+    {
+      "source": "Waveforms",
+      "target": "Tick Time",
+      "relation": "requires"
+    },
+    {
+      "source": "Tick Time",
+      "target": "10 ms",
+      "relation": "less_than_or_equal"
+    },
+    {
+      "source": "Waveforms",
+      "target": "Subroutines",
+      "relation": "alternative_to"
+    },
+    {
+      "source": "Subroutines",
+      "target": "Regimes",
+      "relation": "alternative_to"
+    },
+    {
+      "source": "User DLLs",
+      "target": "Maccor Battery Test System",
+      "relation": "extends"
+    },
+    {
+      "source": "Maccor Battery Test System",
+      "target": "MacUserFunctions.dll",
+      "relation": "via"
+    },
+    {
+      "source": "User DLLs",
+      "target": "SpecData Record",
+      "relation": "uses"
+    },
+    {
+      "source": "SpecData Record",
+      "target": "Channel Specifications",
+      "relation": "contains"
+    },
+    {
+      "source": "User DLLs",
+      "target": "StatusData Record",
+      "relation": "uses"
+    },
+    {
+      "source": "StatusData Record",
+      "target": "Real-time Readings",
+      "relation": "contains"
+    },
+    {
+      "source": "User DLLs",
+      "target": "TestData Record",
+      "relation": "uses"
+    },
+    {
+      "source": "TestData Record",
+      "target": "Test Metadata",
+      "relation": "contains"
+    },
+    {
+      "source": "User DLLs",
+      "target": "OutData Record",
+      "relation": "uses"
+    },
+    {
+      "source": "OutData Record",
+      "target": "Setpoints and Execution",
+      "relation": "controls"
+    },
+    {
+      "source": "LabView Integration",
+      "target": "Third Party Software",
+      "relation": "requires"
+    },
+    {
+      "source": "CAN Bus Support",
+      "target": "CAN Hardware Interface",
+      "relation": "requires"
+    },
+    {
+      "source": "DLL Template C",
+      "target": "User DLLs",
+      "relation": "references"
+    },
+    {
+      "source": "DLL Template C",
+      "target": "Maccor Automated Test System",
+      "relation": "references"
+    },
+    {
+      "source": "DLL Template C",
+      "target": "SpecData Record",
+      "relation": "references"
+    },
+    {
+      "source": "DLL Template C",
+      "target": "TestData Record",
+      "relation": "references"
+    },
+    {
+      "source": "DLL Template C",
+      "target": "StatusData Record",
+      "relation": "references"
+    },
+    {
+      "source": "DLL Template C",
+      "target": "OutData Record",
+      "relation": "references"
+    },
+    {
+      "source": "DLL Template C",
+      "target": "User DLLs",
+      "relation": "implements"
+    },
+    {
+      "source": "User DLLs",
+      "target": "Maccor Automated Test System",
+      "relation": "interface"
+    },
+    {
+      "source": "TSpecData C",
+      "target": "SpecData Record Pascal",
+      "relation": "equivalent_to"
+    },
+    {
+      "source": "TTestData C",
+      "target": "TestData Record Pascal",
+      "relation": "equivalent_to"
+    },
+    {
+      "source": "TStatusData C",
+      "target": "StatusData Record Pascal",
+      "relation": "equivalent_to"
+    },
+    {
+      "source": "TOutData C",
+      "target": "OutData Record Pascal",
+      "relation": "equivalent_to"
+    },
+    {
+      "source": "DLL_rc_t",
+      "target": "GetSetpoint Return Codes",
+      "relation": "defines"
+    },
+    {
+      "source": "ABORT_TEST",
+      "target": "Fault State",
+      "relation": "causes"
+    },
+    {
+      "source": "PAUSE_TEST",
+      "target": "Channel Suspension",
+      "relation": "causes"
+    },
+    {
+      "source": "Environmental Chamber IP Configuration",
+      "target": "Vötsch Environmental Chamber Integration",
+      "relation": "references"
+    },
+    {
+      "source": "Environmental Chamber IP Configuration",
+      "target": "Maccor Automated Test System",
+      "relation": "references"
+    },
+    {
+      "source": "Environmental Chamber IP Configuration",
+      "target": "System.ini Configuration",
+      "relation": "references"
+    },
+    {
+      "source": "Environmental Chamber IP Configuration",
+      "target": "Advanced Features Overview",
+      "relation": "references"
+    },
+    {
+      "source": "Environmental_Chamber_IP",
+      "target": "Chamber IP Calculation",
+      "relation": "base_for"
+    },
+    {
+      "source": "Chamber Number",
+      "target": "Base IP",
+      "relation": "added_to"
+    },
+    {
+      "source": "Base IP",
+      "target": "Individual Chamber IP",
+      "relation": "produces"
+    },
+    {
+      "source": "System.ini Configuration",
+      "target": "Environmental_Chamber_IP Parameter",
+      "relation": "contains"
+    },
+    {
+      "source": "Vötsch S!MCOM Controller",
+      "target": "Chamber IP Address",
+      "relation": "listens_on"
+    },
+    {
+      "source": "Chamber IP Address",
+      "target": "Port 7778",
+      "relation": "via"
+    },
+    {
+      "source": "Maccor Tester PC",
+      "target": "Same Network Segment",
+      "relation": "must_be_in"
+    },
+    {
+      "source": "Same Network Segment",
+      "target": "Environmental Chambers",
+      "relation": "as"
+    },
+    {
+      "source": "File Based Remote Control",
+      "target": "Maccor Automated Test System",
+      "relation": "references"
+    },
+    {
+      "source": "File Based Remote Control",
+      "target": "RemStart.nnn",
+      "relation": "references"
+    },
+    {
+      "source": "File Based Remote Control",
+      "target": "RemSuspend.nnn",
+      "relation": "references"
+    },
+    {
+      "source": "File Based Remote Control",
+      "target": "RemResume.nnn",
+      "relation": "references"
+    },
+    {
+      "source": "File Based Remote Control",
+      "target": "RemClear.nnn",
+      "relation": "references"
+    },
+    {
+      "source": "File Based Remote Control",
+      "target": "RemReset.nnn",
+      "relation": "references"
+    },
+    {
+      "source": "File Based Remote Control",
+      "target": "RemStart File Format",
+      "relation": "references"
+    },
+    {
+      "source": "File Based Remote Control",
+      "target": "RemSuspend File Format",
+      "relation": "references"
+    },
+    {
+      "source": "File Based Remote Control",
+      "target": "RemResume File Format",
+      "relation": "references"
+    },
+    {
+      "source": "File Based Remote Control",
+      "target": "RemClear File Format",
+      "relation": "references"
+    },
+    {
+      "source": "File Based Remote Control",
+      "target": "RemReset File Format",
+      "relation": "references"
+    },
+    {
+      "source": "File Based Remote Control",
+      "target": "RemError File Format",
+      "relation": "references"
+    },
+    {
+      "source": "File Based Remote Control",
+      "target": "Test Channel",
+      "relation": "references"
+    },
+    {
+      "source": "External Program",
+      "target": "Instruction File",
+      "relation": "writes"
+    },
+    {
+      "source": "Instruction File",
+      "target": "RemoteCtrl Directory",
+      "relation": "to"
+    },
+    {
+      "source": "Maccor Tester Program",
+      "target": "RemoteCtrl Directory",
+      "relation": "monitors"
+    },
+    {
+      "source": "RemoteCtrl Directory",
+      "target": "1 Second",
+      "relation": "every"
+    },
+    {
+      "source": "Instruction File",
+      "target": "Maccor Tester Program",
+      "relation": "processed_by"
+    },
+    {
+      "source": "Maccor Tester Program",
+      "target": "Test Channel",
+      "relation": "controls"
+    },
+    {
+      "source": "Successful Request",
+      "target": "Instruction File",
+      "relation": "deletes"
+    },
+    {
+      "source": "Failed Request",
+      "target": "RemError File",
+      "relation": "generates"
+    },
+    {
+      "source": "index",
+      "target": "Advanced Features Overview",
+      "relation": "references"
+    },
+    {
+      "source": "index",
+      "target": "Regimes",
+      "relation": "references"
+    },
+    {
+      "source": "index",
+      "target": "Regime Editor",
+      "relation": "references"
+    },
+    {
+      "source": "index",
+      "target": "Smart Battery SMB Support",
+      "relation": "references"
+    },
+    {
+      "source": "index",
+      "target": "Smart Battery Configuration",
+      "relation": "references"
+    },
+    {
+      "source": "index",
+      "target": "Smart Battery SMB Installation",
+      "relation": "references"
+    },
+    {
+      "source": "index",
+      "target": "Smart Battery Header Setup",
+      "relation": "references"
+    },
+    {
+      "source": "index",
+      "target": "Smart Battery Register Formats",
+      "relation": "references"
+    },
+    {
+      "source": "index",
+      "target": "Smart Battery End Conditions",
+      "relation": "references"
+    },
+    {
+      "source": "index",
+      "target": "Smart Battery Alarm Bits and Status Codes",
+      "relation": "references"
+    },
+    {
+      "source": "index",
+      "target": "SMB Details Screen",
+      "relation": "references"
+    },
+    {
+      "source": "index",
+      "target": "User DLLs",
+      "relation": "references"
+    },
+    {
+      "source": "index",
+      "target": "SpecData Record",
+      "relation": "references"
+    },
+    {
+      "source": "index",
+      "target": "TestData Record",
+      "relation": "references"
+    },
+    {
+      "source": "index",
+      "target": "StatusData Record",
+      "relation": "references"
+    },
+    {
+      "source": "index",
+      "target": "OutData Record",
+      "relation": "references"
+    },
+    {
+      "source": "index",
+      "target": "DLL Template C",
+      "relation": "references"
+    },
+    {
+      "source": "index",
+      "target": "Waveforms",
+      "relation": "references"
+    },
+    {
+      "source": "index",
+      "target": "Waveform File Format",
+      "relation": "references"
+    },
+    {
+      "source": "index",
+      "target": "Environmental Chamber IP Configuration",
+      "relation": "references"
+    },
+    {
+      "source": "index",
+      "target": "System.ini Configuration",
+      "relation": "references"
+    },
+    {
+      "source": "index",
+      "target": "Series 8500 High Power System",
+      "relation": "references"
+    },
+    {
+      "source": "index",
+      "target": "Test Channel",
+      "relation": "references"
+    },
+    {
+      "source": "index",
+      "target": "Auxiliary Inputs",
+      "relation": "references"
+    },
+    {
+      "source": "LabView Integration",
+      "target": "Maccor Automated Test System",
+      "relation": "references"
+    },
+    {
+      "source": "LabView Integration",
+      "target": "National Instruments LabView",
+      "relation": "references"
+    },
+    {
+      "source": "LabView Integration",
+      "target": "ActiveX",
+      "relation": "references"
+    },
+    {
+      "source": "LabView Integration",
+      "target": "Test Channel|test channels",
+      "relation": "references"
+    },
+    {
+      "source": "LabView Integration",
+      "target": "GetValue Method",
+      "relation": "references"
+    },
+    {
+      "source": "LabView Integration",
+      "target": "SetValue Method",
+      "relation": "references"
+    },
+    {
+      "source": "LabView Integration",
+      "target": "MaccorActiveX.dll",
+      "relation": "references"
+    },
+    {
+      "source": "LabView Integration",
+      "target": "MaccorControl Open Method",
+      "relation": "references"
+    },
+    {
+      "source": "LabView Integration",
+      "target": "MaccorControl Close Method",
+      "relation": "references"
+    },
+    {
+      "source": "LabView Integration",
+      "target": "MaccorControl GetValue Method",
+      "relation": "references"
+    },
+    {
+      "source": "LabView Integration",
+      "target": "MaccorControl SetValue Method",
+      "relation": "references"
+    },
+    {
+      "source": "LabView Integration",
+      "target": "Test Channel",
+      "relation": "references"
+    },
+    {
+      "source": "National Instruments LabView",
+      "target": "ActiveX Interface",
+      "relation": "controls_via"
+    },
+    {
+      "source": "ActiveX Interface",
+      "target": "Maccor Test System",
+      "relation": "communicates_with"
+    },
+    {
+      "source": "MaccorActiveX.dll",
+      "target": "ActiveX Interface",
+      "relation": "provides"
+    },
+    {
+      "source": "ActiveX Interface",
+      "target": "MaccorControl Object",
+      "relation": "exposes"
+    },
+    {
+      "source": "LabView Program",
+      "target": "MaccorControl Methods",
+      "relation": "calls"
+    },
+    {
+      "source": "MaccorControl Methods",
+      "target": "Test Channel",
+      "relation": "reads/sets"
+    },
+    {
+      "source": "MaccorActiveX.MaccorControl",
+      "target": "Automation Open",
+      "relation": "reference"
+    },
+    {
+      "source": "Automation Open",
+      "target": "IMaccorControl Open",
+      "relation": "feeds"
+    },
+    {
+      "source": "IMaccorControl Open",
+      "target": "U32",
+      "relation": "Open Error"
+    },
+    {
+      "source": "IMaccorControl Close",
+      "target": "U32",
+      "relation": "Close Error"
+    },
+    {
+      "source": "Stop(TF)",
+      "target": "Loop termination",
+      "relation": "controls"
+    },
+    {
+      "source": "MaccorControl Close Method",
+      "target": "MaccorActiveX.dll",
+      "relation": "references"
+    },
+    {
+      "source": "MaccorControl Close Method",
+      "target": "National Instruments LabView",
+      "relation": "references"
+    },
+    {
+      "source": "MaccorControl Close Method",
+      "target": "Maccor Automated Test System",
+      "relation": "references"
+    },
+    {
+      "source": "MaccorControl Close Method",
+      "target": "LabView Integration",
+      "relation": "references"
+    },
+    {
+      "source": "MaccorControl Close Method",
+      "target": "MaccorControl Open Method",
+      "relation": "references"
+    },
+    {
+      "source": "MaccorControl Close Method",
+      "target": "MaccorControl GetValue Method",
+      "relation": "references"
+    },
+    {
+      "source": "MaccorControl Close Method",
+      "target": "MaccorControl SetValue Method",
+      "relation": "references"
+    },
+    {
+      "source": "LabView Program",
+      "target": "MaccorControl Close",
+      "relation": "calls"
+    },
+    {
+      "source": "MaccorControl Close",
+      "target": "ActiveX Connection",
+      "relation": "terminates"
+    },
+    {
+      "source": "MaccorControl Close",
+      "target": "MaccorControl Open",
+      "relation": "must_follow"
+    },
+    {
+      "source": "MaccorControl Close",
+      "target": "GetValue Method",
+      "relation": "should_follow"
+    },
+    {
+      "source": "GetValue Method",
+      "target": "SetValue Method",
+      "relation": "or"
+    },
+    {
+      "source": "SetValue/GetValue",
+      "target": "Close Error (U32)",
+      "relation": "> [Invoke Node: Close]"
+    },
+    {
+      "source": "MaccorControl GetValue Method",
+      "target": "MaccorActiveX.dll",
+      "relation": "references"
+    },
+    {
+      "source": "MaccorControl GetValue Method",
+      "target": "Test Channel",
+      "relation": "references"
+    },
+    {
+      "source": "MaccorControl GetValue Method",
+      "target": "Maccor Automated Test System",
+      "relation": "references"
+    },
+    {
+      "source": "MaccorControl GetValue Method",
+      "target": "MaccorControl SetValue Method",
+      "relation": "references"
+    },
+    {
+      "source": "MaccorControl GetValue Method",
+      "target": "LabView Integration",
+      "relation": "references"
+    },
+    {
+      "source": "MaccorControl GetValue Method",
+      "target": "MaccorControl Open Method",
+      "relation": "references"
+    },
+    {
+      "source": "MaccorControl GetValue Method",
+      "target": "MaccorControl Close Method",
+      "relation": "references"
+    },
+    {
+      "source": "MaccorControl GetValue Method",
+      "target": "National Instruments LabView",
+      "relation": "references"
+    },
+    {
+      "source": "LabView Program",
+      "target": "MaccorControl GetValue",
+      "relation": "calls"
+    },
+    {
+      "source": "MaccorControl GetValue",
+      "target": "Test Channel",
+      "relation": "reads"
+    },
+    {
+      "source": "GetValue Method",
+      "target": "Voltage",
+      "relation": "returns"
+    },
+    {
+      "source": "Voltage",
+      "target": "Current",
+      "relation": "and"
+    },
+    {
+      "source": "Current",
+      "target": "Mode",
+      "relation": "and"
+    },
+    {
+      "source": "Mode",
+      "target": "State",
+      "relation": "and"
+    },
+    {
+      "source": "State",
+      "target": "Range",
+      "relation": "and"
+    },
+    {
+      "source": "MaccorControl Open",
+      "target": "GetValue Method",
+      "relation": "must_precede"
+    },
+    {
+      "source": "GetValue Method",
+      "target": "MaccorControl Close",
+      "relation": "should_precede"
+    },
+    {
+      "source": "Channel (U32)",
+      "target": "Mode (U8)",
+      "relation": "> [Invoke Node: GetValue]"
+    },
+    {
+      "source": "MaccorControl Open Method",
+      "target": "MaccorActiveX.dll",
+      "relation": "references"
+    },
+    {
+      "source": "MaccorControl Open Method",
+      "target": "National Instruments LabView",
+      "relation": "references"
+    },
+    {
+      "source": "MaccorControl Open Method",
+      "target": "Maccor Automated Test System",
+      "relation": "references"
+    },
+    {
+      "source": "MaccorControl Open Method",
+      "target": "MaccorControl SetValue Method|SetValue",
+      "relation": "references"
+    },
+    {
+      "source": "MaccorControl Open Method",
+      "target": "MaccorControl GetValue Method|GetValue",
+      "relation": "references"
+    },
+    {
+      "source": "MaccorControl Open Method",
+      "target": "LabView Integration",
+      "relation": "references"
+    },
+    {
+      "source": "MaccorControl Open Method",
+      "target": "MaccorControl Close Method",
+      "relation": "references"
+    },
+    {
+      "source": "MaccorControl Open Method",
+      "target": "MaccorControl GetValue Method",
+      "relation": "references"
+    },
+    {
+      "source": "MaccorControl Open Method",
+      "target": "MaccorControl SetValue Method",
+      "relation": "references"
+    },
+    {
+      "source": "LabView Program",
+      "target": "MaccorControl Open",
+      "relation": "calls"
+    },
+    {
+      "source": "MaccorControl Open",
+      "target": "ActiveX Connection",
+      "relation": "initializes"
+    },
+    {
+      "source": "MaccorControl Open",
+      "target": "SetValue Method",
+      "relation": "must_precede"
+    },
+    {
+      "source": "MaccorControl Open",
+      "target": "MaccorControl Close",
+      "relation": "closed_by"
+    },
+    {
+      "source": "Automation Refnum",
+      "target": "Invoke Node: Open",
+      "relation": "> [Automation Open]"
+    },
+    {
+      "source": "MaccorControl SetValue Method",
+      "target": "MaccorActiveX.dll",
+      "relation": "references"
+    },
+    {
+      "source": "MaccorControl SetValue Method",
+      "target": "Test Channel",
+      "relation": "references"
+    },
+    {
+      "source": "MaccorControl SetValue Method",
+      "target": "Maccor Automated Test System",
+      "relation": "references"
+    },
+    {
+      "source": "MaccorControl SetValue Method",
+      "target": "LabView Integration",
+      "relation": "references"
+    },
+    {
+      "source": "MaccorControl SetValue Method",
+      "target": "MaccorControl Open Method",
+      "relation": "references"
+    },
+    {
+      "source": "MaccorControl SetValue Method",
+      "target": "MaccorControl Close Method",
+      "relation": "references"
+    },
+    {
+      "source": "MaccorControl SetValue Method",
+      "target": "MaccorControl GetValue Method",
+      "relation": "references"
+    },
+    {
+      "source": "MaccorControl SetValue Method",
+      "target": "National Instruments LabView",
+      "relation": "references"
+    },
+    {
+      "source": "LabView Program",
+      "target": "MaccorControl SetValue",
+      "relation": "calls"
+    },
+    {
+      "source": "MaccorControl SetValue",
+      "target": "Test Channel",
+      "relation": "controls"
+    },
+    {
+      "source": "SetValue Method",
+      "target": "Current",
+      "relation": "sets"
+    },
+    {
+      "source": "Current",
+      "target": "Voltage",
+      "relation": "or"
+    },
+    {
+      "source": "Voltage",
+      "target": "Power",
+      "relation": "or"
+    },
+    {
+      "source": "Power",
+      "target": "Resistance",
+      "relation": "or"
+    },
+    {
+      "source": "SetValue Method",
+      "target": "GetValue Method",
+      "relation": "typically_followed_by"
+    },
+    {
+      "source": "ON (Boolean)",
+      "target": "Set Error (U32)",
+      "relation": "> [Invoke Node: SetValue]"
+    },
+    {
+      "source": "Mode (U8)",
+      "target": "Description (U16)",
+      "relation": "+"
+    },
+    {
+      "source": "SetValue (ON=False)",
+      "target": "Exit",
+      "relation": "> [Close]"
+    },
+    {
+      "source": "OutData Record",
+      "target": "User DLLs",
+      "relation": "references"
+    },
+    {
+      "source": "OutData Record",
+      "target": "GetSetpoint Function",
+      "relation": "references"
+    },
+    {
+      "source": "OutData Record",
+      "target": "SpecData Record",
+      "relation": "references"
+    },
+    {
+      "source": "OutData Record",
+      "target": "TestData Record",
+      "relation": "references"
+    },
+    {
+      "source": "OutData Record",
+      "target": "StatusData Record",
+      "relation": "references"
+    },
+    {
+      "source": "OutData Record",
+      "target": "DLL Template C",
+      "relation": "references"
+    },
+    {
+      "source": "OutData Record",
+      "target": "GetSetpoint Function",
+      "relation": "passed_to"
+    },
+    {
+      "source": "GetSetpoint Function",
+      "target": "10 times per second",
+      "relation": "frequency"
+    },
+    {
+      "source": "OutData.Current",
+      "target": "Ignore Current Setpoint",
+      "relation": "negative_value"
+    },
+    {
+      "source": "OutData.Current",
+      "target": "Active Current Setpoint in Amps",
+      "relation": "positive_value"
+    },
+    {
+      "source": "OutData.Voltage",
+      "target": "Ignore Voltage Setpoint",
+      "relation": "negative_value"
+    },
+    {
+      "source": "OutData.Voltage",
+      "target": "Active Voltage Setpoint in Volts",
+      "relation": "positive_value"
+    },
+    {
+      "source": "OutData.Power",
+      "target": "Ignore Power Setpoint",
+      "relation": "negative_value"
+    },
+    {
+      "source": "OutData.Power",
+      "target": "Active Power Setpoint in Watts",
+      "relation": "positive_value"
+    },
+    {
+      "source": "OutData.Resistance",
+      "target": "Ignore Resistance Setpoint",
+      "relation": "negative_value"
+    },
+    {
+      "source": "OutData.Resistance",
+      "target": "Active Resistance Setpoint in Ohms",
+      "relation": "positive_value"
+    },
+    {
+      "source": "OutData.Flags = 1",
+      "target": "Continue Current Step",
+      "relation": "causes"
+    },
+    {
+      "source": "OutData.Flags = 2",
+      "target": "Go To Next Step",
+      "relation": "causes"
+    },
+    {
+      "source": "OutData.Flags = 3",
+      "target": "Terminate Test With Error",
+      "relation": "causes"
+    },
+    {
+      "source": "OutData.Flags = 4",
+      "target": "Pause Test",
+      "relation": "causes"
+    },
+    {
+      "source": "Regime Editor",
+      "target": "Maccor Automated Test System",
+      "relation": "references"
+    },
+    {
+      "source": "Regime Editor",
+      "target": "Regimes",
+      "relation": "references"
+    },
+    {
+      "source": "Regime Editor",
+      "target": "Test Procedures",
+      "relation": "references"
+    },
+    {
+      "source": "Regime Editor",
+      "target": "Smart Battery SMB Details",
+      "relation": "references"
+    },
+    {
+      "source": "Regime Editor",
+      "target": "Advanced Features Overview",
+      "relation": "references"
+    },
+    {
+      "source": "Regime Editor",
+      "target": "System.ini Configuration",
+      "relation": "references"
+    },
+    {
+      "source": "Tools Menu",
+      "target": "Edit Regimes",
+      "relation": "contains"
+    },
+    {
+      "source": "Edit Regimes",
+      "target": "Regime Editor",
+      "relation": "opens"
+    },
+    {
+      "source": "Regime Editor",
+      "target": "Regime File (.MRF)",
+      "relation": "creates"
+    },
+    {
+      "source": "Insert procedure Button",
+      "target": "Procedure Selection Dialog",
+      "relation": "opens"
+    },
+    {
+      "source": "Procedure Selection Dialog",
+      "target": "Test Procedures",
+      "relation": "lists"
+    },
+    {
+      "source": "Regime File",
+      "target": "Ordered Procedure List",
+      "relation": "contains"
+    },
+    {
+      "source": "Procedure List",
+      "target": "Execution Order",
+      "relation": "defines"
+    },
+    {
+      "source": "Regimes",
+      "target": "Test Channel",
+      "relation": "references"
+    },
+    {
+      "source": "Regimes",
+      "target": "Test Procedures",
+      "relation": "references"
+    },
+    {
+      "source": "Regimes",
+      "target": "System.ini Configuration",
+      "relation": "references"
+    },
+    {
+      "source": "Regimes",
+      "target": "Test Procedure",
+      "relation": "references"
+    },
+    {
+      "source": "Regimes",
+      "target": "Subroutines",
+      "relation": "references"
+    },
+    {
+      "source": "Regimes",
+      "target": "Waveforms",
+      "relation": "references"
+    },
+    {
+      "source": "Regimes",
+      "target": "Regime Editor",
+      "relation": "references"
+    },
+    {
+      "source": "Regimes",
+      "target": "Advanced Features Overview",
+      "relation": "references"
+    },
+    {
+      "source": "Regimes",
+      "target": "Maccor Automated Test System",
+      "relation": "references"
+    },
+    {
+      "source": "Regimes Feature",
+      "target": "System.ini Configuration",
+      "relation": "requires"
+    },
+    {
+      "source": "Regime File",
+      "target": "List of Test Procedures",
+      "relation": "contains"
+    },
+    {
+      "source": "Test Channel",
+      "target": "Regime File",
+      "relation": "executes"
+    },
+    {
+      "source": "Regime File",
+      "target": "Procedure Sequence",
+      "relation": "runs"
+    },
+    {
+      "source": "User",
+      "target": "Regime File (.MRF)",
+      "relation": "creates"
+    },
+    {
+      "source": "Regime File",
+      "target": "Procedure 1",
+      "relation": "lists"
+    },
+    {
+      "source": "Procedure 1",
+      "target": "Procedure 2",
+      "relation": "then"
+    },
+    {
+      "source": "Procedure 2",
+      "target": "Procedure N",
+      "relation": "then"
+    },
+    {
+      "source": "Test Channel",
+      "target": "Regime File",
+      "relation": "loads"
+    },
+    {
+      "source": "Test Channel",
+      "target": "Procedure 1",
+      "relation": "executes"
+    },
+    {
+      "source": "Procedure 1",
+      "target": "FNAME_000.CCC",
+      "relation": "generates"
+    },
+    {
+      "source": "Test Channel",
+      "target": "Procedure 2",
+      "relation": "then_executes"
+    },
+    {
+      "source": "Procedure 2",
+      "target": "FNAME_001.CCC",
+      "relation": "generates"
+    },
+    {
+      "source": "RemClear File Format",
+      "target": "Test Channel",
+      "relation": "references"
+    },
+    {
+      "source": "RemClear File Format",
+      "target": "File Based Remote Control",
+      "relation": "references"
+    },
+    {
+      "source": "RemClear File Format",
+      "target": "RemStart File Format",
+      "relation": "references"
+    },
+    {
+      "source": "RemClear File Format",
+      "target": "RemSuspend File Format",
+      "relation": "references"
+    },
+    {
+      "source": "RemClear File Format",
+      "target": "RemResume File Format",
+      "relation": "references"
+    },
+    {
+      "source": "RemClear File Format",
+      "target": "RemReset File Format",
+      "relation": "references"
+    },
+    {
+      "source": "RemClear File Format",
+      "target": "RemError File Format",
+      "relation": "references"
+    },
+    {
+      "source": "External Program",
+      "target": "RemClear.nnn",
+      "relation": "creates"
+    },
+    {
+      "source": "RemClear.nnn",
+      "target": "C:\\Maccor\\RemoteCtrl",
+      "relation": "in"
+    },
+    {
+      "source": "Maccor Tester Program",
+      "target": "RemClear.nnn",
+      "relation": "detects"
+    },
+    {
+      "source": "Maccor Tester Program",
+      "target": "Completed Test on Channel nnn",
+      "relation": "clears"
+    },
+    {
+      "source": "Test Channel nnn",
+      "target": "Available",
+      "relation": "becomes"
+    },
+    {
+      "source": "Maccor Tester Program",
+      "target": "RemClear.nnn",
+      "relation": "deletes"
+    },
+    {
+      "source": "Maccor Tester",
+      "target": "RemClear.nnn",
+      "relation": "detects"
+    },
+    {
+      "source": "Maccor Tester",
+      "target": "Test on Channel nnn",
+      "relation": "clears"
+    },
+    {
+      "source": "Channel nnn",
+      "target": "Available",
+      "relation": "becomes"
+    },
+    {
+      "source": "Maccor Tester",
+      "target": "RemClear.nnn",
+      "relation": "deletes"
+    },
+    {
+      "source": "Maccor Tester",
+      "target": "RemError.nnn",
+      "relation": "creates"
+    },
+    {
+      "source": "RemStart.nnn",
+      "target": "Test Running",
+      "relation": "starts"
+    },
+    {
+      "source": "RemClear.nnn",
+      "target": "Channel Available",
+      "relation": "clears"
+    },
+    {
+      "source": "RemStart.nnn",
+      "target": "Next Test",
+      "relation": "starts"
+    },
+    {
+      "source": "RemError File Format",
+      "target": "Maccor Automated Test System",
+      "relation": "references"
+    },
+    {
+      "source": "RemError File Format",
+      "target": "File Based Remote Control",
+      "relation": "references"
+    },
+    {
+      "source": "RemError File Format",
+      "target": "RemStart File Format\\|RemStart",
+      "relation": "references"
+    },
+    {
+      "source": "RemError File Format",
+      "target": "RemSuspend File Format\\|RemSuspend",
+      "relation": "references"
+    },
+    {
+      "source": "RemError File Format",
+      "target": "RemResume File Format\\|RemResume",
+      "relation": "references"
+    },
+    {
+      "source": "RemError File Format",
+      "target": "RemClear File Format\\|RemClear",
+      "relation": "references"
+    },
+    {
+      "source": "RemError File Format",
+      "target": "RemReset File Format\\|RemReset",
+      "relation": "references"
+    },
+    {
+      "source": "RemError File Format",
+      "target": "RemStart File Format",
+      "relation": "references"
+    },
+    {
+      "source": "RemError File Format",
+      "target": "RemSuspend File Format",
+      "relation": "references"
+    },
+    {
+      "source": "RemError File Format",
+      "target": "RemResume File Format",
+      "relation": "references"
+    },
+    {
+      "source": "RemError File Format",
+      "target": "RemClear File Format",
+      "relation": "references"
+    },
+    {
+      "source": "RemError File Format",
+      "target": "RemReset File Format",
+      "relation": "references"
+    },
+    {
+      "source": "RemError File Format",
+      "target": "Test Channel",
+      "relation": "references"
+    },
+    {
+      "source": "Remote Control Operation",
+      "target": "Maccor Tester Program",
+      "relation": "fails"
+    },
+    {
+      "source": "Maccor Tester Program",
+      "target": "RemError.nnn",
+      "relation": "generates"
+    },
+    {
+      "source": "RemError.nnn",
+      "target": "Error Description",
+      "relation": "contains"
+    },
+    {
+      "source": "RemError.nnn",
+      "target": "New Remote Start",
+      "relation": "blocks"
+    },
+    {
+      "source": "New Remote Start",
+      "target": "Channel nnn",
+      "relation": "on"
+    },
+    {
+      "source": "Automation System",
+      "target": "RemError.nnn",
+      "relation": "must_delete"
+    },
+    {
+      "source": "RemError.nnn",
+      "target": "Error State",
+      "relation": "to_clear"
+    },
+    {
+      "source": "RemError.nnn exists",
+      "target": "RemStart.nnn processing",
+      "relation": "blocks"
+    },
+    {
+      "source": "Delete RemError.nnn",
+      "target": "RemStart.nnn processing",
+      "relation": "enables"
+    },
+    {
+      "source": "RemReset File Format",
+      "target": "Test Channel",
+      "relation": "references"
+    },
+    {
+      "source": "RemReset File Format",
+      "target": "File Based Remote Control",
+      "relation": "references"
+    },
+    {
+      "source": "RemReset File Format",
+      "target": "RemClear File Format\\|RemClear",
+      "relation": "references"
+    },
+    {
+      "source": "RemReset File Format",
+      "target": "RemStart File Format",
+      "relation": "references"
+    },
+    {
+      "source": "RemReset File Format",
+      "target": "RemSuspend File Format",
+      "relation": "references"
+    },
+    {
+      "source": "RemReset File Format",
+      "target": "RemResume File Format",
+      "relation": "references"
+    },
+    {
+      "source": "RemReset File Format",
+      "target": "RemClear File Format",
+      "relation": "references"
+    },
+    {
+      "source": "RemReset File Format",
+      "target": "RemError File Format",
+      "relation": "references"
+    },
+    {
+      "source": "External Program",
+      "target": "RemReset.nnn",
+      "relation": "creates"
+    },
+    {
+      "source": "RemReset.nnn",
+      "target": "C:\\Maccor\\RemoteCtrl",
+      "relation": "in"
+    },
+    {
+      "source": "Maccor Tester Program",
+      "target": "RemReset.nnn",
+      "relation": "detects"
+    },
+    {
+      "source": "Maccor Tester Program",
+      "target": "Test Channel nnn",
+      "relation": "resets"
+    },
+    {
+      "source": "Maccor Tester Program",
+      "target": "RemReset.nnn",
+      "relation": "deletes"
+    },
+    {
+      "source": "Maccor Tester",
+      "target": "RemReset.nnn",
+      "relation": "detects"
+    },
+    {
+      "source": "Maccor Tester",
+      "target": "Channel nnn",
+      "relation": "resets"
+    },
+    {
+      "source": "Maccor Tester",
+      "target": "RemReset.nnn",
+      "relation": "deletes"
+    },
+    {
+      "source": "External Monitor",
+      "target": "Unsafe Condition",
+      "relation": "detects"
+    },
+    {
+      "source": "External Monitor",
+      "target": "RemReset.nnn",
+      "relation": "creates"
+    },
+    {
+      "source": "Maccor Tester",
+      "target": "Stops Channel nnn",
+      "relation": "immediately"
+    },
+    {
+      "source": "Channel nnn",
+      "target": "Problem State",
+      "relation": "enters"
+    },
+    {
+      "source": "Automation System",
+      "target": "RemReset.nnn",
+      "relation": "creates"
+    },
+    {
+      "source": "Automation System",
+      "target": "RemStart.nnn",
+      "relation": "optionally_creates"
+    },
+    {
+      "source": "RemResume File Format",
+      "target": "Test Channel",
+      "relation": "references"
+    },
+    {
+      "source": "RemResume File Format",
+      "target": "File Based Remote Control",
+      "relation": "references"
+    },
+    {
+      "source": "RemResume File Format",
+      "target": "RemStart File Format",
+      "relation": "references"
+    },
+    {
+      "source": "RemResume File Format",
+      "target": "RemSuspend File Format",
+      "relation": "references"
+    },
+    {
+      "source": "RemResume File Format",
+      "target": "RemClear File Format",
+      "relation": "references"
+    },
+    {
+      "source": "RemResume File Format",
+      "target": "RemReset File Format",
+      "relation": "references"
+    },
+    {
+      "source": "RemResume File Format",
+      "target": "RemError File Format",
+      "relation": "references"
+    },
+    {
+      "source": "External Program",
+      "target": "RemResume.nnn",
+      "relation": "creates"
+    },
+    {
+      "source": "RemResume.nnn",
+      "target": "C:\\Maccor\\RemoteCtrl",
+      "relation": "in"
+    },
+    {
+      "source": "Maccor Tester Program",
+      "target": "RemResume.nnn",
+      "relation": "detects"
+    },
+    {
+      "source": "Maccor Tester Program",
+      "target": "Suspended Test on Channel nnn",
+      "relation": "resumes"
+    },
+    {
+      "source": "Maccor Tester Program",
+      "target": "RemResume.nnn",
+      "relation": "deletes"
+    },
+    {
+      "source": "Maccor Tester",
+      "target": "RemResume.nnn",
+      "relation": "detects"
+    },
+    {
+      "source": "Maccor Tester",
+      "target": "Test on Channel nnn",
+      "relation": "resumes"
+    },
+    {
+      "source": "Maccor Tester",
+      "target": "RemResume.nnn",
+      "relation": "deletes"
+    },
+    {
+      "source": "RemSuspend.nnn",
+      "target": "Test Suspended",
+      "relation": "suspends"
+    },
+    {
+      "source": "RemResume.nnn",
+      "target": "Test Running",
+      "relation": "resumes"
+    },
+    {
+      "source": "Test Completes",
+      "target": "RemReset.nnn",
+      "relation": "or"
+    },
+    {
+      "source": "RemStart File Format",
+      "target": "Test Channel",
+      "relation": "references"
+    },
+    {
+      "source": "RemStart File Format",
+      "target": "File Based Remote Control",
+      "relation": "references"
+    },
+    {
+      "source": "RemStart File Format",
+      "target": "RemError File Format|RemError.nnn",
+      "relation": "references"
+    },
+    {
+      "source": "RemStart File Format",
+      "target": "RemSuspend File Format",
+      "relation": "references"
+    },
+    {
+      "source": "RemStart File Format",
+      "target": "RemResume File Format",
+      "relation": "references"
+    },
+    {
+      "source": "RemStart File Format",
+      "target": "RemClear File Format",
+      "relation": "references"
+    },
+    {
+      "source": "RemStart File Format",
+      "target": "RemReset File Format",
+      "relation": "references"
+    },
+    {
+      "source": "RemStart File Format",
+      "target": "RemError File Format",
+      "relation": "references"
+    },
+    {
+      "source": "External Program",
+      "target": "RemStart.nnn",
+      "relation": "creates"
+    },
+    {
+      "source": "RemStart.nnn",
+      "target": "C:\\Maccor\\RemoteCtrl",
+      "relation": "in"
+    },
+    {
+      "source": "Maccor Tester Program",
+      "target": "RemStart.nnn",
+      "relation": "reads"
+    },
+    {
+      "source": "RemStart.nnn",
+      "target": "StartData",
+      "relation": "extracts"
+    },
+    {
+      "source": "StartData",
+      "target": "ProcedureName",
+      "relation": "specifies"
+    },
+    {
+      "source": "ProcedureName",
+      "target": "TestName",
+      "relation": "and"
+    },
+    {
+      "source": "Maccor Tester Program",
+      "target": "Test Channel nnn",
+      "relation": "starts"
+    },
+    {
+      "source": "External Program",
+      "target": "RemStart.nnn",
+      "relation": "writes"
+    },
+    {
+      "source": "Maccor Tester",
+      "target": "RemStart.nnn",
+      "relation": "detects"
+    },
+    {
+      "source": "Maccor Tester",
+      "target": "StartData section",
+      "relation": "parses"
+    },
+    {
+      "source": "Maccor Tester",
+      "target": "Test on Channel nnn",
+      "relation": "starts"
+    },
+    {
+      "source": "Maccor Tester",
+      "target": "RemStart.nnn",
+      "relation": "deletes"
+    },
+    {
+      "source": "RemSuspend File Format",
+      "target": "Test Channel",
+      "relation": "references"
+    },
+    {
+      "source": "RemSuspend File Format",
+      "target": "File Based Remote Control",
+      "relation": "references"
+    },
+    {
+      "source": "RemSuspend File Format",
+      "target": "RemStart File Format",
+      "relation": "references"
+    },
+    {
+      "source": "RemSuspend File Format",
+      "target": "RemResume File Format",
+      "relation": "references"
+    },
+    {
+      "source": "RemSuspend File Format",
+      "target": "RemClear File Format",
+      "relation": "references"
+    },
+    {
+      "source": "RemSuspend File Format",
+      "target": "RemReset File Format",
+      "relation": "references"
+    },
+    {
+      "source": "RemSuspend File Format",
+      "target": "RemError File Format",
+      "relation": "references"
+    },
+    {
+      "source": "External Program",
+      "target": "RemSuspend.nnn",
+      "relation": "creates"
+    },
+    {
+      "source": "RemSuspend.nnn",
+      "target": "C:\\Maccor\\RemoteCtrl",
+      "relation": "in"
+    },
+    {
+      "source": "Maccor Tester Program",
+      "target": "RemSuspend.nnn",
+      "relation": "detects"
+    },
+    {
+      "source": "Maccor Tester Program",
+      "target": "Test Channel nnn",
+      "relation": "suspends"
+    },
+    {
+      "source": "Maccor Tester Program",
+      "target": "RemSuspend.nnn",
+      "relation": "deletes"
+    },
+    {
+      "source": "Maccor Tester",
+      "target": "RemSuspend.nnn",
+      "relation": "detects"
+    },
+    {
+      "source": "Maccor Tester",
+      "target": "Test on Channel nnn",
+      "relation": "suspends"
+    },
+    {
+      "source": "Maccor Tester",
+      "target": "RemSuspend.nnn",
+      "relation": "deletes"
+    },
+    {
+      "source": "Smart Battery Alarm Bits and Status Codes",
+      "target": "Smart Battery SMB Support|Smart Battery",
+      "relation": "references"
+    },
+    {
+      "source": "Smart Battery Alarm Bits and Status Codes",
+      "target": "Smart Battery End Conditions|SMB End Conditions",
+      "relation": "references"
+    },
+    {
+      "source": "Smart Battery Alarm Bits and Status Codes",
+      "target": "Maccor Automated Test System",
+      "relation": "references"
+    },
+    {
+      "source": "Smart Battery Alarm Bits and Status Codes",
+      "target": "Active Smart Battery|Active Smart Batteries",
+      "relation": "references"
+    },
+    {
+      "source": "Smart Battery Alarm Bits and Status Codes",
+      "target": "Smart Battery End Conditions",
+      "relation": "references"
+    },
+    {
+      "source": "Smart Battery Alarm Bits and Status Codes",
+      "target": "Smart Battery SMB Support",
+      "relation": "references"
+    },
+    {
+      "source": "Smart Battery Alarm Bits and Status Codes",
+      "target": "SMB Details Screen",
+      "relation": "references"
+    },
+    {
+      "source": "Smart Battery Alarm Bits and Status Codes",
+      "target": "SMBus Functionality Reference",
+      "relation": "references"
+    },
+    {
+      "source": "Smart Battery Alarm Bits and Status Codes",
+      "target": "Smart Battery Configuration",
+      "relation": "references"
+    },
+    {
+      "source": "Smart Battery Alarm Bits and Status Codes",
+      "target": "Active Smart Battery",
+      "relation": "references"
+    },
+    {
+      "source": "Smart Battery Alarm Bits and Status Codes",
+      "target": "Build Test",
+      "relation": "references"
+    },
+    {
+      "source": "Status Word (16-bit)",
+      "target": "MSB (Bits 15-8)",
+      "relation": "divided_into"
+    },
+    {
+      "source": "MSB",
+      "target": "Alarm Bits",
+      "relation": "contains"
+    },
+    {
+      "source": "LSB",
+      "target": "Status Bits",
+      "relation": "contains"
+    },
+    {
+      "source": "Alarm Bits",
+      "target": "ES Code 35",
+      "relation": "triggers"
+    },
+    {
+      "source": "ES Code 35",
+      "target": "Data File",
+      "relation": "in"
+    },
+    {
+      "source": "Smart Battery End Conditions",
+      "target": "Bit Pattern Matching",
+      "relation": "uses"
+    },
+    {
+      "source": "BatteryStatus (0x16)",
+      "target": "Status Word",
+      "relation": "provides"
+    },
+    {
+      "source": "Smart Battery Configuration",
+      "target": "Test Channel|channels",
+      "relation": "references"
+    },
+    {
+      "source": "Smart Battery Configuration",
+      "target": "Smart Battery SMB Support|SMB positions",
+      "relation": "references"
+    },
+    {
+      "source": "Smart Battery Configuration",
+      "target": "Smart Battery Header Setup",
+      "relation": "references"
+    },
+    {
+      "source": "Smart Battery Configuration",
+      "target": "Smart Battery SMB Support",
+      "relation": "references"
+    },
+    {
+      "source": "Smart Battery Configuration",
+      "target": "Smart Battery SMB Installation",
+      "relation": "references"
+    },
+    {
+      "source": "Smart Battery Configuration",
+      "target": "Smart Battery Register Formats",
+      "relation": "references"
+    },
+    {
+      "source": "Smart Battery Configuration",
+      "target": "System.ini Configuration",
+      "relation": "references"
+    },
+    {
+      "source": "Smart Battery Configuration",
+      "target": "Maccor Automated Test System",
+      "relation": "references"
+    },
+    {
+      "source": "Smart Battery Configuration",
+      "target": "Test Channel",
+      "relation": "references"
+    },
+    {
+      "source": "Maintenance Menu",
+      "target": "Smart Battery Configuration",
+      "relation": "contains"
+    },
+    {
+      "source": "Smart Battery Configuration",
+      "target": "Setup Smart Battery Dialog",
+      "relation": "opens"
+    },
+    {
+      "source": "Channel Assignment",
+      "target": "SMB Position",
+      "relation": "maps"
+    },
+    {
+      "source": "SMB Position",
+      "target": "Test Channel",
+      "relation": "to"
+    },
+    {
+      "source": "SB Position Setup",
+      "target": "Register Monitoring",
+      "relation": "configures"
+    },
+    {
+      "source": "Device Address 0x16",
+      "target": "System Management Bus Specification",
+      "relation": "compliance"
+    },
+    {
+      "source": "Save Position",
+      "target": "Configuration to Hardware",
+      "relation": "downloads"
+    },
+    {
+      "source": "Smart Battery End Conditions",
+      "target": "Smart Battery SMB Support|Smart Battery",
+      "relation": "references"
+    },
+    {
+      "source": "Smart Battery End Conditions",
+      "target": "Smart Battery Configuration",
+      "relation": "references"
+    },
+    {
+      "source": "Smart Battery End Conditions",
+      "target": "Build Test",
+      "relation": "references"
+    },
+    {
+      "source": "Smart Battery End Conditions",
+      "target": "Smart Battery Alarm Bits and Status Codes",
+      "relation": "references"
+    },
+    {
+      "source": "Smart Battery End Conditions",
+      "target": "Smart Battery SMB Support",
+      "relation": "references"
+    },
+    {
+      "source": "Smart Battery End Conditions",
+      "target": "SMB Details Screen",
+      "relation": "references"
+    },
+    {
+      "source": "Smart Battery End Conditions",
+      "target": "SMBus Functionality Reference",
+      "relation": "references"
+    },
+    {
+      "source": "Smart Battery End Conditions",
+      "target": "Active Smart Battery",
+      "relation": "references"
+    },
+    {
+      "source": "Smart Battery End Conditions",
+      "target": "Smart Battery Register Formats",
+      "relation": "references"
+    },
+    {
+      "source": "Smart Battery End Conditions",
+      "target": "Maccor Automated Test System",
+      "relation": "references"
+    },
+    {
+      "source": "Configure SMB Register",
+      "target": "Smart Battery Configuration",
+      "relation": "in"
+    },
+    {
+      "source": "SMB Register",
+      "target": "Test Channel",
+      "relation": "monitored_by"
+    },
+    {
+      "source": "Build Test",
+      "target": "SMB End Condition",
+      "relation": "defines"
+    },
+    {
+      "source": "Test Step",
+      "target": "SMB Condition Met",
+      "relation": "ends_when"
+    },
+    {
+      "source": "SMB Register Value",
+      "target": "Compare to Threshold",
+      "relation": "read"
+    },
+    {
+      "source": "If Value <= Threshold",
+      "target": "Step Termination",
+      "relation": "triggers"
+    },
+    {
+      "source": "If Value => Threshold",
+      "target": "Step Termination",
+      "relation": "triggers"
+    },
+    {
+      "source": "SMB Status Register",
+      "target": "Apply Bit Mask",
+      "relation": "read"
+    },
+    {
+      "source": "Bit Pattern",
+      "target": "Step Termination",
+      "relation": "matched"
+    },
+    {
+      "source": "X Bits",
+      "target": "Don't Care",
+      "relation": "ignored"
+    },
+    {
+      "source": "Smart Battery Header Setup",
+      "target": "Smart Battery Configuration",
+      "relation": "references"
+    },
+    {
+      "source": "Smart Battery Header Setup",
+      "target": "Smart Battery Register Formats",
+      "relation": "references"
+    },
+    {
+      "source": "Smart Battery Header Setup",
+      "target": "Smart Battery SMB Installation",
+      "relation": "references"
+    },
+    {
+      "source": "Smart Battery Header Setup",
+      "target": "Smart Battery SMB Support",
+      "relation": "references"
+    },
+    {
+      "source": "Smart Battery Header Setup",
+      "target": "Maccor Automated Test System",
+      "relation": "references"
+    },
+    {
+      "source": "Smart Battery Configuration Screen",
+      "target": "SB Position Setup Panel",
+      "relation": "contains"
+    },
+    {
+      "source": "SB Position Setup Panel",
+      "target": "Position Tab",
+      "relation": "contains"
+    },
+    {
+      "source": "Header Tab",
+      "target": "SMB Position Header Information",
+      "relation": "configures"
+    },
+    {
+      "source": "Header Information",
+      "target": "Data Files",
+      "relation": "stored_in"
+    },
+    {
+      "source": "Smart Battery Register Formats",
+      "target": "Smart Battery Configuration|SMB register",
+      "relation": "references"
+    },
+    {
+      "source": "Smart Battery Register Formats",
+      "target": "Maccor Automated Test System",
+      "relation": "references"
+    },
+    {
+      "source": "Smart Battery Register Formats",
+      "target": "Smart Battery Configuration|Current register",
+      "relation": "references"
+    },
+    {
+      "source": "Smart Battery Register Formats",
+      "target": "Smart Battery Configuration|Voltage register",
+      "relation": "references"
+    },
+    {
+      "source": "Smart Battery Register Formats",
+      "target": "Smart Battery Configuration",
+      "relation": "references"
+    },
+    {
+      "source": "Smart Battery Register Formats",
+      "target": "Smart Battery SMB Support",
+      "relation": "references"
+    },
+    {
+      "source": "Smart Battery Register Formats",
+      "target": "Smart Battery Header Setup",
+      "relation": "references"
+    },
+    {
+      "source": "Smart Battery Register Formats",
+      "target": "Smart Battery SMB Installation",
+      "relation": "references"
+    },
+    {
+      "source": "Register Address",
+      "target": "Data Location",
+      "relation": "determines"
+    },
+    {
+      "source": "Data Location",
+      "target": "Smart Battery",
+      "relation": "in"
+    },
+    {
+      "source": "Data Type",
+      "target": "Bytes Required",
+      "relation": "determines"
+    },
+    {
+      "source": "Format",
+      "target": "Raw Value",
+      "relation": "converts"
+    },
+    {
+      "source": "Raw Value",
+      "target": "Display Value",
+      "relation": "to"
+    },
+    {
+      "source": "Celsius Format",
+      "target": "Kelvin to Celsius Conversion",
+      "relation": "applies"
+    },
+    {
+      "source": "Error val",
+      "target": "Read Error Occurs",
+      "relation": "displayed_when"
+    },
+    {
+      "source": "Smart Battery SMB Installation",
+      "target": "Smart Battery SMB Support",
+      "relation": "references"
+    },
+    {
+      "source": "Smart Battery SMB Installation",
+      "target": "Maccor Automated Test System",
+      "relation": "references"
+    },
+    {
+      "source": "Smart Battery SMB Installation",
+      "target": "System.ini Configuration",
+      "relation": "references"
+    },
+    {
+      "source": "Smart Battery SMB Installation",
+      "target": "Test Channel|Test Channels",
+      "relation": "references"
+    },
+    {
+      "source": "Smart Battery SMB Installation",
+      "target": "Smart Battery Configuration",
+      "relation": "references"
+    },
+    {
+      "source": "Smart Battery SMB Installation",
+      "target": "Smart Battery Register Formats",
+      "relation": "references"
+    },
+    {
+      "source": "Smart Battery SMB Installation",
+      "target": "Test Channel",
+      "relation": "references"
+    },
+    {
+      "source": "Smart Battery SMB Installation",
+      "target": "SMB Channel Connector",
+      "relation": "references"
+    },
+    {
+      "source": "TEST CH: 01 B+",
+      "target": "Device + Terminal",
+      "relation": "wire_RED"
+    },
+    {
+      "source": "TEST CH: 01 B-",
+      "target": "Device - Terminal",
+      "relation": "wire_BLK"
+    },
+    {
+      "source": "TEST CH: 01 S+",
+      "target": "Device + Terminal",
+      "relation": "wire_ORN"
+    },
+    {
+      "source": "TEST CH: 01 S-",
+      "target": "Device - Terminal",
+      "relation": "wire_BLK"
+    },
+    {
+      "source": "SMB CH: 01 DATA",
+      "target": "Device DATA",
+      "relation": "wire_YEL"
+    },
+    {
+      "source": "SMB CH: 01 CLK",
+      "target": "Device CLK",
+      "relation": "wire_GRY"
+    },
+    {
+      "source": "SMB CH: 01 GND",
+      "target": "Device GND",
+      "relation": "wire_GRN"
+    },
+    {
+      "source": "SMB CH: 01 THM",
+      "target": "Device THM",
+      "relation": "wire_BLK"
+    },
+    {
+      "source": "Smart Battery SMB Support",
+      "target": "Maccor Automated Test System",
+      "relation": "references"
+    },
+    {
+      "source": "Smart Battery SMB Support",
+      "target": "System.ini Configuration",
+      "relation": "references"
+    },
+    {
+      "source": "Smart Battery SMB Support",
+      "target": "Smart Battery Configuration",
+      "relation": "references"
+    },
+    {
+      "source": "Smart Battery SMB Support",
+      "target": "Smart Battery SMB Installation",
+      "relation": "references"
+    },
+    {
+      "source": "Smart Battery SMB Support",
+      "target": "Smart Battery Register Formats",
+      "relation": "references"
+    },
+    {
+      "source": "Smart Battery SMB Support",
+      "target": "Smart Battery Header Setup",
+      "relation": "references"
+    },
+    {
+      "source": "Smart Battery SMB Support",
+      "target": "Advanced Features Overview",
+      "relation": "references"
+    },
+    {
+      "source": "Smart Battery SMB Support",
+      "target": "Passive Smart Battery",
+      "relation": "references"
+    },
+    {
+      "source": "Smart Battery SMB Support",
+      "target": "Active Smart Battery",
+      "relation": "references"
+    },
+    {
+      "source": "Active Smart Battery",
+      "target": "SMB Interface Position",
+      "relation": "connected_via"
+    },
+    {
+      "source": "SMB Interface Position",
+      "target": "Test Channel",
+      "relation": "on"
+    },
+    {
+      "source": "SMB Interface Position",
+      "target": "DATA Pin",
+      "relation": "contains"
+    },
+    {
+      "source": "Maccor Tester",
+      "target": "Modified Level 1 SBCharger",
+      "relation": "emulates"
+    },
+    {
+      "source": "Active Smart Battery",
+      "target": "State of Charge",
+      "relation": "reports"
+    },
+    {
+      "source": "State of Charge",
+      "target": "Maccor Tester",
+      "relation": "to"
+    },
+    {
+      "source": "SMB Details Screen",
+      "target": "Smart Battery SMB Support|Smart Batteries",
+      "relation": "references"
+    },
+    {
+      "source": "SMB Details Screen",
+      "target": "Regime Editor",
+      "relation": "references"
+    },
+    {
+      "source": "SMB Details Screen",
+      "target": "Environmental Chamber IP Configuration",
+      "relation": "references"
+    },
+    {
+      "source": "SMB Details Screen",
+      "target": "Smart Battery Configuration|Channel Assignment table",
+      "relation": "references"
+    },
+    {
+      "source": "SMB Details Screen",
+      "target": "Active Smart Battery",
+      "relation": "references"
+    },
+    {
+      "source": "SMB Details Screen",
+      "target": "Smart Battery SMB Support",
+      "relation": "references"
+    },
+    {
+      "source": "SMB Details Screen",
+      "target": "Smart Battery Configuration",
+      "relation": "references"
+    },
+    {
+      "source": "SMB Details Screen",
+      "target": "Smart Battery End Conditions",
+      "relation": "references"
+    },
+    {
+      "source": "SMB Details Screen",
+      "target": "SMBus Functionality Reference",
+      "relation": "references"
+    },
+    {
+      "source": "SMB Details Screen",
+      "target": "Smart Battery Alarm Bits and Status Codes",
+      "relation": "references"
+    },
+    {
+      "source": "SMB Details Screen",
+      "target": "Smart Battery Register Formats",
+      "relation": "references"
+    },
+    {
+      "source": "SMB Details Screen",
+      "target": "Advanced Features Overview",
+      "relation": "references"
+    },
+    {
+      "source": "SMB Details Screen",
+      "target": "Maccor Automated Test System",
+      "relation": "references"
+    },
+    {
+      "source": "Channel",
+      "target": "SB Board",
+      "relation": "auto_syncs_with"
+    },
+    {
+      "source": "SB Board",
+      "target": "SB Position",
+      "relation": "auto_syncs_with"
+    },
+    {
+      "source": "Attach Smart Battery",
+      "target": "Empty SMB Position",
+      "relation": "to"
+    },
+    {
+      "source": "Open SMB Details",
+      "target": "All Status = OK",
+      "relation": "verify"
+    },
+    {
+      "source": "Check Secs Since Last Read",
+      "target": "< 2 seconds",
+      "relation": "should_be"
+    },
+    {
+      "source": "Click Get Header",
+      "target": "Header Registers",
+      "relation": "reads"
+    },
+    {
+      "source": "Header Read Complete",
+      "target": "Start Test Channel",
+      "relation": "then"
+    },
+    {
+      "source": "Tools Menu",
+      "target": "SMB Details",
+      "relation": "contains"
+    },
+    {
+      "source": "SMB Details",
+      "target": "Smart Battery Readings Screen",
+      "relation": "opens"
+    },
+    {
+      "source": "Smart Battery Readings Screen",
+      "target": "Header Table",
+      "relation": "displays"
+    },
+    {
+      "source": "Channel Selector",
+      "target": "SB Board",
+      "relation": "syncs_with"
+    },
+    {
+      "source": "SB Board",
+      "target": "SB Position",
+      "relation": "syncs_with"
+    },
+    {
+      "source": "Get Header Button",
+      "target": "Header Data Read",
+      "relation": "triggers"
+    },
+    {
+      "source": "Secs Since Last Read",
+      "target": "Communication Health",
+      "relation": "indicates"
+    },
+    {
+      "source": "Active Smart Battery",
+      "target": "8 Auxiliary Inputs Maximum",
+      "relation": "limited_to"
+    },
+    {
+      "source": "SpecData Record",
+      "target": "Test Channel",
+      "relation": "references"
+    },
+    {
+      "source": "SpecData Record",
+      "target": "User DLLs",
+      "relation": "references"
+    },
+    {
+      "source": "SpecData Record",
+      "target": "TestData Record",
+      "relation": "references"
+    },
+    {
+      "source": "SpecData Record",
+      "target": "StatusData Record",
+      "relation": "references"
+    },
+    {
+      "source": "SpecData Record",
+      "target": "OutData Record",
+      "relation": "references"
+    },
+    {
+      "source": "SpecData Record",
+      "target": "DLL Template C",
+      "relation": "references"
+    },
+    {
+      "source": "SpecData Record",
+      "target": "Vmax Field",
+      "relation": "contains"
+    },
+    {
+      "source": "Vmax Field",
+      "target": "Channel Maximum Voltage",
+      "relation": "defines"
+    },
+    {
+      "source": "SpecData Record",
+      "target": "Vmin Field",
+      "relation": "contains"
+    },
+    {
+      "source": "Vmin Field",
+      "target": "Channel Minimum Voltage",
+      "relation": "defines"
+    },
+    {
+      "source": "SpecData Record",
+      "target": "ChI Field",
+      "relation": "contains"
+    },
+    {
+      "source": "ChI Field",
+      "target": "Maximum Charge Current",
+      "relation": "defines"
+    },
+    {
+      "source": "SpecData Record",
+      "target": "DisI Field",
+      "relation": "contains"
+    },
+    {
+      "source": "DisI Field",
+      "target": "Maximum Discharge Current",
+      "relation": "defines"
+    },
+    {
+      "source": "SpecData Record",
+      "target": "OnLoad Function",
+      "relation": "passed_to"
+    },
+    {
+      "source": "SpecData Record",
+      "target": "OnStepStart Function",
+      "relation": "passed_to"
+    },
+    {
+      "source": "SpecData Record",
+      "target": "GetSetpoint Function",
+      "relation": "passed_to"
+    },
+    {
+      "source": "SpecData Record",
+      "target": "OnStepEnd Function",
+      "relation": "passed_to"
+    },
+    {
+      "source": "SpecData Record",
+      "target": "OnSuspend Function",
+      "relation": "passed_to"
+    },
+    {
+      "source": "SpecData Record",
+      "target": "OnResume Function",
+      "relation": "passed_to"
+    },
+    {
+      "source": "StatusData Record",
+      "target": "Test Channel",
+      "relation": "references"
+    },
+    {
+      "source": "StatusData Record",
+      "target": "User DLLs",
+      "relation": "references"
+    },
+    {
+      "source": "StatusData Record",
+      "target": "SMB Data",
+      "relation": "references"
+    },
+    {
+      "source": "StatusData Record",
+      "target": "Auxiliary Inputs",
+      "relation": "references"
+    },
+    {
+      "source": "StatusData Record",
+      "target": "SpecData Record",
+      "relation": "references"
+    },
+    {
+      "source": "StatusData Record",
+      "target": "TestData Record",
+      "relation": "references"
+    },
+    {
+      "source": "StatusData Record",
+      "target": "OutData Record",
+      "relation": "references"
+    },
+    {
+      "source": "StatusData Record",
+      "target": "Smart Battery SMB Support",
+      "relation": "references"
+    },
+    {
+      "source": "StatusData Record",
+      "target": "DLL Template C",
+      "relation": "references"
+    },
+    {
+      "source": "StatusData Record",
+      "target": "Voltage Field",
+      "relation": "contains"
+    },
+    {
+      "source": "Voltage Field",
+      "target": "Volts",
+      "relation": "measured_in"
+    },
+    {
+      "source": "StatusData Record",
+      "target": "Current Field",
+      "relation": "contains"
+    },
+    {
+      "source": "Current Field",
+      "target": "Amps",
+      "relation": "measured_in"
+    },
+    {
+      "source": "StatusData Record",
+      "target": "Capacity Field",
+      "relation": "contains"
+    },
+    {
+      "source": "Capacity Field",
+      "target": "Ah",
+      "relation": "measured_in"
+    },
+    {
+      "source": "StatusData Record",
+      "target": "Energy Field",
+      "relation": "contains"
+    },
+    {
+      "source": "Energy Field",
+      "target": "Wh",
+      "relation": "measured_in"
+    },
+    {
+      "source": "StatusData Record",
+      "target": "AUXdata Array",
+      "relation": "contains"
+    },
+    {
+      "source": "AUXdata Array",
+      "target": "Auxiliary Input Values",
+      "relation": "holds"
+    },
+    {
+      "source": "StatusData Record",
+      "target": "AUXtype Array",
+      "relation": "contains"
+    },
+    {
+      "source": "AUXtype Array",
+      "target": "Auxiliary Input Types",
+      "relation": "defines"
+    },
+    {
+      "source": "StatusData Record",
+      "target": "SMBdata Array",
+      "relation": "contains"
+    },
+    {
+      "source": "SMBdata Array",
+      "target": "SMB Register Values",
+      "relation": "stores"
+    },
+    {
+      "source": "StatusData Record",
+      "target": "OnLoad Function",
+      "relation": "passed_to"
+    },
+    {
+      "source": "StatusData Record",
+      "target": "OnStepStart Function",
+      "relation": "passed_to"
+    },
+    {
+      "source": "StatusData Record",
+      "target": "GetSetpoint Function",
+      "relation": "passed_to"
+    },
+    {
+      "source": "StatusData Record",
+      "target": "OnStepEnd Function",
+      "relation": "passed_to"
+    },
+    {
+      "source": "StatusData Record",
+      "target": "OnSuspend Function",
+      "relation": "passed_to"
+    },
+    {
+      "source": "StatusData Record",
+      "target": "OnResume Function",
+      "relation": "passed_to"
+    },
+    {
+      "source": "RF1 Field",
+      "target": "Test Step Mode",
+      "relation": "indicates"
+    },
+    {
+      "source": "RF2 Field",
+      "target": "ES Code",
+      "relation": "indicates"
+    },
+    {
+      "source": "Step Field",
+      "target": "Zero Based Index",
+      "relation": "note"
+    },
+    {
+      "source": "System.ini Configuration",
+      "target": "Maccor Automated Test System",
+      "relation": "references"
+    },
+    {
+      "source": "System.ini Configuration",
+      "target": "Environmental Chamber IP Configuration",
+      "relation": "references"
+    },
+    {
+      "source": "System.ini Configuration",
+      "target": "Smart Battery SMB Support",
+      "relation": "references"
+    },
+    {
+      "source": "System.ini Configuration",
+      "target": "Regimes",
+      "relation": "references"
+    },
+    {
+      "source": "System.ini Configuration",
+      "target": "Vötsch Environmental Chamber Integration",
+      "relation": "references"
+    },
+    {
+      "source": "System.ini Configuration",
+      "target": "Smart Battery SMB Installation",
+      "relation": "references"
+    },
+    {
+      "source": "System.ini Configuration",
+      "target": "Advanced Features Overview",
+      "relation": "references"
+    },
+    {
+      "source": "System.ini",
+      "target": "Maccor Automated Test System",
+      "relation": "configures"
+    },
+    {
+      "source": "Environmental_Chamber",
+      "target": "Chamber Type",
+      "relation": "selects"
+    },
+    {
+      "source": "Chamber Type",
+      "target": "Communication Protocol",
+      "relation": "determines"
+    },
+    {
+      "source": "Environmental_Chamber_Port",
+      "target": "Vötsch S!MCOM Controller Port",
+      "relation": "must_match"
+    },
+    {
+      "source": "Smart_Battery_Boards",
+      "target": "SMB Hardware Support",
+      "relation": "enables"
+    },
+    {
+      "source": "TestData Record",
+      "target": "SMB Register",
+      "relation": "references"
+    },
+    {
+      "source": "TestData Record",
+      "target": "User DLLs",
+      "relation": "references"
+    },
+    {
+      "source": "TestData Record",
+      "target": "StatusData Record",
+      "relation": "references"
+    },
+    {
+      "source": "TestData Record",
+      "target": "SpecData Record",
+      "relation": "references"
+    },
+    {
+      "source": "TestData Record",
+      "target": "OutData Record",
+      "relation": "references"
+    },
+    {
+      "source": "TestData Record",
+      "target": "Smart Battery SMB Support",
+      "relation": "references"
+    },
+    {
+      "source": "TestData Record",
+      "target": "DLL Template C",
+      "relation": "references"
+    },
+    {
+      "source": "TestData Record",
+      "target": "APIversion Field",
+      "relation": "contains"
+    },
+    {
+      "source": "APIversion Field",
+      "target": "Interface Compatibility Check",
+      "relation": "critical_for"
+    },
+    {
+      "source": "TestData Record",
+      "target": "SWversion Field",
+      "relation": "contains"
+    },
+    {
+      "source": "SWversion Field",
+      "target": "Software Compatibility Check",
+      "relation": "critical_for"
+    },
+    {
+      "source": "TestData Record",
+      "target": "SMBinfo Array",
+      "relation": "contains"
+    },
+    {
+      "source": "SMBinfo Array",
+      "target": "StatusData.SMBdata",
+      "relation": "maps_to"
+    },
+    {
+      "source": "TestData Record",
+      "target": "CRate Field",
+      "relation": "contains"
+    },
+    {
+      "source": "CRate Field",
+      "target": "Test Start",
+      "relation": "entered_at"
+    },
+    {
+      "source": "TestData Record",
+      "target": "OnLoad Function",
+      "relation": "passed_to"
+    },
+    {
+      "source": "TestData Record",
+      "target": "OnStepStart Function",
+      "relation": "passed_to"
+    },
+    {
+      "source": "TestData Record",
+      "target": "OnSuspend Function",
+      "relation": "passed_to"
+    },
+    {
+      "source": "TestData Record",
+      "target": "OnResume Function",
+      "relation": "passed_to"
+    },
+    {
+      "source": "MaccorPath",
+      "target": "C:\\Maccor",
+      "relation": "typical_value"
+    },
+    {
+      "source": "SysPath",
+      "target": "C:\\Maccor\\System\\SystemID",
+      "relation": "typical_value"
+    },
+    {
+      "source": "ProcPath",
+      "target": "C:\\Maccor\\Procedur",
+      "relation": "typical_value"
+    },
+    {
+      "source": "User DLLs",
+      "target": "Maccor Automated Test System",
+      "relation": "references"
+    },
+    {
+      "source": "User DLLs",
+      "target": "SpecData Record",
+      "relation": "references"
+    },
+    {
+      "source": "User DLLs",
+      "target": "StatusData Record",
+      "relation": "references"
+    },
+    {
+      "source": "User DLLs",
+      "target": "TestData Record",
+      "relation": "references"
+    },
+    {
+      "source": "User DLLs",
+      "target": "OutData Record",
+      "relation": "references"
+    },
+    {
+      "source": "User DLLs",
+      "target": "DLL Template C",
+      "relation": "references"
+    },
+    {
+      "source": "User DLLs",
+      "target": "Advanced Features Overview",
+      "relation": "references"
+    },
+    {
+      "source": "User DLLs",
+      "target": "Waveforms",
+      "relation": "references"
+    },
+    {
+      "source": "Test Start",
+      "target": "OnLoad Function",
+      "relation": "triggers"
+    },
+    {
+      "source": "OnLoad Function",
+      "target": "DLL Initialization",
+      "relation": "called_once"
+    },
+    {
+      "source": "DLL Step Start",
+      "target": "OnStepStart Function",
+      "relation": "triggers"
+    },
+    {
+      "source": "OnStepStart Function",
+      "target": "Step Initialization",
+      "relation": "called_once"
+    },
+    {
+      "source": "DLL Step Execution",
+      "target": "GetSetpoint Function",
+      "relation": "calls"
+    },
+    {
+      "source": "GetSetpoint Function",
+      "target": "Up to 10 times/second",
+      "relation": "frequency"
+    },
+    {
+      "source": "DLL Step Suspended",
+      "target": "OnSuspend Function",
+      "relation": "triggers"
+    },
+    {
+      "source": "DLL Step Resumed",
+      "target": "OnResume Function",
+      "relation": "triggers"
+    },
+    {
+      "source": "DLL Step End",
+      "target": "OnStepEnd Function",
+      "relation": "triggers"
+    },
+    {
+      "source": "Test End",
+      "target": "OnUnLoad Function",
+      "relation": "triggers"
+    },
+    {
+      "source": "OnUnLoad Function",
+      "target": "DLL Cleanup",
+      "relation": "called_once"
+    },
+    {
+      "source": "Vötsch Environmental Chamber Integration",
+      "target": "Maccor Automated Test System",
+      "relation": "references"
+    },
+    {
+      "source": "Vötsch Environmental Chamber Integration",
+      "target": "Vötsch S!MCOM Controller",
+      "relation": "references"
+    },
+    {
+      "source": "Vötsch Environmental Chamber Integration",
+      "target": "System.ini Configuration",
+      "relation": "references"
+    },
+    {
+      "source": "Vötsch Environmental Chamber Integration",
+      "target": "Environmental Chamber IP Configuration",
+      "relation": "references"
+    },
+    {
+      "source": "Vötsch Environmental Chamber Integration",
+      "target": "Maccor Environmental Chamber",
+      "relation": "references"
+    },
+    {
+      "source": "Vötsch Environmental Chamber Integration",
+      "target": "Vötsch Environmental Chamber Integration",
+      "relation": "references"
+    },
+    {
+      "source": "Vötsch Environmental Chamber Integration",
+      "target": "Advanced Features Overview",
+      "relation": "references"
+    },
+    {
+      "source": "Maccor Tester PC",
+      "target": "TCP/IP Port 7778",
+      "relation": "connects_via"
+    },
+    {
+      "source": "TCP/IP Port 7778",
+      "target": "Vötsch S!MCOM Controller",
+      "relation": "to"
+    },
+    {
+      "source": "System.ini Configuration",
+      "target": "Environmental_Chamber_IP",
+      "relation": "defines"
+    },
+    {
+      "source": "Environmental_Chamber_IP",
+      "target": "Chamber Address Calculation",
+      "relation": "used_by"
+    },
+    {
+      "source": "Chamber Number",
+      "target": "Base IP Address",
+      "relation": "added_to"
+    },
+    {
+      "source": "Base IP Address",
+      "target": "Chamber TCP/IP Address",
+      "relation": "produces"
+    },
+    {
+      "source": "Waveform File Format",
+      "target": "Waveforms",
+      "relation": "references"
+    },
+    {
+      "source": "Waveform File Format",
+      "target": "FastWave Step",
+      "relation": "references"
+    },
+    {
+      "source": "Waveform File Format",
+      "target": "Test Channel",
+      "relation": "references"
+    },
+    {
+      "source": "Waveform File Format",
+      "target": "Current Range",
+      "relation": "references"
+    },
+    {
+      "source": "Waveform File Format",
+      "target": "Federal Urban Driving Schedule",
+      "relation": "references"
+    },
+    {
+      "source": "Waveform File Format",
+      "target": "Advanced Features Overview",
+      "relation": "references"
+    },
+    {
+      "source": "Waveform File Format",
+      "target": "Maccor Automated Test System",
+      "relation": "references"
+    },
+    {
+      "source": "Waveform File",
+      "target": "C:\\Maccor\\Waveforms",
+      "relation": "stored_in"
+    },
+    {
+      "source": "Waveform File",
+      "target": ".MWF",
+      "relation": "has_extension"
+    },
+    {
+      "source": "Waveform File",
+      "target": "12 Tab-Delimited Columns",
+      "relation": "contains"
+    },
+    {
+      "source": "Column 1 Type",
+      "target": "Charge OR Discharge",
+      "relation": "defines"
+    },
+    {
+      "source": "Column 2 Mode",
+      "target": "Current OR Power OR Voltage",
+      "relation": "defines"
+    },
+    {
+      "source": "Column 4 Limit",
+      "target": "Column 2 Mode",
+      "relation": "must_differ_from"
+    },
+    {
+      "source": "Column 6 Duration",
+      "target": "50 ms",
+      "relation": "minimum"
+    },
+    {
+      "source": "Column 12 Range",
+      "target": "Current Range for Multi-Range Channels",
+      "relation": "selects"
+    },
+    {
+      "source": "FastWave Step",
+      "target": "Waveform File",
+      "relation": "reads"
+    },
+    {
+      "source": "Waveform Step",
+      "target": "Step Start and Step End",
+      "relation": "generates_data_at"
+    },
+    {
+      "source": "Column 10 Report",
+      "target": "Data Points During Step",
+      "relation": "generates_additional"
+    },
+    {
+      "source": "Waveform Format Conversion",
+      "target": "ConvertWF.exe",
+      "relation": "references"
+    },
+    {
+      "source": "Waveform Format Conversion",
+      "target": "Waveform File Format|MWF format",
+      "relation": "references"
+    },
+    {
+      "source": "Waveform Format Conversion",
+      "target": "Build Test",
+      "relation": "references"
+    },
+    {
+      "source": "Waveform Format Conversion",
+      "target": "FastWave",
+      "relation": "references"
+    },
+    {
+      "source": "Waveform Format Conversion",
+      "target": "Test Channel",
+      "relation": "references"
+    },
+    {
+      "source": "Waveform Format Conversion",
+      "target": "Waveforms",
+      "relation": "references"
+    },
+    {
+      "source": "Waveform Format Conversion",
+      "target": "Waveform File Format",
+      "relation": "references"
+    },
+    {
+      "source": "ConvertWF.exe",
+      "target": "MWF File Format",
+      "relation": "converts_to"
+    },
+    {
+      "source": "Input File",
+      "target": "ConvertWF.exe",
+      "relation": "processed_by"
+    },
+    {
+      "source": "ConvertWF.exe",
+      "target": "Waveform File",
+      "relation": "generates"
+    },
+    {
+      "source": "Waveform File",
+      "target": "FastWave Step",
+      "relation": "used_by"
+    },
+    {
+      "source": "FastWave Step",
+      "target": "Test Channel",
+      "relation": "executes_on"
+    },
+    {
+      "source": "Value Scale",
+      "target": "Input Setpoints",
+      "relation": "multiplies"
+    },
+    {
+      "source": "Input Setpoints",
+      "target": "Scaled Output",
+      "relation": "produces"
+    },
+    {
+      "source": "Raw Waveform Data",
+      "target": "ConvertWF.exe",
+      "relation": "input_to"
+    },
+    {
+      "source": "ConvertWF.exe",
+      "target": "Value Scale",
+      "relation": "applies"
+    },
+    {
+      "source": "Value Scale",
+      "target": "Setpoints",
+      "relation": "to"
+    },
+    {
+      "source": "ConvertWF.exe",
+      "target": "Charge Limit",
+      "relation": "inserts"
+    },
+    {
+      "source": "Charge Limit",
+      "target": "Charge Steps",
+      "relation": "into"
+    },
+    {
+      "source": "ConvertWF.exe",
+      "target": "Discharge Limit",
+      "relation": "inserts"
+    },
+    {
+      "source": "Discharge Limit",
+      "target": "Discharge Steps",
+      "relation": "into"
+    },
+    {
+      "source": "ConvertWF.exe",
+      "target": "Charge End",
+      "relation": "inserts"
+    },
+    {
+      "source": "Charge End",
+      "target": "Charge Steps",
+      "relation": "into"
+    },
+    {
+      "source": "ConvertWF.exe",
+      "target": "Discharge End",
+      "relation": "inserts"
+    },
+    {
+      "source": "Discharge End",
+      "target": "Discharge Steps",
+      "relation": "into"
+    },
+    {
+      "source": "ConvertWF.exe",
+      "target": "Compress",
+      "relation": "optionally_applies"
+    },
+    {
+      "source": "Compress",
+      "target": "Identical Consecutive Steps",
+      "relation": "merges"
+    },
+    {
+      "source": "ConvertWF.exe",
+      "target": "MWF File",
+      "relation": "generates"
+    },
+    {
+      "source": "MWF File",
+      "target": "C:\\Maccor\\Waveforms",
+      "relation": "stored_in"
+    },
+    {
+      "source": "Waveforms",
+      "target": "Maccor Automated Test System",
+      "relation": "references"
+    },
+    {
+      "source": "Waveforms",
+      "target": "Test Channel",
+      "relation": "references"
+    },
+    {
+      "source": "Waveforms",
+      "target": "Federal Urban Driving Schedule",
+      "relation": "references"
+    },
+    {
+      "source": "Waveforms",
+      "target": "Series 8500 High Power System",
+      "relation": "references"
+    },
+    {
+      "source": "Waveforms",
+      "target": "Waveforms",
+      "relation": "references"
+    },
+    {
+      "source": "Waveforms",
+      "target": "Subroutines",
+      "relation": "references"
+    },
+    {
+      "source": "Waveforms",
+      "target": "Regimes",
+      "relation": "references"
+    },
+    {
+      "source": "Waveforms",
+      "target": "User DLLs",
+      "relation": "references"
+    },
+    {
+      "source": "Waveforms",
+      "target": "Waveform File Format",
+      "relation": "references"
+    },
+    {
+      "source": "Waveforms",
+      "target": "FastWave Step",
+      "relation": "references"
+    },
+    {
+      "source": "Waveforms",
+      "target": "Advanced Features Overview",
+      "relation": "references"
+    },
+    {
+      "source": "Normal Test Procedure",
+      "target": "FastWave Step",
+      "relation": "reaches"
+    },
+    {
+      "source": "FastWave Step",
+      "target": "Mode Change to Stream",
+      "relation": "suspends_briefly"
+    },
+    {
+      "source": "Stream Mode",
+      "target": "Waveform Execution",
+      "relation": "starts"
+    },
+    {
+      "source": "Waveform Steps",
+      "target": "Test Channel",
+      "relation": "continuously_streamed_to"
+    },
+    {
+      "source": "Waveform Complete OR Termination Condition",
+      "target": "Mode Revert",
+      "relation": "suspends_briefly"
+    },
+    {
+      "source": "Mode Revert",
+      "target": "Next Test Procedure Step",
+      "relation": "resumes"
+    },
+    {
+      "source": "Waveforms Feature",
+      "target": "Lab Systems",
+      "relation": "requires"
+    },
+    {
+      "source": "Waveforms Feature",
+      "target": "Tick Time",
+      "relation": "requires"
+    },
+    {
+      "source": "Waveforms Feature",
+      "target": "Series 8500 High Power System",
+      "relation": "compatible_with"
+    },
+    {
+      "source": "Waveform Step",
+      "target": "50 ms",
+      "relation": "minimum_duration"
+    },
+    {
+      "source": "Test System",
+      "target": "200 per second",
+      "relation": "max_data_points"
+    },
+    {
+      "source": "Waveforms",
+      "target": "Regimes",
+      "relation": "alternative_to"
+    },
+    {
+      "source": "Vötsch Environmental Chamber Integration",
+      "target": "Maccor System.ini Configuration|System.ini",
+      "relation": "references"
+    },
+    {
+      "source": "Vötsch Environmental Chamber Integration",
+      "target": "Maccor System.ini Configuration",
+      "relation": "references"
+    }
+  ]
+}

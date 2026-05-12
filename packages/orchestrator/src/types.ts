@@ -1,5 +1,6 @@
 import type { ChatMessage, GenerationConfig } from "@agentix/inference";
 import type { AgentSkill } from "@agentix/a2a";
+import type { ToolRegistry } from "./tools/ToolRegistry.ts";
 
 // Re-export so consumers of @agentix/orchestrator don't need a separate import
 export type { AgentSkill };
@@ -15,14 +16,19 @@ export type AgentIntent =
   | "GITHUB_ANALYSIS"
   | "BATTERY_CELL_PROCEDURE"
   | "PYBAMM_SIMULATION"
-  | "MACCOR_SCRIPT";
+  | "CELL_MODULE_INVENTORY"
+  | "MACCOR_SCRIPT"
+  | "SKILL_MANAGEMENT";
 
 // ─── Routing ──────────────────────────────────────────────────────────────────
 
 export interface RouteDecision {
-  intent: AgentIntent;
-  confidence: number;
-  delegateTo: string;
+  tasks: Array<{
+    intent: AgentIntent;
+    confidence: number;
+    delegateTo: string;
+    goal?: string;
+  }>;
 }
 
 // ─── Agent Contract ───────────────────────────────────────────────────────────
@@ -41,6 +47,8 @@ export interface AgentRequest {
   intent: AgentIntent;
   config: GenerationConfig;
   signal?: AbortSignal;
+  /** Optional tool registry — agents that support function-calling use this */
+  tools?: ToolRegistry;
 }
 
 // ─── Multi-Agent Planning ─────────────────────────────────────────────────────
