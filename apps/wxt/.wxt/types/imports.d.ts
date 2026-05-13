@@ -4,6 +4,7 @@ declare global {
   const ContentScriptContext: typeof import('wxt/utils/content-script-context').ContentScriptContext
   const InvalidMatchPattern: typeof import('wxt/utils/match-patterns').InvalidMatchPattern
   const MatchPattern: typeof import('wxt/utils/match-patterns').MatchPattern
+  const applyInitialTheme: typeof import('D:/Codes/Core-ML/Structured/agentiX/apps/wxt/src/utils/useTheme').applyInitialTheme
   const browser: typeof import('wxt/browser').browser
   const createIframeUi: typeof import('wxt/utils/content-script-ui/iframe').createIframeUi
   const createIntegratedUi: typeof import('wxt/utils/content-script-ui/integrated').createIntegratedUi
@@ -19,6 +20,7 @@ declare global {
   const injectScript: typeof import('wxt/utils/inject-script').injectScript
   const storage: typeof import('wxt/utils/storage').storage
   const useAppConfig: typeof import('wxt/utils/app-config').useAppConfig
+  const useTheme: typeof import('D:/Codes/Core-ML/Structured/agentiX/apps/wxt/src/utils/useTheme').useTheme
 }
 // for type re-export
 declare global {

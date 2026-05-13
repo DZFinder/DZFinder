@@ -31,6 +31,7 @@ const globals = {
   "WxtStorage": true,
   "WxtStorageItem": true,
   "WxtWindowEventMap": true,
+  "applyInitialTheme": true,
   "browser": true,
   "createIframeUi": true,
   "createIntegratedUi": true,
@@ -45,7 +46,8 @@ const globals = {
   "handleInferenceRequest": true,
   "injectScript": true,
   "storage": true,
-  "useAppConfig": true
+  "useAppConfig": true,
+  "useTheme": true
 }
 
 export default {

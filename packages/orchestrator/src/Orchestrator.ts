@@ -158,6 +158,14 @@ export class Orchestrator {
   }
 
   /**
+   * Register an additional agent at runtime.
+   * Useful for adding custom agents after orchestrator construction.
+   */
+  registerAgent(agent: BaseAgent): void {
+    this.agents.set(agent.capability.id, agent);
+  }
+
+  /**
    * Returns the IDs of all registered agents.
    * Useful for introspection or building UI dropdowns.
    */

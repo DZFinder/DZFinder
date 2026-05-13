@@ -18,4 +18,5 @@ declare module '#imports' {
   export { InvalidMatchPattern, MatchPattern } from 'wxt/utils/match-patterns';
   export { fakeBrowser } from 'wxt/testing';
   export { handleInferenceRequest } from '../src/utils/fetch-client';
+  export { useTheme, applyInitialTheme } from '../src/utils/useTheme';
 }

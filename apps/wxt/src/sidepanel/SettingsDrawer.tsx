@@ -1,10 +1,11 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
-import { X, Check, Bold, Eye } from "lucide-react";
+import { X, Check, Bold, Eye, Sun, Moon, Monitor } from "lucide-react";
 import { cn } from "@agentix/ui";
 import type { ModelEntry } from "@agentix/inference";
 import { UsageStats } from "./UsageStats";
+import type { Theme } from "../store/appStore";
 
 const FONT_SIZE_MIN = 75;
 const FONT_SIZE_MAX = 150;
@@ -37,8 +38,15 @@ interface SettingsDrawerProps {
   currentVisionModelId: string;
   fontSize: number;
   fontBold: boolean;
-  onSave: (modelId: string, visionModelId: string, fontSize: number, fontBold: boolean) => void;
+  theme: Theme;
+  onSave: (modelId: string, visionModelId: string, fontSize: number, fontBold: boolean, theme: Theme) => void;
 }
+
+const THEME_OPTIONS: { value: Theme; label: string; icon: typeof Sun }[] = [
+  { value: "light", label: "Light", icon: Sun },
+  { value: "dark", label: "Dark", icon: Moon },
+  { value: "system", label: "System", icon: Monitor },
+];
 
 export function SettingsDrawer({
   open,
@@ -48,12 +56,14 @@ export function SettingsDrawer({
   currentVisionModelId,
   fontSize,
   fontBold,
+  theme,
   onSave,
 }: SettingsDrawerProps) {
   const [draftModelId, setDraftModelId] = useState(currentModelId);
   const [draftVisionModelId, setDraftVisionModelId] = useState(currentVisionModelId);
   const [draftFontSize, setDraftFontSize] = useState(fontSize);
   const [draftBold, setDraftBold] = useState(fontBold);
+  const [draftTheme, setDraftTheme] = useState<Theme>(theme);
 
   useEffect(() => {
     if (open) {
@@ -61,8 +71,9 @@ export function SettingsDrawer({
       setDraftVisionModelId(currentVisionModelId);
       setDraftFontSize(fontSize);
       setDraftBold(fontBold);
+      setDraftTheme(theme);
     }
-  }, [open, currentModelId, currentVisionModelId, fontSize, fontBold]);
+  }, [open, currentModelId, currentVisionModelId, fontSize, fontBold, theme]);
 
   const displayedModels = models.filter(
     (m) => m.task === "llm" || m.task === "reasoning",
@@ -247,9 +258,37 @@ export function SettingsDrawer({
           </button>
         </div>
 
+        {/* Theme selector */}
+        <div className="flex flex-col gap-2">
+          <p className="text-[10px] font-semibold uppercase tracking-widest text-slate-400 dark:text-slate-500">
+            Theme
+          </p>
+          <div className="flex gap-1.5">
+            {THEME_OPTIONS.map((option) => {
+              const Icon = option.icon;
+              const selected = draftTheme === option.value;
+              return (
+                <button
+                  key={option.value}
+                  onClick={() => setDraftTheme(option.value)}
+                  className={cn(
+                    "flex flex-1 items-center justify-center gap-1.5 rounded-xl px-3 py-2 text-sm font-medium transition-all border",
+                    selected
+                      ? "bg-blue-50 border-blue-200 text-blue-700 dark:bg-blue-950/40 dark:border-blue-800 dark:text-blue-300"
+                      : "bg-slate-50/80 border-slate-200/50 text-slate-600 hover:bg-slate-100 hover:border-slate-300 dark:bg-slate-800/50 dark:border-slate-700 dark:text-slate-300 dark:hover:bg-slate-800",
+                  )}
+                >
+                  <Icon className="h-4 w-4" />
+                  <span>{option.label}</span>
+                </button>
+              );
+            })}
+          </div>
+        </div>
+
         {/* Save button */}
         <button
-          onClick={() => onSave(draftModelId, draftVisionModelId, draftFontSize, draftBold)}
+          onClick={() => onSave(draftModelId, draftVisionModelId, draftFontSize, draftBold, draftTheme)}
           className="w-full rounded-xl bg-blue-600 py-2 text-sm font-semibold text-white shadow-sm hover:bg-blue-700 active:scale-[0.98] transition-all"
         >
           Save &amp; Apply

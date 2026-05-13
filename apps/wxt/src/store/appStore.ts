@@ -11,6 +11,9 @@ export type AppStatus = "idle" | "loading-model" | "generating" | "error";
 /** Font scale as a percentage, e.g. 100 = default, 120 = 20% larger. */
 export type FontSize = number;
 
+/** Theme preference: light, dark, or follow system setting. */
+export type Theme = "light" | "dark" | "system";
+
 export const SETTINGS_STORAGE_KEY = "agentix-user-prefs";
 
 export interface AppNotification {
@@ -52,6 +55,7 @@ export interface AppState {
   cachedKeys: Set<string>;
   fontSize: FontSize;
   fontBold: boolean;
+  theme: Theme;
   setStatus: (status: AppStatus, error?: string) => void;
   setLoadProgress: (progress: number) => void;
   setModelConfig: (config: Partial<ModelConfig>) => void;
@@ -72,6 +76,7 @@ export interface AppState {
   initCachedKeys: (keys: string[]) => void;
   setFontSize: (size: FontSize) => void;
   setFontBold: (bold: boolean) => void;
+  setTheme: (theme: Theme) => void;
   pageContextEnabled: boolean;
   pickElementActive: boolean;
   setPageContextEnabled: (enabled: boolean) => void;
@@ -100,6 +105,7 @@ export const useAppStore = create<AppState>()(
     cachedKeys: new Set<string>(),
     fontSize: 100,
     fontBold: false,
+    theme: "system",
     pageContextEnabled: false,
     pickElementActive: false,
     notifications: [],
@@ -211,6 +217,7 @@ export const useAppStore = create<AppState>()(
 
     setFontSize: (size) => set({ fontSize: size }),
     setFontBold: (bold) => set({ fontBold: bold }),
+    setTheme: (theme) => set({ theme }),
 
     initCachedKeys: (keys) =>
       set((s) => ({

@@ -6,7 +6,8 @@ import { ChatMessages, ModelSelector, FileDropzone, cn } from "@agentix/ui";
 import type { ChatBubbleMessage } from "@agentix/ui";
 import type { SWMessage, UIMessage, ProviderMetrics, ModelConfig } from "@agentix/inference";
 import { flushSync } from "react-dom";
-import { useAppStore, SETTINGS_STORAGE_KEY } from "../store/appStore";
+import { useAppStore, SETTINGS_STORAGE_KEY, type Theme } from "../store/appStore";
+import { useTheme } from "../utils/useTheme";
 import { streamCompletion, streamAgentCompletion } from "../genai/streamCompletion";
 import type { ModelDownloadRecord } from "../store/appStore";
 import { recordUsage } from "../store/usageStore";
@@ -128,6 +129,7 @@ export function SidePanel() {
     cachedKeys,
     fontSize,
     fontBold,
+    theme,
     pageContextEnabled,
     pickElementActive,
     setStatus,
@@ -146,6 +148,7 @@ export function SidePanel() {
     initCachedKeys,
     setFontSize,
     setFontBold,
+    setTheme,
     setPageContextEnabled,
     setPickElementActive,
     notifications,
@@ -154,6 +157,9 @@ export function SidePanel() {
     clearNotifications,
     setMessages,
   } = useAppStore();
+
+  // Apply theme to document element
+  useTheme();
 
   const [input, setInput] = useState("");
   const [attachedFiles, setAttachedFiles] = useState<File[]>([]);
@@ -429,9 +435,10 @@ export function SidePanel() {
     chrome.storage.sync
       .get(SETTINGS_STORAGE_KEY)
       .then((result) => {
-        const prefs = result[SETTINGS_STORAGE_KEY] as { modelId?: string; visionModelId?: string; fontSize?: number; fontBold?: boolean } | undefined;
+        const prefs = result[SETTINGS_STORAGE_KEY] as { modelId?: string; visionModelId?: string; fontSize?: number; fontBold?: boolean; theme?: Theme } | undefined;
         if (typeof prefs?.fontSize === "number") setFontSize(prefs.fontSize);
         if (typeof prefs?.fontBold === "boolean") setFontBold(prefs.fontBold);
+        if (prefs?.theme) setTheme(prefs.theme);
         if (prefs?.visionModelId) {
           setVisionModel(prefs.visionModelId);
           setVisionModelId(prefs.visionModelId);
@@ -447,13 +454,14 @@ export function SidePanel() {
   // ── Save & apply settings ───────────────────────────────────────────────────
 
   const handleSaveSettings = useCallback(
-    async (newModelId: string, newVisionModelId: string, newFontSize: number, newFontBold: boolean) => {
+    async (newModelId: string, newVisionModelId: string, newFontSize: number, newFontBold: boolean, newTheme: Theme) => {
       setFontSize(newFontSize);
       setFontBold(newFontBold);
+      setTheme(newTheme);
       setVisionModel(newVisionModelId);
       setVisionModelId(newVisionModelId);
       await chrome.storage.sync.set({
-        [SETTINGS_STORAGE_KEY]: { modelId: newModelId, visionModelId: newVisionModelId, fontSize: newFontSize, fontBold: newFontBold },
+        [SETTINGS_STORAGE_KEY]: { modelId: newModelId, visionModelId: newVisionModelId, fontSize: newFontSize, fontBold: newFontBold, theme: newTheme },
       });
       if (newModelId !== useAppStore.getState().modelConfig.modelId) {
         await loadModel(newModelId, "cloud");
@@ -461,7 +469,7 @@ export function SidePanel() {
       setSettingsOpen(false);
     },
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [setFontSize, setFontBold, setSettingsOpen],
+    [setFontSize, setFontBold, setTheme, setSettingsOpen],
   );
 
   // ── Direct streaming (bypasses background IPC entirely) ──────────────────────
@@ -954,6 +962,7 @@ export function SidePanel() {
         currentVisionModelId={visionModelId}
         fontSize={fontSize}
         fontBold={fontBold}
+        theme={theme}
         onSave={handleSaveSettings}
       />
 
