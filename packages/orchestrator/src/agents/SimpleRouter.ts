@@ -1,5 +1,12 @@
-import type { ChatMessage } from "@agentix/inference";
+import type { ChatMessage, ChatMessageContentPart } from "@agentix/inference";
 import type { AgentCapability } from "../types.ts";
+
+/** Extract text from ChatMessage content (handles both string and array formats) */
+function getTextContent(content: string | ChatMessageContentPart[] | undefined): string {
+  if (!content) return "";
+  if (typeof content === "string") return content;
+  return content.filter(p => p.type === "text").map(p => p.text ?? "").join("\n");
+}
 
 /**
  * Rule-based router — zero LLM calls.
@@ -21,7 +28,7 @@ export class SimpleRouter {
     const registeredIds = new Set(available.map((a) => a.id));
 
     const lastUser = [...messages].reverse().find((m) => m.role === "user");
-    const text = (lastUser?.content ?? "").toLowerCase();
+    const text = getTextContent(lastUser?.content).toLowerCase();
 
     const pick = (id: string) => (registeredIds.has(id) ? id : "general-agent");
 
@@ -55,14 +62,14 @@ export class SimpleRouter {
 
     // ── Battery / electrochemistry ────────────────────────────────────────
     if (
-      /\b(battery|pybamm|maccor|electrochemistry|electrolyte|anode|cathode|soc|soh|bms|cycling|capacity\s*fade|voltage\s*profile|spme|dfn|lithium)\b/.test(text)
+      /\b(battery|maccor|electrochemistry|electrolyte|anode|cathode|soc|soh|bms|cycling|capacity\s*fade|voltage\s*profile|lithium)\b/.test(text)
     ) {
       return pick("battery-agent");
     }
 
-    // ── PyBaMM simulation ─────────────────────────────────────────────────
-    if (/\b(simulate|simulation|pybamm|spme|dfn|spm)\b/.test(text)) {
-      return pick("pybamm-agent");
+    // ── ECM simulation ─────────────────────────────────────────────────────
+    if (/\b(simulate|simulation|ecm|equivalent\s*circuit)\b/.test(text)) {
+      return pick("ecm-simulation-agent");
     }
 
     // ── Hardware / Cell & Module Inventory ────────────────────────────────

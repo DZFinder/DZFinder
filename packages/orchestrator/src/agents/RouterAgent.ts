@@ -1,5 +1,12 @@
-import type { InferenceProvider, ChatMessage, GenerationConfig } from "@agentix/inference";
+import type { InferenceProvider, ChatMessage, GenerationConfig, ChatMessageContentPart } from "@agentix/inference";
 import type { AgentIntent, RouteDecision } from "../types";
+
+/** Extract text from ChatMessage content (handles both string and array formats) */
+function getTextContent(content: string | ChatMessageContentPart[] | undefined): string {
+  if (!content) return "";
+  if (typeof content === "string") return content;
+  return content.filter(p => p.type === "text").map(p => p.text ?? "").join("\n");
+}
 
 const ROUTER_SYSTEM_PROMPT = `You are an intent classifier for an AI assistant. Analyze the user's latest message (and recent conversation context if provided) and classify it into exactly one of these intents:
 
@@ -10,7 +17,7 @@ const ROUTER_SYSTEM_PROMPT = `You are an intent classifier for an AI assistant. 
 - SUMMARIZATION: Summarizing text, articles, documents, or conversations
 - GITHUB_ANALYSIS: Analyzing GitHub repositories, code structure, or pull requests
 - BATTERY_CELL_PROCEDURE: Converting, standardizing, or analyzing battery test procedures, charge/discharge cycles, rest periods, CCCV steps, or any battery testing protocol
-- PYBAMM_SIMULATION: Simulating a battery test profile or procedure, generating a battery simulation, running a PyBaMM simulation, visualising simulation results, translating a test procedure into PyBaMM experiment steps, or any request that involves simulating battery behaviour. IMPORTANT: if the user says "run the simulation", "simulate this", "simulate it", "run it", "simulate this test/procedure" — even as a short follow-up — always classify as PYBAMM_SIMULATION.
+- ECM_SIMULATION: Simulating a battery test profile or procedure using Equivalent Circuit Model (ECM), generating a battery simulation, visualizing simulation results, or any request that involves simulating battery behaviour. IMPORTANT: if the user says "run the simulation", "simulate this", "simulate it", "run it", "simulate this test/procedure" — even as a short follow-up — always classify as ECM_SIMULATION.
 - CELL_MODULE_INVENTORY: Questions about hardware, test objects, cell or module specifications. Examples: "what is the nominal capacity of CELLT505?", "who supplies component 1234?", "project details for module X", "search inventory for Y". If the user asks for properties (like size, weight, cell spec, location, nominal capacity) of any specific alphanumeric identifier, route to this!
 - MACCOR_SCRIPT: Generating a Maccor cycler script or procedure file (.000 XML or tabular CSV) from a battery test procedure, configuring Maccor step types, end conditions, safety limits, or reporting
 - SKILL_MANAGEMENT: Creating, editing, updating, removing, or patching an AI agent skill, workflow, or procedural instruction stored in the workspace knowledge base.
@@ -36,7 +43,7 @@ Agent IDs:
 - SUMMARIZATION → "summary-agent"
 - GITHUB_ANALYSIS → "github-agent"
 - BATTERY_CELL_PROCEDURE → "battery-agent"
-- PYBAMM_SIMULATION → "pybamm-agent"
+- ECM_SIMULATION → "ecm-simulation-agent"
 - CELL_MODULE_INVENTORY → "cell-module-inventory-agent"
 - MACCOR_SCRIPT → "maccor-agent"
 - SKILL_MANAGEMENT → "skill-manager-agent"`;
@@ -45,13 +52,24 @@ const INTENT_TO_AGENT: Record<AgentIntent, string> = {
   GENERAL_CHAT: "general-agent",
   CODE_GENERATION: "code-agent",
   CODE_EXECUTION: "code-agent",
+  CODE_REVIEW: "code-agent",
+  TEST_GENERATION: "code-agent",
+  SECURITY_AUDIT: "code-agent",
   DOCUMENT_ANALYSIS: "document-agent",
   SUMMARIZATION: "summary-agent",
   GITHUB_ANALYSIS: "github-agent",
   BATTERY_CELL_PROCEDURE: "battery-agent",
-  PYBAMM_SIMULATION: "pybamm-agent",
   CELL_MODULE_INVENTORY: "cell-module-inventory-agent",
   MACCOR_SCRIPT: "maccor-agent",
+  ECM_SIMULATION: "ecm-simulation-agent",
+  SPREADSHEET: "code-agent",
+  BROWSER_AUTOMATION: "browser-agent",
+  CYBERSECURITY_ANALYSIS: "cybersecurity-agent",
+  INCIDENT_RESPONSE: "cybersecurity-agent",
+  THREAT_HUNTING: "cybersecurity-agent",
+  DIGITAL_FORENSICS: "cybersecurity-agent",
+  PENETRATION_TESTING: "cybersecurity-agent",
+  MALWARE_ANALYSIS: "cybersecurity-agent",
   SKILL_MANAGEMENT: "skill-manager-agent",
 };
 
@@ -68,9 +86,9 @@ const FALLBACK_DECISION: RouteDecision = {
 
 const KEYWORD_RULES: Array<{ pattern: RegExp; decision: RouteDecision }> = [
   {
-    // Simulation trigger — short imperative phrases about running a simulation
-    pattern: /\b(run|execute|start|do|perform)\s+(the\s+)?(pybamm\s+)?sim(ulation)?s?\b|\bsimulate\s+(this|it|the\s+test|the\s+(procedure|protocol)|battery)\b|\brun\s+(it|this)\b/i,
-    decision: { tasks: [{ intent: "PYBAMM_SIMULATION", confidence: 0.95, delegateTo: "pybamm-agent", goal: "Run a PyBaMM simulation" }] },
+    // ECM Simulation trigger — short imperative phrases about running a simulation
+    pattern: /\b(run|execute|start|do|perform)\s+(the\s+)?(ecm\s+)?sim(ulation)?s?\b|\bsimulate\s+(this|it|the\s+test|the\s+(procedure|protocol)|battery)\b|\brun\s+(it|this)\b/i,
+    decision: { tasks: [{ intent: "ECM_SIMULATION", confidence: 0.95, delegateTo: "ecm-simulation-agent", goal: "Run ECM battery simulation" }] },
   },
   {
     // Maccor script generation
@@ -96,8 +114,9 @@ export class RouterAgent {
     if (!lastUserMessage) return FALLBACK_DECISION;
 
     // ── Keyword pre-filter: bypass LLM for unambiguous intents ─────────────
+    const textContent = getTextContent(lastUserMessage.content);
     for (const { pattern, decision } of KEYWORD_RULES) {
-      if (pattern.test(lastUserMessage.content)) {
+      if (pattern.test(textContent)) {
         return decision;
       }
     }

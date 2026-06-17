@@ -17,6 +17,10 @@ declare module '#imports' {
   export { injectScript, ScriptPublicPath, InjectScriptOptions } from 'wxt/utils/inject-script';
   export { InvalidMatchPattern, MatchPattern } from 'wxt/utils/match-patterns';
   export { fakeBrowser } from 'wxt/testing';
+  export { useAudioRecorder, AudioChunk, UseAudioRecorderOptions, UseAudioRecorderReturn } from '../src/hooks/useAudioRecorder';
+  export { useMeetingTranscription, MeetingSummary, UseMeetingTranscriptionOptions, UseMeetingTranscriptionReturn } from '../src/hooks/useMeetingTranscription';
+  export { apiFetch, apiStream } from '../src/utils/api-client';
+  export { getApiBaseUrl, API_BASE_URL, checkBackendHealth, checkSandboxStatus, BackendHealthResult, SandboxStatusResult } from '../src/utils/backendHealth';
   export { handleInferenceRequest } from '../src/utils/fetch-client';
   export { useTheme, applyInitialTheme } from '../src/utils/useTheme';
 }

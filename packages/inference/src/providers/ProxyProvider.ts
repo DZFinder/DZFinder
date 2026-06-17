@@ -99,7 +99,12 @@ export class ProxyProvider implements InferenceProvider {
     this.outputTokens = 0;
 
     const messages: OpenAIMessage[] = request.messages.map((m) => {
-      const base: OpenAIMessage = { role: m.role, content: m.content };
+      // Handle both string and array content
+      const textContent = typeof m.content === "string" 
+        ? m.content 
+        : m.content.filter(p => p.type === "text").map(p => p.text ?? "").join("\n");
+      
+      const base: OpenAIMessage = { role: m.role, content: typeof m.content === "string" ? m.content : m.content };
       if (m.name) base.name = m.name;
       if (m.tool_calls) base.tool_calls = m.tool_calls;
       if (m.tool_call_id) base.tool_call_id = m.tool_call_id;
@@ -107,7 +112,7 @@ export class ProxyProvider implements InferenceProvider {
       if (m.image) {
         base.content = [
           { type: "image_url", image_url: { url: m.image } },
-          { type: "text", text: m.content },
+          { type: "text", text: textContent },
         ];
       }
       return base;

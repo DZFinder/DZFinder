@@ -1,0 +1,126 @@
+auth:
+  enabled: false
+  jwtSecret: ${AUTH_SECRET}
+  apiKeys: []
+
+csrf:
+  enabled: false
+
+cors:
+  origins:
+    - "http://localhost:3000"
+    - "http://localhost:3001"
+  credentials: true
+  maxAge: 86400
+
+server:
+  port: 3001
+  bodyLimit: "10mb"
+
+sandbox:
+  provider: opensandbox
+  bashEnabled: false
+  opensandbox:
+    serverUrl: http://opensandbox-server:8080
+    apiKey: ${OPENSANDBOX_API_KEY:-}
+    image: opensandbox/code-interpreter:v1.1.0
+
+identity:
+  enabled: true
+  sponsorEmail: ${AGENT_SPONSOR_EMAIL:-system@agentix.local}
+  credentialTtlSeconds: 900
+  maxDelegationDepth: 10
+
+audit:
+  enabled: true
+  backends:
+    - type: jsonl
+      path: ./data/audit/audit.jsonl
+    - type: memory
+      maxEntries: 10000
+  merkleTree: true
+  eventProcessor:
+    maxQueueSize: 1024
+    scheduleDelayMs: 2000
+    maxBatchSize: 100
+
+governance:
+  enabled: true
+  policyPaths:
+    - ./policies/default.yaml
+  defaultStrategy: DENY_OVERRIDES
+  failClosed: true
+  externalBackends: []
+
+trust:
+  enabled: true
+  defaultScore: 500
+  decayRate: 2.0
+  propagationFactor: 0.3
+  propagationDepth: 2
+  regimeThreshold: 0.5
+
+sre:
+  enabled: true
+  slos:
+    - name: orchestration_latency
+      target: 0.99
+      windowMs: 300000
+    - name: quality_gate_pass_rate
+      target: 0.95
+      windowMs: 3600000
+
+mcpGateway:
+  enabled: true
+  blockOnCritical: true
+  blockOnHigh: true
+  driftThreshold: 0.15
+  baselineDir: ./data/mcp-baselines
+
+permissions:
+  allowlist:
+    - "search_knowledge_base"
+    - "memory/store"
+    - "memory/search"
+    - "memory/list"
+    - "workspace_list"
+    - "workspace_read_file"
+    - "workspace_search"
+  denylist:
+    - "execute_bash"
+  defaultLevel: "ask_always"
+
+rateLimit:
+  default:
+    windowMs: 60000
+    maxRequests: 100
+  auth:
+    windowMs: 900000
+    maxRequests: 10
+  sandbox:
+    windowMs: 60000
+    maxRequests: 30
+  runs:
+    windowMs: 60000
+    maxRequests: 30
+
+mcp_servers: []
+
+pipeline:
+  enabled: ${PIPELINE_ENABLED:-false}
+  autoFix:
+    intent: 0
+    rebase: 3
+    review: 0
+    test: 3
+    document: 3
+    lint: 3
+    push: 0
+    pr: 0
+    ci: 3
+  ciTimeoutMs: 14400000
+  commands:
+    test: "pnpm run test"
+    lint: "pnpm run lint"
+    format: "pnpm run format"
+  ignorePatterns: []

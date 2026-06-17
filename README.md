@@ -29,4 +29,33 @@ To prevent random and unstructured organization, the following top-level directo
 - **Rule:** Only data artifacts go here. No code, no agent prompts, and no scripts.
 
 ---
+
+## 3. No Regex-Based Routing or Decision Making
+
+**Regex is banned for intent classification, request routing, and decision logic.**
+
+The orchestrator, agents, and API routes must use LLM-based understanding to decide how to handle a request. The flow progresses through orchestration, skill selection, and tool execution — all driven by the LLM reading the full context of the conversation (system messages, workspace access, page context, user intent).
+
+**Why:**
+- Regex cannot understand context. `"folder"`, `"directory"`, `"workspace"`, `"project"` all mean the same thing — regex treats them differently.
+- Regex cannot adapt. Every new capability requires updating a brittle pattern list.
+- The LLM already understands intent from context. Use it.
+
+**Correct flow:**
+1. User message arrives with full context (workspace folders, page snapshots, attached files) injected as system messages
+2. The LLM-based router reads everything and classifies intent
+3. The orchestrator delegates to the right agent
+4. The agent reads the same context and selects the right tools
+5. The agent executes and returns results
+
+**What was removed:**
+- `isTrivial` regex in `agentRoutes.ts` — replaced with unconditional orchestrator routing
+- Selective system message filtering in agents — agents now receive ALL system messages (workspace access, page context, etc.)
+
+**What this means for contributors:**
+- Never add regex-based intent detection. If you need routing, add it as an agent or improve the LLM-based router.
+- Never filter system messages in agents. The frontend injects context the LLM needs — stripping it breaks workspace access, page interaction, and other features silently.
+- If an agent needs its own system prompt, prepend it. Don't replace user-injected context.
+
+---
 *Following these strict conventions allows our AI infrastructure and general application architecture to remain consistent, easily debuggable, and extensible.*

@@ -2,6 +2,14 @@ import { inferenceRegistry } from "@agentix/inference";
 import type { SWMessage, UIMessage, ModelConfig } from "@agentix/inference";
 import { DEFAULT_MODEL_CONFIG, DEFAULT_GENERATION_CONFIG } from "../genai/default-config";
 
+// Content script → Background messages (not part of SWMessage)
+type ContentScriptMessage =
+  | { type: "ELEMENT_PICKED"; text: string; tagName: string }
+  | { type: "PICK_ELEMENT_DEACTIVATE" }
+  | { type: "PAGE_CONTENT"; title: string; url: string; text: string };
+
+type BackgroundMessage = SWMessage | ContentScriptMessage;
+
 // ─── Helper: send message to side panel ──────────────────────────────────────
 
 /** Persistent port opened by the side panel — used for high-frequency streaming. */
@@ -140,7 +148,7 @@ export default defineBackground(() => {
     }
   });
 
-  chrome.runtime.onMessage.addListener((message: SWMessage & Record<string, unknown>, sender, sendResponse) => {
+  chrome.runtime.onMessage.addListener((message: BackgroundMessage, sender, sendResponse) => {
     // ── Messages FROM content scripts ────────────────────────────────────────
     if (sender.tab) {
       // Only accept content-script messages from real http/https pages.
@@ -154,8 +162,8 @@ export default defineBackground(() => {
       if (message.type === "ELEMENT_PICKED") {
         sendToSidePanel({
           type: "ELEMENT_PICKED",
-          text: message.text as string,
-          tagName: message.tagName as string,
+          text: message.text,
+          tagName: message.tagName,
           url: sender.tab.url ?? "",
         });
       } else if (message.type === "PICK_ELEMENT_DEACTIVATE") {
@@ -167,7 +175,9 @@ export default defineBackground(() => {
     }
 
     // ── Messages FROM side panel / popup ─────────────────────────────────────
-    handleMessage(message, sendResponse);
+    // At this point, content script messages have been handled above, 
+    // so we can safely cast to SWMessage
+    handleMessage(message as SWMessage, sendResponse);
     return true; // Keep port open for async response
   });
 });
@@ -214,8 +224,15 @@ async function handleMessage(
     case "GENERATE": {
       activeRequestId = message.requestId;
       try {
+        // Map ChatMessage to simple format expected by runGeneration
+        const simpleMessages = message.payload.messages.map((m: { role: string; content: string | unknown[] }) => ({
+          role: m.role,
+          content: typeof m.content === "string" 
+            ? m.content 
+            : (m.content as Array<{ type: string; text?: string }>).filter(p => p.type === "text").map(p => p.text ?? "").join("\n"),
+        }));
         const result = await runGeneration(
-          message.payload.messages,
+          simpleMessages,
           message.requestId,
           message.payload.signal,
         );

@@ -34,7 +34,7 @@ export async function renderPdfPagesToImages(pdfBytes: Uint8Array): Promise<stri
       throw new Error(`pdf_to_images.py failed: ${result || stderr}`);
     }
 
-    const count = parseInt(result.split(':')[1], 10);
+    const count = parseInt(result.split(':')[1] ?? '0', 10);
     const pageImages: string[] = [];
 
     for (let i = 1; i <= count; i++) {

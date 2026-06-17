@@ -1,13 +1,26 @@
-// `fetch-client.ts` - New thin client utility for your extension to talk to the backend
-import type { SWMessage, UIMessage, ModelConfig } from "@agentix/inference";
+/**
+ * fetch-client.ts - Thin client utility for extension to talk to backend
+ * 
+ * NOTE: This file is currently UNUSED (dead code). It was an experimental
+ * approach that was superseded by streamCompletion.ts and the Agent API.
+ * Kept for reference but not actively maintained.
+ */
+import type { ModelConfig, UIMessage } from "@agentix/inference";
 
 const BACKEND_URL = "http://localhost:8000";
 
 // --- State ---
 let currentModelConfig: ModelConfig | null = null;
 
+// Custom message types for this experimental client (not standard UIMessage types)
+interface FetchClientMessage {
+  type: string;
+  prompt?: string;
+  config?: Record<string, unknown>;
+}
+
 // --- Helper: Send message to side panel ---
-function sendToSidePanel(data: UIMessage) {
+function sendToSidePanel(data: UIMessage | Record<string, unknown>) {
   try {
     const result = chrome.runtime.sendMessage(data) as Promise<unknown> | undefined;
     result?.catch?.(() => {});
@@ -15,20 +28,20 @@ function sendToSidePanel(data: UIMessage) {
 }
 
 /**
- * Replaces your existing local Transformers.js/Inference logic 
- * by forwarding the request directly to our FastAPI Server.
+ * EXPERIMENTAL: Forward inference request to FastAPI backend.
+ * This function is NOT currently used in the application.
  */
-export async function handleInferenceRequest(message: SWMessage) {
+export async function handleInferenceRequest(message: FetchClientMessage) {
   if (message.type === "generate") {
-    sendToSidePanel({ type: "status", status: "thinking", config: currentModelConfig });
+    sendToSidePanel({ type: "STATUS", status: "thinking", data: { config: currentModelConfig } });
 
     try {
-      // 1. Forward the data to your FastAPI Thin-Client backend
+      // 1. Forward the data to FastAPI backend
       const response = await fetch(`${BACKEND_URL}/api/v1/inference`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          messages: [{ role: "user", content: message.prompt }],
+          messages: [{ role: "user", content: message.prompt ?? "" }],
           modelConfig: currentModelConfig,
           genConfig: message.config || {}
         })
@@ -42,20 +55,19 @@ export async function handleInferenceRequest(message: SWMessage) {
       
       // 2. Transmit the server's reply back to the extension UI
       sendToSidePanel({
-        type: "generate:update",
-        chunk: data.response.content,
+        type: "TOKEN",
+        text: data.response?.content ?? "",
         requestId: "central-api-" + Date.now(),
-        isLast: true
       });
       
     } catch (err: unknown) {
       console.error("Backend generated error:", err);
       sendToSidePanel({
-        type: "generate:error",
+        type: "MODEL_ERROR",
         error: err instanceof Error ? err.message : String(err)
       });
     } finally {
-      sendToSidePanel({ type: "status", status: "idle", config: currentModelConfig });
+      sendToSidePanel({ type: "STATUS", status: "idle", data: { config: currentModelConfig } });
     }
   }
 }

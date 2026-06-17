@@ -1,0 +1,552 @@
+{
+  "user": {
+    "workContext": "Active development work with SYSTEM CRITICAL STATE. 3 intents at critical floor: CODE (15%, 2 critical), DOCUMENT (15%, 2 critical), BROWSER (25-45%, 0-1 critical). RESEARCH showing oscillating recovery pattern (72-82%, 0 critical, 2-3 major). 4-5 critical issues remain across CODE/DOCUMENT.",
+    "personalContext": "",
+    "topOfMind": "RESEARCH RECOVERY UNSTABLE: Score oscillating between 72-82% (both still failing). At 82%: passes score threshold but blocked by 2 major issues (limit: 1). At 72%: below 75 threshold with 3 major issues. Critical issues remain at 0, but major issues fluctuating 2-3. CODE, DOCUMENT remain at 15% floor with 2 critical each. First intent above threshold but cannot pass due to major issue count."
+  },
+  "history": {
+    "recentMonths": "",
+    "earlierContext": "",
+    "longTermBackground": ""
+  },
+  "facts": [
+    {
+      "content": "intent=CODE passed=true score=92 critical=0 major=0 minor=2",
+      "source": "quality_gate",
+      "timestamp": 1780858059498,
+      "accessCount": 13,
+      "hash": "h-37ead74d"
+    },
+    {
+      "content": "Quality gates operational: CODE (92%, passed, 2 minor) and RESEARCH (82%, passed, 5 minor) - no critical/major issues across intents",
+      "source": "auto-dream",
+      "timestamp": 1780858145652,
+      "accessCount": 11,
+      "hash": "qg_code92_research82_consolidated"
+    },
+    {
+      "content": "intent=RESEARCH passed=true score=82 critical=0 major=0 minor=5",
+      "source": "quality_gate",
+      "timestamp": 1780858109075,
+      "accessCount": 11,
+      "hash": "h-1af68e03"
+    },
+    {
+      "content": "[quality_gate] intent=RESEARCH passed=false score=25 critical=2 major=1-2 minor=1 - REGRESSION from previous passing state (was 82%). Below minimum threshold of 75, critical issues blocking.",
+      "source": "auto-dream",
+      "timestamp": 1780858230747,
+      "accessCount": 10,
+      "hash": "research_gate_failure_25_critical2"
+    },
+    {
+      "content": "intent=RESEARCH passed=false score=25 critical=2 major=2 minor=1 recommendations=Score 25 is below minimum 75; 2 critical issues (limit: 0); 2 major issues (limit: 1)",
+      "source": "quality_gate",
+      "timestamp": 1780858188787,
+      "accessCount": 10,
+      "hash": "h-460de7c1"
+    },
+    {
+      "content": "intent=RESEARCH passed=false score=25 critical=2 major=1 minor=1 recommendations=Score 25 is below minimum 75; 2 critical issues (limit: 0)",
+      "source": "quality_gate",
+      "timestamp": 1780858179523,
+      "accessCount": 10,
+      "hash": "h-6be523e3"
+    },
+    {
+      "content": "intent=CODE passed=true score=92 critical=0 major=0 minor=1",
+      "source": "quality_gate",
+      "timestamp": 1780859426248,
+      "accessCount": 0,
+      "hash": "h-37ead74c"
+    },
+    {
+      "content": "[quality_gate] intent=CODE passed=true score=92 critical=0 major=0 minor=1 - stable, minor improvement from 2 to 1 minor issues",
+      "source": "auto-dream",
+      "timestamp": 1780859461070,
+      "accessCount": 0,
+      "hash": "code_gate_92_minor1_stable"
+    },
+    {
+      "content": "[quality_gate] intent=RESEARCH passed=false score=25 critical=2 major=2 minor=1 - CRITICAL REGRESSION from 82% passing state. Blocking issues: score below 75 threshold, 2 critical issues (limit: 0), 2 major issues (limit: 1)",
+      "source": "auto-dream",
+      "timestamp": 1780859461070,
+      "accessCount": 0,
+      "hash": "research_gate_25_critical_consolidated"
+    },
+    {
+      "content": "intent=CODE passed=false score=15 critical=2 major=1 minor=1 recommendations=Score 15 is below minimum 75; 2 critical issues (limit: 0)",
+      "source": "quality_gate",
+      "timestamp": 1780861033296,
+      "accessCount": 0,
+      "hash": "h-75900eb1"
+    },
+    {
+      "content": "intent=CODE passed=false score=12 critical=2 major=2 minor=0 recommendations=Score 12 is below minimum 75; 2 critical issues (limit: 0); 2 major issues (limit: 1)",
+      "source": "quality_gate",
+      "timestamp": 1780861042474,
+      "accessCount": 0,
+      "hash": "h-1b05dbce"
+    },
+    {
+      "content": "[quality_gate] intent=CODE passed=false score=12-15 critical=2 major=1-2 minor=0-1 - CRITICAL REGRESSION from stable 92% passing state. Now below minimum 75 threshold with 2 critical issues blocking.",
+      "source": "auto-dream",
+      "timestamp": 1780861089572,
+      "accessCount": 0,
+      "hash": "code-critical-regression-12-15"
+    },
+    {
+      "content": "[auto-dream] SYSTEM ALERT: Both CODE and RESEARCH intents now in critical failure state. CODE regressed 92%→12-15%, RESEARCH stable at 25%. Total 4 critical issues across intents blocking all workflows.",
+      "source": "auto-dream",
+      "timestamp": 1780861089572,
+      "accessCount": 0,
+      "hash": "dual-intent-critical-failure"
+    },
+    {
+      "content": "intent=CODE passed=false score=15 critical=2 major=2 minor=0 recommendations=Score 15 is below minimum 75; 2 critical issues (limit: 0); 2 major issues (limit: 1)",
+      "source": "quality_gate",
+      "timestamp": 1780861095523,
+      "accessCount": 0,
+      "hash": "h-13a4b694"
+    },
+    {
+      "content": "[quality_gate] intent=CODE passed=false score=15 critical=2 major=2 minor=0 - Confirmed stable at critical failure state (no change from previous reading)",
+      "source": "auto-dream",
+      "timestamp": 1780861129356,
+      "accessCount": 0,
+      "hash": "code_gate_15_stable_confirmed"
+    },
+    {
+      "content": "intent=CODE passed=false score=35 critical=2 major=2 minor=1 recommendations=Score 35 is below minimum 75; 2 critical issues (limit: 0); 2 major issues (limit: 1)",
+      "source": "quality_gate",
+      "timestamp": 1780861129631,
+      "accessCount": 0,
+      "hash": "h-1d9964b1"
+    },
+    {
+      "content": "intent=CODE passed=false score=25 critical=2 major=2 minor=1 recommendations=Score 25 is below minimum 75; 2 critical issues (limit: 0); 2 major issues (limit: 1)",
+      "source": "quality_gate",
+      "timestamp": 1780861145442,
+      "accessCount": 0,
+      "hash": "h-26ad8eaf"
+    },
+    {
+      "content": "[quality_gate] intent=CODE passed=false score=25-35 critical=2 major=2 minor=1 - Score fluctuating in critical failure range, slight improvement from 12-15 baseline but still well below 75 threshold. 2 critical and 2 major issues persist.",
+      "source": "auto-dream",
+      "timestamp": 1780861183368,
+      "accessCount": 0,
+      "hash": "code_gate_25_35_fluctuation"
+    },
+    {
+      "content": "intent=CODE passed=true score=82 critical=0 major=0 minor=4",
+      "source": "quality_gate",
+      "timestamp": 1780861191043,
+      "accessCount": 0,
+      "hash": "h-0e9af2ce"
+    },
+    {
+      "content": "[quality_gate] intent=CODE RECOVERY: passed=true score=82 critical=0 major=0 minor=4 - Full recovery from critical failure state (12-35%) back to passing threshold. All critical and major issues resolved.",
+      "source": "auto-dream",
+      "timestamp": 1780861240923,
+      "accessCount": 0,
+      "hash": "code_recovery_82_pass_4minor"
+    },
+    {
+      "content": "[auto-dream] CODE intent recovery timeline: 92% (stable) → 12-15% (critical regression) → 25-35% (slight improvement) → 82% (recovered/passing). Critical issues resolved from 2→0, major issues 2→0.",
+      "source": "auto-dream",
+      "timestamp": 1780861240923,
+      "accessCount": 0,
+      "hash": "code_recovery_timeline_summary"
+    },
+    {
+      "content": "intent=BROWSER passed=false score=45 critical=0 major=2 minor=1 recommendations=Score 45 is below minimum 75; 2 major issues (limit: 1)",
+      "source": "quality_gate",
+      "timestamp": 1780865801514,
+      "accessCount": 0,
+      "hash": "h-3dc4cf1e"
+    },
+    {
+      "content": "intent=BROWSER passed=false score=25 critical=1 major=2 minor=1 recommendations=Score 25 is below minimum 75; 1 critical issues (limit: 0); 2 major issues (limit: 1)",
+      "source": "quality_gate",
+      "timestamp": 1780865817759,
+      "accessCount": 0,
+      "hash": "h-236e53d4"
+    },
+    {
+      "content": "[quality_gate] intent=BROWSER passed=false score=25-45 critical=0-1 major=2 minor=1 - NEW CRITICAL FAILURE detected. Score fluctuating below 75 threshold, 2 major issues persist (limit: 1), intermittent critical issue appearing.",
+      "source": "auto-dream",
+      "timestamp": 1780865862663,
+      "accessCount": 0,
+      "hash": "browser_critical_failure_25_45"
+    },
+    {
+      "content": "[auto-dream] SYSTEM STATUS: CODE recovered (82%, passing), BROWSER critical failure (25-45%, 0-1 critical, 2 major), RESEARCH status unverified (last known: 25% critical failure). 2 of 3 monitored intents potentially in failure state.",
+      "source": "auto-dream",
+      "timestamp": 1780865862663,
+      "accessCount": 0,
+      "hash": "system_status_code_browser_research"
+    },
+    {
+      "content": "intent=CODE passed=false score=35 critical=1 major=2 minor=1 recommendations=Score 35 is below minimum 75; 1 critical issues (limit: 0); 2 major issues (limit: 1)",
+      "source": "quality_gate",
+      "timestamp": 1781015734857,
+      "accessCount": 0,
+      "hash": "h-1a7b422f"
+    },
+    {
+      "content": "[quality_gate] intent=CODE passed=false score=35 critical=1 major=2 minor=1 - RE-REGRESSION from recovered state (82%) back to critical failure. Recovery was short-lived. Now below 75 threshold with 1 critical and 2 major issues blocking.",
+      "source": "auto-dream",
+      "timestamp": 1781015771272,
+      "accessCount": 0,
+      "hash": "code-reregression-35-v2"
+    },
+    {
+      "content": "[auto-dream] CODE intent instability pattern: 92% (stable) → 12-15% (critical) → 82% (recovered) → 35% (re-failed). System showing oscillating behavior, recovery not sustained.",
+      "source": "auto-dream",
+      "timestamp": 1781015771272,
+      "accessCount": 0,
+      "hash": "code-oscillation-pattern"
+    },
+    {
+      "content": "intent=DOCUMENT passed=false score=20 critical=2 major=2 minor=1 recommendations=Score 20 is below minimum 75; 2 critical issues (limit: 0); 2 major issues (limit: 1)",
+      "source": "quality_gate",
+      "timestamp": 1781015818757,
+      "accessCount": 0,
+      "hash": "h-441c8075"
+    },
+    {
+      "content": "intent=DOCUMENT passed=false score=20 critical=2 major=2 minor=0 recommendations=Score 20 is below minimum 75; 2 critical issues (limit: 0); 2 major issues (limit: 1)",
+      "source": "quality_gate",
+      "timestamp": 1781015829451,
+      "accessCount": 0,
+      "hash": "h-787d104a"
+    },
+    {
+      "content": "[quality_gate] intent=DOCUMENT passed=false score=20 critical=2 major=2 minor=0-1 - NEW CRITICAL FAILURE. Score stable at 20%, well below 75 threshold. 2 critical issues (limit: 0) and 2 major issues (limit: 1) blocking.",
+      "source": "auto-dream",
+      "timestamp": 1781015867167,
+      "accessCount": 0,
+      "hash": "document-critical-20-2c2m"
+    },
+    {
+      "content": "[auto-dream] SYSTEM STATUS UPDATE: 4 intents monitored - CODE (35%, failed), BROWSER (25-45%, failed), DOCUMENT (20%, failed), RESEARCH (25%, unverified/likely failed). Widespread system degradation with 5+ critical issues across intents.",
+      "source": "auto-dream",
+      "timestamp": 1781015867167,
+      "accessCount": 0,
+      "hash": "system-status-4intent-critical"
+    },
+    {
+      "content": "intent=DOCUMENT passed=false score=42 critical=1 major=2 minor=3 recommendations=Score 42 is below minimum 75; 1 critical issues (limit: 0); 2 major issues (limit: 1)",
+      "source": "quality_gate",
+      "timestamp": 1781017578665,
+      "accessCount": 0,
+      "hash": "h-785554f5"
+    },
+    {
+      "content": "intent=DOCUMENT passed=false score=62 critical=1 major=2 minor=2 recommendations=Score 62 is below minimum 75; 1 critical issues (limit: 0); 2 major issues (limit: 1)",
+      "source": "quality_gate",
+      "timestamp": 1781017615994,
+      "accessCount": 0,
+      "hash": "h-321be7ce"
+    },
+    {
+      "content": "[auto-dream] [quality_gate] intent=DOCUMENT passed=false score=20-42 critical=1-2 major=2 minor=0-3 - Partial recovery detected. Score improved from 20% to 42% (still below 75 threshold). Critical issues reduced 2→1, but 1 critical and 2 major still blocking.",
+      "source": "auto-dream",
+      "timestamp": 1781017617933,
+      "accessCount": 0,
+      "hash": "doc-partial-recovery-42"
+    },
+    {
+      "content": "[auto-dream] [auto-dream] DOCUMENT intent trajectory: 20% (initial failure, 2 critical) → 42% (partial recovery, 1 critical). Following similar oscillation pattern seen in CODE intent. Recovery not yet sustained to passing threshold.",
+      "source": "auto-dream",
+      "timestamp": 1781017617933,
+      "accessCount": 0,
+      "hash": "doc-trajectory-pattern"
+    },
+    {
+      "content": "[quality_gate] intent=DOCUMENT passed=false score=62 critical=1 major=2 minor=2 - Continued recovery from 42%. Now at 62%, 13 points below passing threshold (75). Critical issues stable at 1, major at 2, minor improved 3→2.",
+      "source": "auto-dream",
+      "timestamp": 1781017652615,
+      "accessCount": 0,
+      "hash": "doc-62-recovery-trend"
+    },
+    {
+      "content": "[auto-dream] DOCUMENT intent recovery trajectory: 20% (initial, 2 critical) → 42% (partial, 1 critical) → 62% (approaching threshold, 1 critical). Steady improvement pattern, unlike CODE oscillation. 13 points from passing.",
+      "source": "auto-dream",
+      "timestamp": 1781017652615,
+      "accessCount": 0,
+      "hash": "doc-trajectory-20-42-62"
+    },
+    {
+      "content": "intent=CODE passed=false score=15 critical=2 major=1 minor=0 recommendations=Score 15 is below minimum 75; 2 critical issues (limit: 0)",
+      "source": "quality_gate",
+      "timestamp": 1781684010912,
+      "accessCount": 0,
+      "hash": "h-3378e152"
+    },
+    {
+      "content": "[quality_gate] intent=CODE passed=false score=15 critical=2 major=1 minor=0 - SEVERE REGRESSION from 35% back to 15% (lowest range). Critical issues increased 1→2. Full instability pattern: 92%→12-15%→82%→35%→15%. System unable to maintain stability.",
+      "source": "auto-dream",
+      "timestamp": 1781684048222,
+      "accessCount": 0,
+      "hash": "code_regression_15_critical2_v2"
+    },
+    {
+      "content": "intent=DOCUMENT passed=false score=25 critical=2 major=2 minor=1 recommendations=Score 25 is below minimum 75; 2 critical issues (limit: 0); 2 major issues (limit: 1)",
+      "source": "quality_gate",
+      "timestamp": 1781688068665,
+      "accessCount": 0,
+      "hash": "h-1d856841"
+    },
+    {
+      "content": "intent=DOCUMENT passed=false score=15 critical=2 major=2 minor=1 recommendations=Score 15 is below minimum 75; 2 critical issues (limit: 0); 2 major issues (limit: 1)",
+      "source": "quality_gate",
+      "timestamp": 1781688098890,
+      "accessCount": 0,
+      "hash": "h-2699923f"
+    },
+    {
+      "content": "[quality_gate] intent=DOCUMENT passed=false score=25 critical=2 major=2 minor=1 - SEVERE REGRESSION from 62% recovery back to 25% (near initial 20% failure). Critical issues doubled 1→2. Recovery trajectory completely lost.",
+      "source": "auto-dream",
+      "timestamp": 1781688107833,
+      "accessCount": 0,
+      "hash": "doc-regression-62-25-crit2"
+    },
+    {
+      "content": "[auto-dream] DOCUMENT intent now showing CODE-like instability: 20% (initial) → 42% (partial) → 62% (approaching threshold) → 25% (collapsed). Both CODE and DOCUMENT unable to sustain recovery.",
+      "source": "auto-dream",
+      "timestamp": 1781688107833,
+      "accessCount": 0,
+      "hash": "doc-instability-pattern-confirmed"
+    },
+    {
+      "content": "[auto-dream] SYSTEM CRITICAL: All 4 intents in failure - CODE (15%, 2 critical), DOCUMENT (25%, 2 critical), BROWSER (25-45%, 0-1 critical), RESEARCH (25%, unverified). Total 5-6 critical issues. No intent showing sustained recovery.",
+      "source": "auto-dream",
+      "timestamp": 1781688107833,
+      "accessCount": 0,
+      "hash": "system-all-4-failed-no-recovery"
+    },
+    {
+      "content": "[auto-dream] [quality_gate] intent=DOCUMENT passed=false score=15 critical=2 major=2 minor=1 - CATASTROPHIC COLLAPSE continues. Score dropped 25%→15%, now at absolute lowest (matching CODE). Full trajectory: 20%→42%→62%→25%→15%. Recovery completely erased.",
+      "source": "auto-dream",
+      "timestamp": 1781688136277,
+      "accessCount": 0,
+      "hash": "doc-collapse-15-catastrophic"
+    },
+    {
+      "content": "[auto-dream] [auto-dream] SYSTEM CRITICAL FLOOR: CODE and DOCUMENT both at 15% (lowest recorded). Both have 2 critical issues each. BROWSER 25-45%, RESEARCH 25% unverified. Total 6+ critical issues across system. All recovery attempts have failed - system at lowest aggregate state.",
+      "source": "auto-dream",
+      "timestamp": 1781688136277,
+      "accessCount": 0,
+      "hash": "system-floor-15-dual-collapse"
+    },
+    {
+      "content": "intent=RESEARCH passed=false score=15 critical=2 major=2 minor=1 recommendations=Score 15 is below minimum 75; 2 critical issues (limit: 0); 2 major issues (limit: 1)",
+      "source": "quality_gate",
+      "timestamp": 1781688301231,
+      "accessCount": 0,
+      "hash": "h-4f2211bf"
+    },
+    {
+      "content": "[quality_gate] intent=RESEARCH passed=false score=15 critical=2 major=2 minor=1 - CONFIRMED CRITICAL FAILURE at floor level. Previously unverified at 25%, now confirmed at 15% matching CODE and DOCUMENT.",
+      "source": "auto-dream",
+      "timestamp": 1781688338699,
+      "accessCount": 0,
+      "hash": "research-15-critical-confirmed"
+    },
+    {
+      "content": "[auto-dream] TOTAL SYSTEM FAILURE STATE: All 4 intents at critical floor - CODE (15%), DOCUMENT (15%), RESEARCH (15%), BROWSER (25-45%). Three intents at absolute minimum 15%. Combined: 8 critical issues, 7 major issues. No passing intents. System-wide collapse complete.",
+      "source": "auto-dream",
+      "timestamp": 1781688338699,
+      "accessCount": 0,
+      "hash": "system-total-failure-all-4-floor"
+    },
+    {
+      "content": "intent=RESEARCH passed=false score=72 critical=0 major=2 minor=2 recommendations=Score 72 is below minimum 75; 2 major issues (limit: 1)",
+      "source": "quality_gate",
+      "timestamp": 1781688389183,
+      "accessCount": 0,
+      "hash": "h-4e07d05a"
+    },
+    {
+      "content": "[quality_gate] intent=RESEARCH passed=false score=72 critical=0 major=2 minor=2 - MAJOR RECOVERY from 15% floor to 72% (57 point jump). All critical issues resolved (2→0). Now only 3 points below passing threshold (75), blocked only by 2 major issues (limit: 1).",
+      "source": "auto-dream",
+      "timestamp": 1781688430959,
+      "accessCount": 0,
+      "hash": "research-recovery-72-0crit"
+    },
+    {
+      "content": "[auto-dream] RESEARCH intent recovery trajectory: 25% (unverified) → 15% (confirmed floor) → 72% (near-threshold). First intent to show sustained recovery from critical floor. Pattern differs from CODE/DOCUMENT oscillation failures.",
+      "source": "auto-dream",
+      "timestamp": 1781688430959,
+      "accessCount": 0,
+      "hash": "research-trajectory-recovery"
+    },
+    {
+      "content": "[auto-dream] SYSTEM STATUS IMPROVING: RESEARCH at 72% (near-passing, 0 critical), CODE at 15% (2 critical), DOCUMENT at 15% (2 critical), BROWSER at 25-45% (0-1 critical). Total critical issues reduced from 8 to 4-5. First recovery breakthrough detected.",
+      "source": "auto-dream",
+      "timestamp": 1781688430959,
+      "accessCount": 0,
+      "hash": "system-status-research-recovery"
+    },
+    {
+      "content": "intent=RESEARCH passed=false score=82 critical=0 major=2 minor=4 recommendations=2 major issues (limit: 1)",
+      "source": "quality_gate",
+      "timestamp": 1781691609466,
+      "accessCount": 0,
+      "hash": "h-3bded120"
+    },
+    {
+      "content": "intent=RESEARCH passed=false score=72 critical=0 major=3 minor=4 recommendations=Score 72 is below minimum 75; 3 major issues (limit: 1)",
+      "source": "quality_gate",
+      "timestamp": 1781691630764,
+      "accessCount": 0,
+      "hash": "h-40c9415e"
+    },
+    {
+      "content": "[quality_gate] intent=RESEARCH passed=false score=72-82 critical=0 major=2-3 minor=4 - OSCILLATING NEAR THRESHOLD. Score fluctuating: 72% (below 75 threshold, 3 major) ↔ 82% (above threshold, 2 major). Both states fail: 72% blocked by score, 82% blocked by major issues (limit: 1). Critical issues stable at 0.",
+      "source": "auto-dream",
+      "timestamp": 1781691670484,
+      "accessCount": 0,
+      "hash": "research-oscillate-72-82-major-block"
+    },
+    {
+      "content": "[auto-dream] RESEARCH intent showing new instability pattern: 15% (floor) → 72% (near-threshold) → 82% (above threshold) → 72% (regression). Unlike CODE/DOCUMENT collapse pattern, RESEARCH oscillating in recovery zone but cannot achieve passing state due to major issue count (2-3 vs limit 1).",
+      "source": "auto-dream",
+      "timestamp": 1781691670484,
+      "accessCount": 0,
+      "hash": "research-recovery-oscillation-pattern"
+    }
+  ],
+  "sessions": {
+    "current": null,
+    "interactions": [
+      {
+        "timestamp": 1780857724566,
+        "intent": "RESEARCH",
+        "agentId": "general-agent",
+        "inputSummary": "<system-reminder>\nCurrent date: 2026-06-07\nUser memory: ## Memory Context\n</system-reminder>\nhi",
+        "outputSummary": "Hi there! How can I help you today?"
+      },
+      {
+        "timestamp": 1780857863075,
+        "intent": "RESEARCH",
+        "agentId": "general-agent",
+        "inputSummary": "<system-reminder>\nCurrent date: 2026-06-07\nUser memory: ## Memory Context\n\n### Recent Interactions (1)\n- [general-agent] RESEARCH: <system-reminder>\nCurrent date: 2026-06-07\nUser memory: ## Memory Con",
+        "outputSummary": "Hi there! How can I help you today?"
+      },
+      {
+        "timestamp": 1780858065476,
+        "intent": "CODE",
+        "agentId": "code-agent",
+        "inputSummary": "<system-reminder>\nCurrent date: 2026-06-07\nUser memory: ## Memory Context\n\n### Recent Interactions (2)\n- [general-agent] RESEARCH: <system-reminder>\nCurrent date: 2026-06-07\nUser memory: ## Memory Con",
+        "outputSummary": "\n\n*(🏃 Executing code in sandbox...)*\n```text\nLanguage: python\nExit Code: 0\nExecution Time: 1782ms\nSTDOUT:\nHello, World!\r\n\nSTDERR:\n\n```\nHere's a simple \"Hello, World!\" program in Python:\n\n```python\nprint(\"Hello, World!\")\n```\n\n**Output:**\n```\nHello, World!\n```\n\nThat's it! Python makes it incredibly simple — just one line using the built-in `print()` function. No boilerplate, no imports, no class definitions required."
+      },
+      {
+        "timestamp": 1780858085949,
+        "intent": "RESEARCH",
+        "agentId": "general-agent",
+        "inputSummary": "<system-reminder>\nCurrent date: 2026-06-07\nUser memory:\n## Key Facts\n- [quality_gate] intent=CODE passed=true score=92 critical=0 major=0 minor=2\n</system-reminder>\nWhat is 2+2?",
+        "outputSummary": "2 + 2 = **4**"
+      },
+      {
+        "timestamp": 1780858112561,
+        "intent": "RESEARCH",
+        "agentId": "general-agent",
+        "inputSummary": "<system-reminder>\nCurrent date: 2026-06-07\nUser memory:\n## Key Facts\n- [quality_gate] intent=CODE passed=true score=92 critical=0 major=0 minor=2\n</system-reminder>\nWhat are the key features of React ",
+        "outputSummary": "# Key Features of React Hooks\n\nReact Hooks let you use state and other React features in functional components. Here are the key features:\n\n## Core Hooks\n\n1. **useState** - Adds local state to functional components\n   ```jsx\n   const [count, setCount] = useState(0);\n   ```\n\n2. **useEffect** - Handles side effects (data fetching, subscriptions, DOM updates)\n   ```jsx\n   useEffect(() => {\n     document.title = `Count: ${count}`;\n   }, [count]);\n   ```\n\n3. **useContext** - Accesses context without "
+      },
+      {
+        "timestamp": 1780858197909,
+        "intent": "RESEARCH",
+        "agentId": "general-agent",
+        "inputSummary": "hello",
+        "outputSummary": "Hi there! 👋\n\nSorry about those error messages you saw earlier - looks like there were some technical hiccups on my end. Everything should be working now.\n\nHow can I help you today?"
+      },
+      {
+        "timestamp": 1780858299335,
+        "intent": "RESEARCH",
+        "agentId": "general-agent",
+        "inputSummary": "<system-reminder>\nCurrent date: 2026-06-07\nUser memory:\n## Top of Mind\nRESEARCH quality gate failing critically (score: 25/100). 2 critical issues and 1-2 major issues detected. Immediate attention re",
+        "outputSummary": "Hi there! How can I help you today?"
+      },
+      {
+        "timestamp": 1780858324485,
+        "intent": "RESEARCH",
+        "agentId": "general-agent",
+        "inputSummary": "<system-reminder>\nCurrent date: 2026-06-07\nUser memory:\n## Top of Mind\nRESEARCH quality gate failing critically (score: 25/100). 2 critical issues and 1-2 major issues detected. Immediate attention re",
+        "outputSummary": "Hi! How can I help you today?"
+      },
+      {
+        "timestamp": 1780858589245,
+        "intent": "RESEARCH",
+        "agentId": "general-agent",
+        "inputSummary": "<system-reminder>\nCurrent date: 2026-06-07\nUser memory:\n## Top of Mind\nRESEARCH quality gate failing critically (score: 25/100). 2 critical issues and 1-2 major issues detected. Immediate attention re",
+        "outputSummary": "Hi there! How can I help you today?"
+      },
+      {
+        "timestamp": 1780858612922,
+        "intent": "RESEARCH",
+        "agentId": "general-agent",
+        "inputSummary": "<system-reminder>\nCurrent date: 2026-06-07\nUser memory:\n## Top of Mind\nRESEARCH quality gate failing critically (score: 25/100). 2 critical issues and 1-2 major issues detected. Immediate attention re",
+        "outputSummary": "Hi there! How can I help you today?"
+      },
+      {
+        "timestamp": 1780858697180,
+        "intent": "RESEARCH",
+        "agentId": "general-agent",
+        "inputSummary": "<system-reminder>\nCurrent date: 2026-06-07\nUser memory:\n## Top of Mind\nRESEARCH quality gate failing critically (score: 25/100). 2 critical issues and 1-2 major issues detected. Immediate attention re",
+        "outputSummary": "Hi there! How can I help you today?"
+      },
+      {
+        "timestamp": 1780858729808,
+        "intent": "RESEARCH",
+        "agentId": "general-agent",
+        "inputSummary": "<system-reminder>\nCurrent date: 2026-06-07\nUser memory:\n## Top of Mind\nRESEARCH quality gate failing critically (score: 25/100). 2 critical issues and 1-2 major issues detected. Immediate attention re",
+        "outputSummary": "Hi there! How can I help you today?"
+      },
+      {
+        "timestamp": 1780858781597,
+        "intent": "RESEARCH",
+        "agentId": "general-agent",
+        "inputSummary": "<system-reminder>\nCurrent date: 2026-06-07\nUser memory:\n## Top of Mind\nRESEARCH quality gate failing critically (score: 25/100). 2 critical issues and 1-2 major issues detected. Immediate attention re",
+        "outputSummary": "Hi there! How can I help you today?"
+      },
+      {
+        "timestamp": 1780858877243,
+        "intent": "RESEARCH",
+        "agentId": "general-agent",
+        "inputSummary": "<system-reminder>\nCurrent date: 2026-06-07\nUser memory:\n## Top of Mind\nRESEARCH quality gate failing critically (score: 25/100). 2 critical issues and 1-2 major issues detected. Immediate attention re",
+        "outputSummary": "Hi! How can I help you today?"
+      },
+      {
+        "timestamp": 1780858956009,
+        "intent": "RESEARCH",
+        "agentId": "general-agent",
+        "inputSummary": "<system-reminder>\nCurrent date: 2026-06-07\nUser memory:\n## Top of Mind\nRESEARCH quality gate failing critically (score: 25/100). 2 critical issues and 1-2 major issues detected. Immediate attention re",
+        "outputSummary": "Hi there! How can I help you today?"
+      },
+      {
+        "timestamp": 1780859018328,
+        "intent": "RESEARCH",
+        "agentId": "general-agent",
+        "inputSummary": "<system-reminder>\nCurrent date: 2026-06-07\nUser memory:\n## Top of Mind\nRESEARCH quality gate failing critically (score: 25/100). 2 critical issues and 1-2 major issues detected. Immediate attention re",
+        "outputSummary": "Hi there! How can I help you today?"
+      }
+    ],
+    "decisions": []
+  },
+  "patterns": [
+    {
+      "id": "pattern-1780858195901-n2j6jn",
+      "pattern": "Error: Sorry about those error messages you saw earlier - looks like there were",
+      "frequency": 1,
+      "lastSeen": 1780858195900,
+      "category": "error",
+      "context": "hello"
+    }
+  ],
+  "state": {
+    "tasks": {},
+    "agents": {}
+  }
+}

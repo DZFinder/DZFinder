@@ -1,0 +1,40 @@
+services:
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "3001:3001"
+    volumes:
+      - .:/app
+      - /app/node_modules
+      - /app/apps/api/node_modules
+      - /app/packages/inference/node_modules
+      - /app/packages/orchestrator/node_modules
+      - /app/packages/a2a/node_modules
+      - /app/packages/document-parser/node_modules
+    env_file:
+      - .env
+    environment:
+      - NODE_ENV=development
+      - PORT=3001
+      - SANDBOX_PROVIDER=opensandbox
+    depends_on:
+      ecm-simulation:
+        condition: service_started
+    command: ["npx", "tsx", "src/index.ts"]
+    working_dir: /app/apps/api
+    restart: unless-stopped
+
+  ecm-simulation:
+    build:
+      context: services/ecm-simulation
+      dockerfile: Dockerfile
+    ports:
+      - "8765:8765"
+    environment:
+      - ECM_LOG_LEVEL=info
+    restart: unless-stopped
+
+volumes:
+  sandbox-tmp:

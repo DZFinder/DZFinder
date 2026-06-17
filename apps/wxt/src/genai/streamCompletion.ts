@@ -4,6 +4,9 @@
  * causes all tokens to arrive at once when going through sendMessage/port.
  */
 
+import { executeBrowserRequest, postBrowserResult } from "../browser-bridge";
+import type { BrowserRequest } from "../browser-bridge";
+
 export interface StreamMessage {
   role: "system" | "user" | "assistant";
   content: string | Array<{ type: string; text?: string; image_url?: { url: string } }>;
@@ -15,20 +18,32 @@ export interface StreamCallbacks {
   onError: (error: Error) => void;
 }
 
+export interface BrowserCapabilities {
+  grantedFolders?: Array<{ id: string; name: string }>;
+  pageContextEnabled?: boolean;
+}
+
 export async function streamAgentCompletion(
   messages: StreamMessage[],
   modelId: string, // Ignored by orchestrator, purely for signature parity
   callbacks: StreamCallbacks,
   signal?: AbortSignal,
+  capabilities?: BrowserCapabilities,
 ): Promise<void> {
   const baseUrl = "http://localhost:3001/api/agent";
+  const sessionId = "ui-session-" + Date.now();
   const startMs = performance.now();
 
   try {
     const res = await fetch(`${baseUrl}/execute`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ messages, sessionId: "ui-session" }),
+      body: JSON.stringify({ 
+        messages, 
+        sessionId,
+        grantedFolders: capabilities?.grantedFolders,
+        pageContextEnabled: capabilities?.pageContextEnabled,
+      }),
       signal,
     });
 
@@ -41,7 +56,7 @@ export async function streamAgentCompletion(
     const decoder = new TextDecoder();
     let buffer = "";
     let outputTokens = 0;
-    const inputTokens = Math.floor(prompt.length / 4); // rough estimate
+    const inputTokens = Math.floor(JSON.stringify(messages).length / 4); // rough estimate
 
     while (true) {
       const { value, done } = await reader.read();
@@ -65,6 +80,22 @@ export async function streamAgentCompletion(
             callbacks.onError(new Error(parsed.error));
             return;
           }
+          
+          // Handle browser_request - execute locally and POST result back
+          if (parsed.browser_request) {
+            const request = parsed.browser_request as BrowserRequest;
+            console.log("[StreamCompletion] Browser request received:", request.capability, request.method);
+            
+            // Execute the browser operation
+            const result = await executeBrowserRequest(request);
+            
+            // POST result back to backend
+            await postBrowserResult(baseUrl, sessionId, result);
+            
+            console.log("[StreamCompletion] Browser result sent:", result.success);
+            continue; // Don't emit as token
+          }
+          
           if (parsed.text) {
             outputTokens++;
             callbacks.onToken(parsed.text);

@@ -8,7 +8,7 @@ import { SummaryAgent } from "./agents/SummaryAgent.ts";
 import { DocumentAgent } from "./agents/DocumentAgent.ts";
 import { GitHubAgent } from "./agents/GitHubAgent.ts";
 import { BatteryAgent } from "./agents/BatteryAgent.ts";
-import { PyBaMMAgent } from "./agents/PyBaMMAgent.ts";
+
 import { MaccorAgent } from "./agents/MaccorAgent.ts";
 import { CellModuleInventoryAgent } from "./agents/CellModuleInventoryAgent.ts";
 import { SkillManagerAgent } from "./agents/SkillManagerAgent.ts";
@@ -18,10 +18,14 @@ import * as ImportedAgents from "./agents/imported/index.ts";
 import { ToolRegistry } from "./tools/ToolRegistry.ts";
 import * as ImportedTools from "./tools/imported/index.ts";
 
+import { SkillRegistry } from "./skills/SkillRegistry.ts";
+
 export class Orchestrator {
   private router: RouterAgent;
   private agents: Map<string, BaseAgent>;
   readonly tools: ToolRegistry;
+  /** Skill registry for dynamic skill injection */
+  readonly skillRegistry: SkillRegistry = new SkillRegistry();
 
   constructor(private provider: InferenceProvider) {
     // Build the global tool registry from all imported tool definitions
@@ -36,7 +40,6 @@ export class Orchestrator {
       new DocumentAgent(provider),
       new GitHubAgent(provider),
       new BatteryAgent(provider),
-      new PyBaMMAgent(provider),
       new MaccorAgent(provider),
       new CellModuleInventoryAgent(provider),
       new SkillManagerAgent(provider),
@@ -244,5 +247,21 @@ export class Orchestrator {
         });
       },
     };
+  }
+
+  /**
+   * Start a session for a thread.
+   * Stub implementation - can be extended for session management.
+   */
+  startSession(_threadId: string): void {
+    // Stub - can be used for session state management
+  }
+
+  /**
+   * End a session for a thread.
+   * Stub implementation - can be extended for session cleanup.
+   */
+  endSession(_threadId: string): void {
+    // Stub - can be used for session cleanup
   }
 }

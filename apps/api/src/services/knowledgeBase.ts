@@ -201,7 +201,8 @@ export class KnowledgeBaseService {
 
       for (let i = resumeFromFile; i < sources.length; i++) {
         const originalFile = sources[i];
-        let file = originalFile;
+        if (!originalFile) continue;
+        let file: string = originalFile;
         const originalExt = path.extname(file).toLowerCase();
         
         state.currentItem = file;

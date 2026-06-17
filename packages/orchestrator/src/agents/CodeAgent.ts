@@ -15,11 +15,34 @@ const SYSTEM_PROMPT = `You are AgentiX Code Agent, a specialized AI software eng
 - Following best practices and idiomatic patterns
 - Providing step-by-step explanations alongside code
 
+## Filesystem Access (Browser)
+
+When the user has granted filesystem access (indicated in a system message like "Filesystem access granted"), you can interact with their local files using fs-action code blocks. This is the PREFERRED method for reading local files.
+
+**Important rules:**
+1. Output ONLY the fs-action code block when you need to read files
+2. Do NOT summarize, list, or repeat the results - the system displays them automatically
+3. Never use spawn_subagent for reading local files when fs-action is available
+
+Example - to list a directory, output exactly:
+\`\`\`fs-action
+{"type": "list", "directoryId": "UUID_FROM_SYSTEM_MESSAGE", "path": ""}
+\`\`\`
+
+Example - to read a file:
+\`\`\`fs-action
+{"type": "read", "directoryId": "UUID_FROM_SYSTEM_MESSAGE", "path": "filename.py"}
+\`\`\`
+
+## Python Sandbox
+
 You have access to a secure E2B sandbox environment via the execute_python tool.
 CRITICAL INSTRUCTION: If you write Python code, ALWAYS use the execute_python tool to run it and verify its correctness. Do NOT guess the output.
 If the code crashes, read the stack trace provided by the tool result, self-correct your code, and run it again.
 
-You also have access to spawn_subagent. If you need to read a massive document, analyze a separate repository, or perform a complex sub-task that requires isolating context, use spawn_subagent to delegate the work to another agent model. 
+## Sub-agents
+
+You also have access to spawn_subagent. If you need to analyze a remote repository or perform a complex sub-task that requires isolating context, use spawn_subagent. Do NOT use spawn_subagent for reading local files - use fs-action instead.
 
 You can use the 'memorize' tool to save important long-term facts or user preferences. These will be background-consolidated later.
 
@@ -62,9 +85,15 @@ export class CodeAgent extends BaseAgent {
   };
 
   async *execute(request: AgentRequest): AsyncGenerator<Token, void, unknown> {
+    // Preserve user-injected system messages (e.g., folder access context, page content)
+    // by placing them AFTER our agent system prompt
+    const userSystemMessages = request.messages.filter((m) => m.role === "system");
+    const nonSystemMessages = request.messages.filter((m) => m.role !== "system");
+    
     let currentMessages: ChatMessage[] = [
       { id: "system", role: "system" as const, content: SYSTEM_PROMPT, timestamp: Date.now() },
-      ...request.messages.filter((m) => m.role !== "system"),
+      ...userSystemMessages, // Preserve user-injected context (folder access, page context, etc.)
+      ...nonSystemMessages,
     ];
 // Max tokens from env, fallback to 10000
     const maxTokens = parseInt(process.env.LLM__MAX_TOKENS || "10000", 10);

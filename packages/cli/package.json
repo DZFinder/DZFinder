@@ -1,0 +1,25 @@
+{
+  "name": "@agentix/cli",
+  "version": "0.1.0",
+  "description": "Command-line interface for agentiX multi-agent platform",
+  "type": "module",
+  "bin": {
+    "agentix": "./dist/index.js"
+  },
+  "scripts": {
+    "build": "tsc",
+    "dev": "echo [CLI] Use: pnpm exec agentix [command]",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@agentix/orchestrator": "workspace:*",
+    "commander": "^13.0.0",
+    "chalk": "^5.4.1",
+    "ora": "^8.1.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "tsx": "^4.19.0",
+    "typescript": "^5.8.3"
+  }
+}

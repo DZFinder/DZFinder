@@ -64,6 +64,7 @@ export interface AppState {
   addMessage: (message: ChatBubbleMessage) => void;
   updateStreamingMessage: (id: string, text: string, thinkingContent?: string) => void;
   finalizeMessage: (id: string, metrics: ProviderMetrics) => void;
+  updateMessageContent: (id: string, content: string) => void;
   clearMessages: () => void;
   setSettingsOpen: (open: boolean) => void;
   setHistoryOpen: (open: boolean) => void;
@@ -146,6 +147,13 @@ export const useAppStore = create<AppState>()(
         streamingMessageId: null,
         currentMetrics: metrics,
         status: "idle",
+      })),
+
+    updateMessageContent: (id, content) =>
+      set((s) => ({
+        messages: s.messages.map((m) =>
+          m.id === id ? { ...m, content } : m,
+        ),
       })),
 
     clearMessages: () =>

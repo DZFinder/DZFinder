@@ -1,4 +1,11 @@
-import type { ChatMessage } from "@agentix/inference";
+import type { ChatMessage, ChatMessageContentPart } from "@agentix/inference";
+
+/** Extract text from ChatMessage content (handles both string and array formats) */
+function getTextContent(content: string | ChatMessageContentPart[] | undefined): string {
+  if (!content) return "";
+  if (typeof content === "string") return content;
+  return content.filter(p => p.type === "text").map(p => p.text ?? "").join("\n");
+}
 
 /**
  * Utility to manage token budgets and auto-compact context windows when they grow too large.
@@ -12,7 +19,7 @@ export class ContextManager {
    * Approximates the token count for an array of messages.
    */
   static estimateTokenCount(messages: ChatMessage[]): number {
-    const text = messages.map(m => m.content + (m.tool_calls ? JSON.stringify(m.tool_calls) : '')).join(" ");
+    const text = messages.map(m => getTextContent(m.content) + (m.tool_calls ? JSON.stringify(m.tool_calls) : '')).join(" ");
     return Math.ceil(text.length / this.CHARS_PER_TOKEN);
   }
 
@@ -52,7 +59,7 @@ export class ContextManager {
 
       for (const msg of olderMessages) {
         if (msg.role === "user") {
-          compactedSummary += `- User asked: ${msg.content.substring(0, 100)}...\n`;
+          compactedSummary += `- User asked: ${getTextContent(msg.content).substring(0, 100)}...\n`;
         } else if (msg.role === "assistant" && msg.content) {
           compactedSummary += `- Assistant responded.\n`;
         } else if (msg.tool_calls || msg.role === "tool") {

@@ -1,0 +1,28 @@
+name: Gate Required
+
+on:
+  pull_request:
+    types: [opened, edited, synchronize, reopened]
+
+jobs:
+  check-gate-signature:
+    runs-on: ubuntu-latest
+    if: |
+      github.actor != 'github-actions[bot]' &&
+      github.actor != 'dependabot[bot]' &&
+      github.actor != 'release-please[bot]'
+    steps:
+      - name: Check for pipeline gate signature
+        env:
+          PR_BODY: ${{ github.event.pull_request.body }}
+        run: |
+          if echo "$PR_BODY" | grep -q '<!-- pipeline: agentix-gate -->'; then
+            echo "Pipeline gate signature found. PR passed through quality gate."
+            exit 0
+          else
+            echo "ERROR: This PR was not created through the AgentiX quality gate pipeline."
+            echo "All code changes must be pushed via 'git push no-mistakes' to ensure they pass through the gate."
+            echo ""
+            echo "To fix: push your branch through the gate and create the PR from the gated branch."
+            exit 1
+          fi

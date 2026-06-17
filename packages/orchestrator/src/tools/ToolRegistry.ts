@@ -1,5 +1,5 @@
 import type { ToolDefinition } from "@agentix/inference";
-import type { AgentiXTool } from "./imported/types.ts";
+import type { AgentiXTool, ToolContext } from "./imported/types.ts";
 
 /**
  * ToolRegistry bridges AgentiXTool definitions (imported metadata + handlers)
@@ -60,11 +60,21 @@ export class ToolRegistry {
       }));
   }
 
+  /** Get a tool by name */
+  get(name: string): AgentiXTool | undefined {
+    return this.tools.get(name) ?? this.tools.get(name.replace(/__/g, "/"));
+  }
+
+  /** Get tools marked as deferred */
+  getDeferredTools(): AgentiXTool[] {
+    return this.getAll().filter((t) => t.deferred);
+  }
+
   /**
    * Dispatch a tool call by its LLM-facing name (slashes replaced with __).
    * Returns the stringified result or an error description.
    */
-  async call(llmName: string, input: unknown, context?: unknown): Promise<string> {
+  async call(llmName: string, input: unknown, context?: ToolContext): Promise<string> {
     // Reverse the slash→__ substitution
     const toolName = llmName.replace(/__/g, "/");
     const tool = this.tools.get(toolName);
@@ -80,5 +90,19 @@ export class ToolRegistry {
       const msg = err instanceof Error ? err.message : String(err);
       return JSON.stringify({ error: msg });
     }
+  }
+
+  /**
+   * Dispatch a tool call and return the raw result (not stringified).
+   */
+  async callRaw(llmName: string, input: unknown, context?: ToolContext): Promise<unknown> {
+    const toolName = llmName.replace(/__/g, "/");
+    const tool = this.tools.get(toolName);
+
+    if (!tool) {
+      throw new Error(`Unknown tool: ${llmName}`);
+    }
+
+    return tool.handler(input, context);
   }
 }

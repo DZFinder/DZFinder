@@ -189,6 +189,10 @@ export function MarkdownRenderer({ content, className }: MarkdownRendererProps) 
           if (cls === "language-mermaid") {
             return <MermaidChart chart={String(children).replace(/\n$/, "")} />;
           }
+          // Hide fs-action blocks - these are internal commands, not for display
+          if (cls === "language-fs-action" || cls === "language-browser-action") {
+            return null;
+          }
           if (cls === "language-simulation-chart") {
             try {
               const chartData = JSON.parse(String(children).trim()) as SimulationChartData;

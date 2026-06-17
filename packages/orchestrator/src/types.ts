@@ -11,13 +11,24 @@ export type AgentIntent =
   | "GENERAL_CHAT"
   | "CODE_GENERATION"
   | "CODE_EXECUTION"
+  | "CODE_REVIEW"
+  | "TEST_GENERATION"
+  | "SECURITY_AUDIT"
   | "DOCUMENT_ANALYSIS"
   | "SUMMARIZATION"
   | "GITHUB_ANALYSIS"
   | "BATTERY_CELL_PROCEDURE"
-  | "PYBAMM_SIMULATION"
   | "CELL_MODULE_INVENTORY"
   | "MACCOR_SCRIPT"
+  | "ECM_SIMULATION"
+  | "SPREADSHEET"
+  | "BROWSER_AUTOMATION"
+  | "CYBERSECURITY_ANALYSIS"
+  | "INCIDENT_RESPONSE"
+  | "THREAT_HUNTING"
+  | "DIGITAL_FORENSICS"
+  | "PENETRATION_TESTING"
+  | "MALWARE_ANALYSIS"
   | "SKILL_MANAGEMENT";
 
 // ─── Routing ──────────────────────────────────────────────────────────────────
@@ -40,6 +51,8 @@ export interface AgentCapability {
   intents: AgentIntent[];
   /** A2A skills exposed by this agent (used to generate its Agent Card) */
   skills?: AgentSkill[];
+  /** Tool categories this agent can use */
+  toolCategories?: string[];
 }
 
 export interface AgentRequest {
@@ -49,6 +62,10 @@ export interface AgentRequest {
   signal?: AbortSignal;
   /** Optional tool registry — agents that support function-calling use this */
   tools?: ToolRegistry;
+  /** Optional skills loaded for this request */
+  skills?: SkillDefinition[];
+  /** Optional rules loaded for this request */
+  rules?: RuleFile[];
 }
 
 // ─── Multi-Agent Planning ─────────────────────────────────────────────────────
@@ -122,4 +139,64 @@ export interface ReActDecision {
   instruction?: string;
   /** Clarification question shown to the user — required when action === "ask_user" */
   question?: string;
+}
+
+// ─── Skills & Rules ───────────────────────────────────────────────────────────
+
+export type SkillDomain =
+  | "code"
+  | "security"
+  | "research"
+  | "orchestration"
+  | "devops"
+  | "data-ml"
+  | "framework"
+  | "documentation"
+  | "battery"
+  | "data-processing"
+  | "browser"
+  | "optimization"
+  | "core-workflow";
+
+export interface SkillDefinition {
+  name: string;
+  domain: SkillDomain;
+  /** Sub-domain for more specific categorization */
+  subdomain?: string;
+  description: string;
+  content: string;
+  tags?: string[];
+  triggerPhrases?: string[];
+  path?: string;
+  /** Alternative content field used by some loaders */
+  body?: string;
+  /** Origin information (file path, URL, etc) */
+  origin?: string;
+  /** Location URI for external skills */
+  location?: string;
+  /** Tools provided by this skill */
+  tools?: string[];
+  /** Tools this skill is allowed to use */
+  allowedTools?: string[];
+}
+
+export interface SkillMetadata {
+  name: string;
+  domain: SkillDomain;
+  subdomain?: string;
+  description: string;
+  tags?: string[];
+  triggerPhrases?: string[];
+  location?: string;
+  allowedTools?: string[];
+  origin?: string;
+  tools?: string[];
+}
+
+export interface RuleFile {
+  name: string;
+  content: string;
+  path?: string;
+  /** Programming language this rule applies to */
+  language?: string;
 }

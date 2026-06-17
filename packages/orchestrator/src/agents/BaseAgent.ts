@@ -79,4 +79,20 @@ export abstract class BaseAgent {
       },
     };
   }
+
+  /**
+   * Build dynamic context for this request.
+   * Override in subclasses to add agent-specific context.
+   */
+  buildDynamicContext(_request: AgentRequest): string {
+    return "";
+  }
+
+  /**
+   * Format a system reminder to inject at the end of messages.
+   * @param content The reminder content
+   */
+  static formatSystemReminder(content: string): string {
+    return `<system-reminder>\n${content}\n</system-reminder>`;
+  }
 }

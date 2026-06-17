@@ -1,0 +1,68 @@
+version: "1.0"
+name: agentix-default
+description: Default governance policy for all AgentiX agents
+
+defaults:
+  action: allow
+  maxTokens: 4096
+  maxToolCalls: 50
+  confidenceThreshold: 0.8
+
+rules:
+  - name: block-destructive-filesystem
+    condition:
+      field: toolName
+      operator: matches
+      value: "^(delete_file|remove_dir|truncate)$"
+    action: deny
+    priority: 200
+    message: "Destructive filesystem operations are denied"
+    override: false
+    scope: global
+
+  - name: block-unauthenticated-sensitive-tools
+    condition:
+      field: agentDid
+      operator: eq
+      value: null
+    action: deny
+    priority: 190
+    message: "Agents without verified identity cannot use sensitive tools"
+    override: false
+    scope: global
+
+  - name: limit-token-usage
+    condition:
+      field: tokenUsage
+      operator: gt
+      value: 32000
+    action: deny
+    priority: 180
+    message: "Token usage exceeds per-request limit"
+    override: false
+    scope: global
+
+  - name: audit-all-code-execution
+    condition:
+      field: toolName
+      operator: eq
+      value: "execute_code"
+    action: audit
+    priority: 100
+    message: "Code execution is permitted but always audited"
+    override: false
+    scope: global
+
+  - name: require-approval-for-network-tools
+    condition:
+      field: toolName
+      operator: in
+      value:
+        - "web_search"
+        - "http_request"
+        - "send_email"
+    action: audit
+    priority: 90
+    message: "Network-accessing tools require audit logging"
+    override: false
+    scope: global

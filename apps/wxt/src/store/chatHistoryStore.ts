@@ -33,8 +33,8 @@ function sanitize(messages: ChatBubbleMessage[]): ChatBubbleMessage[] {
   return messages.map((m) => ({
     ...m,
     isStreaming: false,           // never persist a streaming state
-    // blob: URLs are session-only — drop them
-    image: m.image?.startsWith("blob:") ? undefined : m.image,
+    // blob: URLs in nativeImages are session-only — filter them out
+    nativeImages: m.nativeImages?.filter((img) => !img.startsWith("blob:")),
   }));
 }
 
@@ -138,6 +138,59 @@ export async function archiveActiveChat(
     return id;
   } catch (e) {
     console.error("[AgentiX] archiveActiveChat failed:", e);
+    return null;
+  }
+}
+
+/**
+ * Archive messages from a session with a custom title.
+ * Unlike archiveActiveChat, this does NOT clear the active chat slot.
+ * Returns the id of the archived chat, or null if there was nothing to archive.
+ */
+export async function archiveSessionMessages(
+  messages: ChatBubbleMessage[],
+  title?: string,
+  modelId?: string,
+): Promise<string | null> {
+  if (messages.length === 0) {
+    console.warn("[AgentiX] archiveSessionMessages: no messages to archive");
+    return null;
+  }
+
+  const id = crypto.randomUUID();
+  const now = Date.now();
+  const entry: ArchivedChat = {
+    id,
+    title: title || deriveTitle(messages),
+    createdAt: now,
+    updatedAt: now,
+    messageCount: messages.length,
+    modelId,
+  };
+
+  try {
+    // Save messages
+    await chrome.storage.local.set({ [`${CHAT_PREFIX}${id}`]: sanitize(messages) });
+    console.log(`[AgentiX] Archived session ${id} with ${messages.length} messages`);
+
+    // Update index
+    const index = await loadChatIndex();
+    const updated = [entry, ...index].slice(0, MAX_ARCHIVED);
+
+    // Prune oldest if we hit the cap
+    if (index.length >= MAX_ARCHIVED) {
+      const pruned = index.filter((_, i) => i >= MAX_ARCHIVED - 1);
+      if (pruned.length > 0) {
+        await chrome.storage.local.remove(pruned.map((c) => `${CHAT_PREFIX}${c.id}`));
+      }
+    }
+
+    await chrome.storage.local.set({ [INDEX_KEY]: updated });
+    console.log(`[AgentiX] Chat index updated: ${updated.length} entries`);
+    
+    return id;
+  } catch (e) {
+    console.error("[AgentiX] archiveSessionMessages failed:", e);
     return null;
   }
 }

@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useCallback, useEffect, useRef, useState } from "react";
-import { Send, Mic, Paperclip, Settings, History, Loader2, X, StopCircle, Globe, MousePointer, FileText, PlusSquare } from "lucide-react";
+import { Send, Mic, Paperclip, Settings, History, Loader2, X, StopCircle, Globe, MousePointer, FileText, PlusSquare, FolderPlus, Folder, FolderX } from "lucide-react";
 import { ChatMessages, ModelSelector, FileDropzone, cn } from "@agentix/ui";
 import type { ChatBubbleMessage } from "@agentix/ui";
 import type { SWMessage, UIMessage, ProviderMetrics, ModelConfig } from "@agentix/inference";
@@ -25,6 +25,16 @@ import {
   saveActiveChat,
   archiveActiveChat,
 } from "../store/chatHistoryStore";
+import { MeetingTranscriptionButton } from "./MeetingTranscriptionButton";
+import {
+  initFileSystem,
+  requestDirectoryAccess,
+  revokeDirectoryAccess,
+  getGrantedDirectories,
+  parseFileSystemActions,
+  executeFileSystemAction,
+} from "../filesystem/fs-actions";
+import type { DirectoryGrant } from "../filesystem/fs-access";
 import {
   DocumentParserRegistry,
   PdfParser,
@@ -171,6 +181,8 @@ export function SidePanel() {
   const [pendingSelection, setPendingSelection] = useState<string | null>(null);
   const [historyOpen, setHistoryOpen] = useState(false);
   const [isKnowledgeBaseOpen, setIsKnowledgeBaseOpen] = useState(false);
+  const [grantedDirectories, setGrantedDirectories] = useState<DirectoryGrant[]>([]);
+  const [summaryModelId, setSummaryModelId] = useState<string>("claude-sonnet-4-20250514");
   // ref survives re-renders without triggering them
   const storageLoadedRef = useRef(false);
 
@@ -198,6 +210,18 @@ export function SidePanel() {
       storageLoadedRef.current = true;
     });
   }, [setMessages]);
+
+  // On mount: Initialize file system access (restore persisted directory handles)
+  useEffect(() => {
+    initFileSystem().then((dirs) => {
+      if (dirs.length > 0) {
+        console.log(`[AgentiX] Restored ${dirs.length} directory grants`);
+        setGrantedDirectories(dirs);
+      }
+    }).catch((e) => {
+      console.error("[AgentiX] initFileSystem error:", e);
+    });
+  }, []);
 
   // ── Persist active chat whenever messages change (only after initial load) ──
   useEffect(() => {
@@ -435,7 +459,7 @@ export function SidePanel() {
     chrome.storage.sync
       .get(SETTINGS_STORAGE_KEY)
       .then((result) => {
-        const prefs = result[SETTINGS_STORAGE_KEY] as { modelId?: string; visionModelId?: string; fontSize?: number; fontBold?: boolean; theme?: Theme } | undefined;
+        const prefs = result[SETTINGS_STORAGE_KEY] as { modelId?: string; visionModelId?: string; summaryModelId?: string; fontSize?: number; fontBold?: boolean; theme?: Theme } | undefined;
         if (typeof prefs?.fontSize === "number") setFontSize(prefs.fontSize);
         if (typeof prefs?.fontBold === "boolean") setFontBold(prefs.fontBold);
         if (prefs?.theme) setTheme(prefs.theme);
@@ -443,25 +467,29 @@ export function SidePanel() {
           setVisionModel(prefs.visionModelId);
           setVisionModelId(prefs.visionModelId);
         }
+        if (prefs?.summaryModelId) {
+          setSummaryModelId(prefs.summaryModelId);
+        }
         if (prefs?.modelId && prefs.modelId !== useAppStore.getState().modelConfig.modelId) {
           void loadModel(prefs.modelId, "cloud");
         }
       })
       .catch(() => {});
-  // eslint-disable-next-line react-hooks/exhaustive-deps
+  // eslint-disable-next-line react-hooks-deps
   }, []);
 
   // ── Save & apply settings ───────────────────────────────────────────────────
 
   const handleSaveSettings = useCallback(
-    async (newModelId: string, newVisionModelId: string, newFontSize: number, newFontBold: boolean, newTheme: Theme) => {
+    async (newModelId: string, newVisionModelId: string, newSummaryModelId: string, newFontSize: number, newFontBold: boolean, newTheme: Theme) => {
       setFontSize(newFontSize);
       setFontBold(newFontBold);
       setTheme(newTheme);
       setVisionModel(newVisionModelId);
       setVisionModelId(newVisionModelId);
+      setSummaryModelId(newSummaryModelId);
       await chrome.storage.sync.set({
-        [SETTINGS_STORAGE_KEY]: { modelId: newModelId, visionModelId: newVisionModelId, fontSize: newFontSize, fontBold: newFontBold, theme: newTheme },
+        [SETTINGS_STORAGE_KEY]: { modelId: newModelId, visionModelId: newVisionModelId, summaryModelId: newSummaryModelId, fontSize: newFontSize, fontBold: newFontBold, theme: newTheme },
       });
       if (newModelId !== useAppStore.getState().modelConfig.modelId) {
         await loadModel(newModelId, "cloud");
@@ -515,12 +543,9 @@ export function SidePanel() {
         if (cur) updateStreamingMessage(assistantMessageId, cur.content + buf);
       };
 
-      // Try routing complex test logic to our orchestrator first
-      // In advanced implementation, we check "does it look like a test request/RAG question?"
-      // For now, let's route to the Agent API if the backend is running.
-      const useAgentAPI = true; // Use Orchestrator for all queries
-
-      const streamFunc = useAgentAPI ? streamAgentCompletion : streamCompletion;
+      // Always use the orchestrator - it preserves system messages including folder context
+      // The orchestrator will output fs-action blocks that the frontend executes
+      const streamFunc = streamAgentCompletion;
 
       await streamFunc(
         messages,
@@ -533,7 +558,7 @@ export function SidePanel() {
               streamRafRef.current = requestAnimationFrame(flushBuffer);
             }
           },
-          onDone: (inputTokens, outputTokens, elapsedMs) => {
+          onDone: async (inputTokens, outputTokens, elapsedMs) => {
             // Cancel any pending RAF and flush remaining tokens immediately
             if (streamRafRef.current !== null) {
               cancelAnimationFrame(streamRafRef.current);
@@ -554,6 +579,129 @@ export function SidePanel() {
             finalizeMessage(assistantMessageId, metrics);
             recordUsage(metrics).catch(() => {});
             currentRequestId.current = null;
+
+            // Parse and execute any fs-action blocks in the response
+            // This implements a tool-use loop: execute fs-actions, feed results back to LLM
+            const finalMessage = useAppStore.getState().messages.find((m) => m.id === assistantMessageId);
+            if (finalMessage?.content) {
+              const fsActions = parseFileSystemActions(finalMessage.content);
+              if (fsActions.length > 0) {
+                console.log(`[AgentiX] Executing ${fsActions.length} fs-action(s) - tool use loop`);
+                
+                // Strip fs-action blocks from the assistant message
+                const cleanedContent = finalMessage.content
+                  .replace(/```fs-action[\s\S]*?```/g, "")
+                  .replace(/```browser-action[\s\S]*?```/g, "")
+                  .trim();
+                
+                // Update the message to show we're working
+                useAppStore.getState().updateMessageContent(
+                  assistantMessageId, 
+                  cleanedContent || "Reading files..."
+                );
+                
+                // Execute all fs-actions and collect results
+                const toolResults: string[] = [];
+                for (const action of fsActions) {
+                  const result = await executeFileSystemAction(action);
+                  if (result.success && result.data) {
+                    if (action.type === "list") {
+                      const entries = result.data as Array<{ name: string; isDirectory: boolean }>;
+                      const listing = entries.map((e) => `${e.isDirectory ? "[DIR]" : "[FILE]"} ${e.name}`).join("\n");
+                      toolResults.push(`Directory "${action.path || "/"}": \n${listing}`);
+                    } else if (action.type === "read") {
+                      const content = result.data as string;
+                      toolResults.push(`File "${action.path}":\n\`\`\`\n${content}\n\`\`\``);
+                    } else if (action.type === "search") {
+                      const matches = result.data as string[];
+                      toolResults.push(`Search "${action.pattern}": ${matches.length} matches\n${matches.join("\n")}`);
+                    }
+                  } else if (!result.success) {
+                    toolResults.push(`Error reading "${action.path}": ${result.error}`);
+                  }
+                }
+                
+                // If we have tool results, feed them back to the LLM for a proper response
+                if (toolResults.length > 0) {
+                  // Add tool results as a hidden system context and re-run the generation
+                  const toolResultsContext = `<filesystem-results>\n${toolResults.join("\n\n")}\n</filesystem-results>\n\nNow provide your response based on the file contents above. Do NOT output any fs-action blocks - you already have the data. Respond directly to the user's request.`;
+                  
+                  // Get original user messages and add tool results as context
+                  const originalMessages = useAppStore.getState().messages.filter(
+                    (m) => m.id !== assistantMessageId
+                  );
+                  
+                  // Create new assistant message for the final response
+                  const finalResponseId = crypto.randomUUID();
+                  addMessage({
+                    id: finalResponseId,
+                    role: "assistant",
+                    content: "",
+                    isStreaming: true,
+                    timestamp: Date.now(),
+                  });
+                  
+                  // Remove the intermediate "Reading files..." message
+                  useAppStore.getState().setMessages(
+                    useAppStore.getState().messages.filter((m) => m.id !== assistantMessageId)
+                  );
+                  
+                  // Re-run with tool results injected - StreamMessage only needs role & content
+                  const messagesWithToolResults = [
+                    ...originalMessages.map((m) => ({
+                      role: m.role as "user" | "assistant" | "system",
+                      content: typeof m.content === "string" ? m.content : JSON.stringify(m.content),
+                    })),
+                    {
+                      role: "system" as const,
+                      content: toolResultsContext,
+                    },
+                  ];
+                  
+                  // Stream the follow-up response with correct signature:
+                  // streamAgentCompletion(messages, modelId, callbacks, signal?, capabilities?)
+                  try {
+                    await streamAgentCompletion(
+                      messagesWithToolResults,
+                      activeModelId,
+                      {
+                        onToken: (text) => {
+                          const cur = useAppStore.getState().messages.find((m) => m.id === finalResponseId);
+                          if (cur) {
+                            useAppStore.getState().updateStreamingMessage(finalResponseId, cur.content + text);
+                          }
+                        },
+                        onDone: (inTok, outTok, elapsed) => {
+                          const finalMetrics: ProviderMetrics = {
+                            tps: outTok > 0 ? (outTok / elapsed) * 1000 : 0,
+                            totalTokens: inTok + outTok,
+                            inputTokens: inTok,
+                            outputTokens: outTok,
+                            modelId: activeModelId,
+                            elapsedMs: elapsed,
+                            loadTimeMs: elapsed,
+                            backend: "proxy",
+                            dtype: "cloud",
+                          };
+                          finalizeMessage(finalResponseId, finalMetrics);
+                        },
+                        onError: (err) => {
+                          useAppStore.getState().updateStreamingMessage(
+                            finalResponseId,
+                            `Error generating response: ${err.message}`
+                          );
+                          finalizeMessage(finalResponseId, {} as ProviderMetrics);
+                        },
+                      },
+                      undefined,
+                      { grantedFolders, pageContextEnabled },
+                    );
+                  } catch (err) {
+                    console.error("[AgentiX] Tool loop follow-up failed:", err);
+                  }
+                }
+              }
+            }
           },
           onError: (err) => {
             if (streamRafRef.current !== null) {
@@ -576,9 +724,14 @@ export function SidePanel() {
           },
         },
         ac.signal,
+        // Browser capabilities for the orchestrator
+        {
+          grantedFolders: grantedDirectories.map(d => ({ id: d.id, name: d.name })),
+          pageContextEnabled,
+        },
       );
     },
-    [updateStreamingMessage, finalizeMessage, setStatus],
+    [updateStreamingMessage, finalizeMessage, setStatus, grantedDirectories, pageContextEnabled],
   );
 
   // ── Context menu injection → auto-send ──────────────────────────────────────
@@ -605,6 +758,39 @@ export function SidePanel() {
       }));
 
     allMessages.unshift({ role: "system", content: BASE_SYSTEM_PROMPT });
+
+    // Inject folder access context if any directories are granted
+    if (grantedDirectories.length > 0) {
+      const folderContext = [
+        `## LOCAL FILESYSTEM ACCESS`,
+        ``,
+        `The user has granted you access to ${grantedDirectories.length} local folder(s):`,
+        ...grantedDirectories.map((d) => `  • "${d.name}" (id: ${d.id})`),
+        ``,
+        `IMPORTANT: To interact with these folders, you MUST output a markdown code block with the language tag "fs-action" containing a JSON object. DO NOT use XML, function_calls, or any other format.`,
+        ``,
+        `Example - to list the root of the first folder:`,
+        `\`\`\`fs-action`,
+        `{"type": "list", "directoryId": "${grantedDirectories[0]!.id}", "path": ""}`,
+        `\`\`\``,
+        ``,
+        `Example - to read a file:`,
+        `\`\`\`fs-action`,
+        `{"type": "read", "directoryId": "${grantedDirectories[0]!.id}", "path": "README.md"}`,
+        `\`\`\``,
+        ``,
+        `Available actions:`,
+        `  • list - List directory contents (path: "" for root, or "subdir/path")`,
+        `  • read - Read file contents (path: "filename.txt")`,
+        `  • write - Write to file (path: "filename.txt", content: "...")`,
+        `  • mkdir - Create directory (path: "new-folder")`,
+        `  • delete - Delete file/folder (path: "filename.txt")`,
+        `  • search - Search for files (pattern: "*.ts")`,
+        ``,
+        `The frontend will automatically execute these blocks and show results. Always use this format for file operations.`,
+      ].join("\n");
+      allMessages.splice(1, 0, { role: "system", content: folderContext });
+    }
 
     void runStreamDirect(assistantMessageId, allMessages);
   // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -670,9 +856,42 @@ export function SidePanel() {
 
     allMessages.unshift({ role: "system", content: BASE_SYSTEM_PROMPT });
 
+    // Inject folder access context if any directories are granted
+    if (grantedDirectories.length > 0) {
+      const folderContext = [
+        `## LOCAL FILESYSTEM ACCESS`,
+        ``,
+        `The user has granted you access to ${grantedDirectories.length} local folder(s):`,
+        ...grantedDirectories.map((d) => `  • "${d.name}" (id: ${d.id})`),
+        ``,
+        `IMPORTANT: To interact with these folders, you MUST output a markdown code block with the language tag "fs-action" containing a JSON object. DO NOT use XML, function_calls, or any other format.`,
+        ``,
+        `Example - to list the root of the first folder:`,
+        `\`\`\`fs-action`,
+        `{"type": "list", "directoryId": "${grantedDirectories[0]!.id}", "path": ""}`,
+        `\`\`\``,
+        ``,
+        `Example - to read a file:`,
+        `\`\`\`fs-action`,
+        `{"type": "read", "directoryId": "${grantedDirectories[0]!.id}", "path": "README.md"}`,
+        `\`\`\``,
+        ``,
+        `Available actions:`,
+        `  • list - List directory contents (path: "" for root, or "subdir/path")`,
+        `  • read - Read file contents (path: "filename.txt")`,
+        `  • write - Write to file (path: "filename.txt", content: "...")`,
+        `  • mkdir - Create directory (path: "new-folder")`,
+        `  • delete - Delete file/folder (path: "filename.txt")`,
+        `  • search - Search for files (pattern: "*.ts")`,
+        ``,
+        `The frontend will automatically execute these blocks and show results. Always use this format for file operations.`,
+      ].join("\n");
+      allMessages.splice(1, 0, { role: "system", content: folderContext });
+    }
+
     void runStreamDirect(assistantMessageId, allMessages);
     setAttachedFiles([]);
-  }, [input, status, attachedFiles, addMessage, setStatus]);
+  }, [input, status, attachedFiles, addMessage, setStatus, grantedDirectories]);
 
   // ── Load model ──────────────────────────────────────────────────────────────
 
@@ -768,6 +987,40 @@ export function SidePanel() {
     setPickElementActive(next);
     await chrome.runtime.sendMessage({ type: next ? "PICK_ELEMENT_ACTIVATE" : "PICK_ELEMENT_DEACTIVATE" });
   }, [pickElementActive, setPickElementActive]);
+
+  // ── Folder access callbacks ────────────────────────────────────────────────────
+
+  const grantFolderAccess = useCallback(async () => {
+    try {
+      const grant = await requestDirectoryAccess();
+      if (grant) {
+        setGrantedDirectories(getGrantedDirectories());
+        addNotification({
+          type: "success",
+          title: `Folder granted: ${grant.name}`,
+          description: "You can now ask questions about files in this folder.",
+          contextPrompt: `The user has granted access to a local folder named "${grant.name}". The AI can now read, write, and manage files within this folder. Can you explain what operations are available and how the user can interact with their local files through the AI assistant?`,
+        });
+      }
+    } catch (err: any) {
+      console.error("[AgentiX] grantFolderAccess error:", err);
+      addNotification({
+        type: "error",
+        title: "Folder access failed",
+        description: err.message || "Could not access the selected folder.",
+        contextPrompt: `The user attempted to grant folder access but encountered an error: "${err.message}". Can you explain what might have caused this error and how to resolve it?`,
+      });
+    }
+  }, [addNotification]);
+
+  const revokeFolderAccess = useCallback(async (id: string) => {
+    try {
+      await revokeDirectoryAccess(id);
+      setGrantedDirectories(getGrantedDirectories());
+    } catch (err: any) {
+      console.error("[AgentiX] revokeFolderAccess error:", err);
+    }
+  }, []);
 
   // ── Clipboard paste → image attachment (document-level) ──────────────────────
   // Listening on the document rather than the textarea means the user can
@@ -918,6 +1171,36 @@ export function SidePanel() {
           <Database className="h-[18px] w-[18px]" />
         </button>
 
+        {/* Folder Access */}
+        <div className="relative">
+          <button
+            onClick={() => void grantFolderAccess()}
+            className={cn(
+              "rounded-full p-1.5 transition-colors",
+              grantedDirectories.length > 0
+                ? "bg-violet-100 text-violet-600 dark:bg-violet-900/40 dark:text-violet-400"
+                : "text-slate-400 hover:bg-slate-100 hover:text-slate-700 dark:hover:bg-slate-800 dark:hover:text-slate-300",
+            )}
+            title={grantedDirectories.length > 0 
+              ? `${grantedDirectories.length} folder(s) granted — click to add more` 
+              : "Grant folder access"}
+          >
+            {grantedDirectories.length > 0 ? (
+              <Folder className="h-[18px] w-[18px]" />
+            ) : (
+              <FolderPlus className="h-[18px] w-[18px]" />
+            )}
+          </button>
+          {grantedDirectories.length > 0 && (
+            <span className="absolute -top-1 -right-1 flex h-4 w-4 items-center justify-center rounded-full bg-violet-500 text-[10px] font-bold text-white">
+              {grantedDirectories.length}
+            </span>
+          )}
+        </div>
+
+        {/* Meeting Transcription */}
+        <MeetingTranscriptionButton summaryModelId={summaryModelId} />
+
         {/* New Chat */}
         <button
           onClick={() => void handleNewChat()}
@@ -960,6 +1243,7 @@ export function SidePanel() {
         models={MODEL_LIST}
         currentModelId={modelConfig.modelId}
         currentVisionModelId={visionModelId}
+        currentSummaryModelId={summaryModelId}
         fontSize={fontSize}
         fontBold={fontBold}
         theme={theme}

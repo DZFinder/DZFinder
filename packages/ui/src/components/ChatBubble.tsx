@@ -94,9 +94,34 @@ export function ChatBubble({ message, onFeedback, className }: ChatBubbleProps) 
 
           {/* Main response content */}
           <div className="prose prose-sm dark:prose-invert max-w-none text-[14.5px] leading-[1.7]">
-            <MarkdownRenderer content={message.content} />
-            {message.isStreaming && !message.content && (
-              <span className="inline-block w-1.5 h-4 bg-current ml-0.5 animate-pulse rounded-sm align-middle" />
+            {message.isStreaming && !message.content ? (
+              /* Loading animation while waiting for first token */
+              <div className="flex flex-col gap-3 py-1">
+                {/* Animated dots with text */}
+                <div className="flex items-center gap-3">
+                  <div className="flex items-center gap-1">
+                    <span className="h-2 w-2 rounded-full bg-amber-400 animate-bounce [animation-delay:-0.3s]" />
+                    <span className="h-2 w-2 rounded-full bg-amber-500 animate-bounce [animation-delay:-0.15s]" />
+                    <span className="h-2 w-2 rounded-full bg-amber-600 animate-bounce" />
+                  </div>
+                  <span className="text-sm font-medium text-slate-600 dark:text-slate-300">
+                    Thinking...
+                  </span>
+                </div>
+                {/* Skeleton lines to show content is loading */}
+                <div className="flex flex-col gap-2 animate-pulse">
+                  <div className="h-3 bg-slate-200 dark:bg-slate-700 rounded w-full" />
+                  <div className="h-3 bg-slate-200 dark:bg-slate-700 rounded w-[90%]" />
+                  <div className="h-3 bg-slate-200 dark:bg-slate-700 rounded w-[75%]" />
+                </div>
+              </div>
+            ) : (
+              <>
+                <MarkdownRenderer content={message.content} />
+                {message.isStreaming && message.content && (
+                  <span className="inline-block w-1.5 h-4 bg-amber-500 ml-0.5 animate-pulse rounded-sm align-middle" />
+                )}
+              </>
             )}
           </div>
 

@@ -58,10 +58,17 @@ export interface GenerationConfig {
 
 // ─── I/O Types ────────────────────────────────────────────────────────────────
 
+/** Content part for multimodal messages */
+export interface ChatMessageContentPart {
+  type: "text" | "image_url";
+  text?: string;
+  image_url?: { url: string; detail?: "auto" | "low" | "high" };
+}
+
 export interface ChatMessage {
   id: string;
   role: "system" | "user" | "assistant" | "tool";
-  content: string;
+  content: string | ChatMessageContentPart[];
   /** base64 data URL for inline images */
   image?: string;
   /** Audio blob reference for STT */
